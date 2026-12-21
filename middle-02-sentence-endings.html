@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Ending Stamps: Full Stop, Question Mark, Exclamation Mark</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📮</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Holtwood+One+SC&family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4EEE3;
+    --surface: #FFFDF8;
+    --surface-2: #F8F2E7;
+    --ink: #1E2433;
+    --ink-soft: #5A5F6E;
+    --stop: #22408F;  --stop-soft: #E0E7F7;    /* full stop: navy ink */
+    --ask: #0E7064;   --ask-soft: #D9F0EC;     /* question mark: teal ink */
+    --bang: #B93A0C;  --bang-soft: #FBE3D6;    /* exclamation mark: vermilion ink */
+    --kraft: #8A6A3B; --kraft-soft: #EFE3CF;   /* parcel paper */
+    --right: #1D7A45; --right-soft: #DCF1E3;
+    --wrong: #B3261E; --wrong-soft: #F9DEDC;
+    --rule: rgba(30,36,51,0.14);
+    --font-display: 'Holtwood One SC', 'Georgia', serif;
+    --font-body: 'Lexend', -apple-system, 'Segoe UI', sans-serif;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15161B; --surface: #1F2027; --surface-2: #272832;
+      --ink: #F1EEE8; --ink-soft: #B8B3A8;
+      --stop: #9DB4F2; --stop-soft: #1E2A4A;
+      --ask: #6FD3C3; --ask-soft: #123430;
+      --bang: #FF9A6B; --bang-soft: #432316;
+      --kraft: #D7B47E; --kraft-soft: #332A1C;
+      --right: #72D69D; --right-soft: #17311F;
+      --wrong: #F48D84; --wrong-soft: #3D1F1D;
+      --rule: rgba(241,238,232,0.16);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #15161B; --surface: #1F2027; --surface-2: #272832;
+    --ink: #F1EEE8; --ink-soft: #B8B3A8;
+    --stop: #9DB4F2; --stop-soft: #1E2A4A;
+    --ask: #6FD3C3; --ask-soft: #123430;
+    --bang: #FF9A6B; --bang-soft: #432316;
+    --kraft: #D7B47E; --kraft-soft: #332A1C;
+    --right: #72D69D; --right-soft: #17311F;
+    --wrong: #F48D84; --wrong-soft: #3D1F1D;
+    --rule: rgba(241,238,232,0.16);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17.5px; line-height: 1.6; }
+  .wrap { max-width: 700px; margin: 0 auto; padding: 22px 18px 64px; }
+  :focus-visible { outline: 3px solid var(--stop); outline-offset: 3px; }
+  .back-link {
+    display: inline-block; margin: 0 0 20px; padding: 10px 16px; min-height: 44px;
+    font-weight: 600; font-size: 15px; color: var(--ink); text-decoration: none;
+    background: var(--surface); border: 2px solid var(--rule); border-radius: 999px;
+  }
+  h1, h2 { font-family: var(--font-display); font-weight: 400; line-height: 1.15; letter-spacing: 0.01em; }
+  h2 { font-size: 25px; margin: 0 0 8px; }
+  h3 { font-family: var(--font-body); font-weight: 800; font-size: 19px; margin: 0 0 6px; }
+  section { margin-bottom: 48px; }
+  .sub { color: var(--ink-soft); margin: 0 0 18px; }
+  .book-tag { display: inline-block; font-size: 12.5px; font-weight: 800; letter-spacing: .04em; color: var(--kraft); background: var(--kraft-soft); border-radius: 6px; padding: 3px 9px; margin: 0 0 10px; }
+  .m { font-weight: 800; padding: 0 1px; }
+  .m.s { color: var(--stop); } .m.a { color: var(--ask); } .m.b { color: var(--bang); }
+  .no { color: var(--wrong); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .yes { color: var(--right); font-weight: 600; }
+  .eg { font-size: 18.5px; margin: 0 0 6px; }
+
+  /* ---------- Hero: the stamp counter ---------- */
+  .hero h1 { font-size: clamp(30px, 8.5vw, 46px); margin: 0 0 12px; }
+  .hero h1 span { color: var(--bang); }
+  .lead { font-size: 19px; margin: 0 0 18px; }
+  .counter { background: var(--kraft); border-radius: 18px; padding: 16px 14px 18px; }
+  .counter-top { display: flex; justify-content: space-between; align-items: center; color: var(--surface); font-weight: 800; font-size: 13px; letter-spacing: .08em; margin: 0 2px 10px; }
+  .slip {
+    position: relative; background: var(--surface); border-radius: 6px; padding: 22px 18px 20px; min-height: 118px;
+    font-size: 22px; font-weight: 600; text-align: center; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 0 rgba(0,0,0,.12);
+    background-image: repeating-linear-gradient(90deg, var(--stop) 0 14px, transparent 14px 20px, var(--bang) 20px 34px, transparent 34px 40px);
+    background-size: 100% 6px; background-repeat: no-repeat; background-position: top;
+  }
+  .slip .gap { display: inline-block; min-width: 26px; border-bottom: 3px dashed var(--ink-soft); margin-left: 3px; height: 1.1em; vertical-align: -2px; }
+  .slip .ink { display: inline-block; font-weight: 800; font-size: 34px; line-height: 0; transform-origin: 50% 70%; animation: thump .35s ease-out; }
+  @keyframes thump { 0% { transform: scale(2.4); opacity: 0; } 70% { transform: scale(.9); opacity: 1; } 100% { transform: scale(1); } }
+  .postmark { position: absolute; right: 10px; bottom: 6px; font-family: var(--font-display); font-size: 11px; letter-spacing: .06em; padding: 2px 7px; border: 2px solid currentColor; border-radius: 999px; transform: rotate(-8deg); opacity: .85; }
+  .postmark[hidden] { display: none; }
+  .stamps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .stamp {
+    font: inherit; cursor: pointer; border: none; border-radius: 14px; padding: 8px 4px 10px; min-height: 92px;
+    background: var(--surface); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    box-shadow: 0 5px 0 rgba(0,0,0,.22); transition: transform .1s, box-shadow .1s;
+  }
+  .stamp:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,.22); }
+  .stamp .big { font-size: 40px; font-weight: 800; line-height: 1; }
+  .stamp .nm { font-size: 13px; font-weight: 800; letter-spacing: .03em; }
+  .stamp .jb { font-size: 12px; color: var(--ink-soft); line-height: 1.25; text-align: center; }
+  .stamp.s .big, .stamp.s .nm { color: var(--stop); }
+  .stamp.a .big, .stamp.a .nm { color: var(--ask); }
+  .stamp.b .big, .stamp.b .nm { color: var(--bang); }
+  .stamp[disabled] { opacity: .45; cursor: default; }
+  .stamp.shake { animation: shake .4s; }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .counter-msg { margin: 14px 4px 0; padding: 10px 12px; border-radius: 10px; background: var(--surface); font-size: 16px; min-height: 3.2em; }
+  .counter-msg b.good { color: var(--right); } .counter-msg b.try { color: var(--wrong); }
+  .next-btn {
+    display: block; margin: 12px auto 0; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer;
+    padding: 10px 22px; min-height: 46px; border-radius: 999px; border: 3px solid var(--surface); background: transparent; color: var(--surface);
+  }
+  .next-btn[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .slip .ink, .stamp.shake, .w.shake { animation: none; } }
+
+  /* ---------- Rule ---------- */
+  .steps { display: grid; gap: 12px; }
+  .step { background: var(--surface); border-radius: 14px; padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start; }
+  .step .n { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 800; border: 3px solid currentColor; }
+  .step.a .n { color: var(--ask); } .step.b .n { color: var(--bang); } .step.s .n { color: var(--stop); }
+  .step p { margin: 0; }
+  .step .hint { margin-top: 6px; color: var(--ink-soft); }
+  .remember { margin: 14px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--stop-soft); font-weight: 600; }
+
+  /* ---------- Traps ---------- */
+  .trap { background: var(--surface); border-radius: 14px; padding: 16px 18px; border-left: 7px solid var(--wrong); margin-bottom: 12px; }
+  .trap p { margin: 0 0 8px; }
+  .trap p:last-child { margin-bottom: 0; }
+  .why { color: var(--ink-soft); font-size: 16px; }
+  .fixer { margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--surface-2); }
+  .fixer .task { font-weight: 600; font-size: 16px; margin: 0 0 8px; }
+  .passage { display: flex; flex-wrap: wrap; gap: 6px 4px; }
+  .w { font: inherit; font-size: 17px; padding: 4px 7px; min-height: 40px; border-radius: 8px; border: 2px solid transparent; background: var(--surface); color: var(--ink); cursor: pointer; }
+  .w.done { cursor: default; border-color: var(--stop); background: var(--stop-soft); }
+  .w .dot { color: var(--stop); font-weight: 800; }
+  .w .cap { color: var(--stop); font-weight: 800; }
+  .w.shake { animation: shake .4s; }
+  .fixer-msg { margin: 10px 2px 0; font-size: 15.5px; min-height: 1.5em; }
+  .fixer-msg b.good { color: var(--right); } .fixer-msg b.try { color: var(--wrong); }
+
+  /* ---------- Cases ---------- */
+  .cards { display: grid; gap: 12px; }
+  .card { background: var(--surface); border-radius: 14px; padding: 16px 18px; scroll-margin-top: 100px; border-top: 6px solid var(--kraft); }
+  .card.s { border-top-color: var(--stop); } .card.a { border-top-color: var(--ask); } .card.b { border-top-color: var(--bang); }
+  .card .rows { display: grid; gap: 6px; }
+  .card .row { display: grid; grid-template-columns: 150px 1fr; gap: 10px; padding: 6px 0; border-top: 1px solid var(--rule); }
+  .card .row:first-child { border-top: none; }
+  .card .k { font-weight: 600; color: var(--ink-soft); font-size: 15.5px; }
+  @media (max-width: 520px) { .card .row { grid-template-columns: 1fr; gap: 2px; } }
+  .note { margin: 10px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--kraft-soft); font-size: 16px; }
+
+  .specials { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .specials { grid-template-columns: 1fr; } }
+  .special { background: var(--surface-2); border-radius: 14px; padding: 16px 18px; border: 2px dashed var(--kraft); }
+  .special p { margin: 0 0 6px; }
+
+  .pin { background: var(--surface); border-radius: 18px; padding: 20px; border: 3px solid var(--rule); }
+  .pin ul { margin: 0; padding-left: 22px; line-height: 1.7; }
+  .chant { margin: 16px 0 0; padding: 16px; border-radius: 12px; text-align: center; background: var(--kraft-soft);
+    font-family: var(--font-display); font-size: 18px; line-height: 1.55; }
+  footer { text-align: center; font-size: 14px; color: var(--ink-soft); margin-top: 32px; }
+  /* ================= QUIZ BANK ENGINE (shared by every lesson; qb- prefix avoids clashes) ================= */
+  .qb { --qb-cols: 2; }
+  .qb-bar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; margin: 0 0 18px; border-radius: var(--qb-radius);
+    background: var(--qb-bar); color: var(--qb-bar-ink);
+  }
+  .qb-label { font-size: 12.5px; opacity: 0.8; }
+  .qb-score { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 28px; line-height: 1.05; }
+  .qb-progress { font-size: 12.5px; opacity: 0.85; margin-top: 2px; }
+  .qb-new {
+    font: inherit; font-weight: 700; font-size: 14px; padding: 10px 16px; min-height: 44px;
+    border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer;
+  }
+  .qb-list, .qb-summary { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 96px); }
+  .qb-card {
+    background: var(--qb-card); border: var(--qb-card-border); box-shadow: var(--qb-card-shadow);
+    border-radius: var(--qb-radius); padding: 16px 16px 14px; margin: 0 0 14px; color: var(--qb-ink);
+  }
+  .qb-speak {
+    float: right; margin: -4px 0 6px 10px; font: inherit; font-size: 13.5px; font-weight: 700;
+    padding: 7px 12px; min-height: 38px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--qb-accent); background: var(--qb-accent-soft); color: var(--qb-ink);
+  }
+  .qb-num { font-size: 12.5px; color: var(--qb-soft); margin: 0 0 4px; }
+  .qb-ask { font-size: 13.5px; font-weight: 700; color: var(--qb-accent); margin: 0 0 6px; }
+  .qb-text { font-size: var(--qb-text-size, 16.5px); line-height: 1.6; margin: 0 0 14px; }
+  .qb-blank {
+    display: inline-block; min-width: 60px; padding: 0 3px; text-align: center;
+    border-bottom: 2.5px dashed var(--qb-soft); color: var(--qb-soft);
+  }
+  .qb-blank.qb-filled { border-bottom-style: solid; border-bottom-color: var(--qb-accent); color: var(--qb-accent); font-weight: 700; }
+  .qb-blank.qb-none { font-style: italic; font-weight: 400; }
+  .qb-opts { display: flex; flex-direction: column; gap: 9px; }
+  .qb-opts.qb-row { display: grid; grid-template-columns: repeat(var(--qb-cols), minmax(0, 1fr)); }
+  .qb-opt {
+    font: inherit; font-size: var(--qb-opt-size, 15.5px); line-height: 1.45; text-align: left; color: var(--qb-ink);
+    padding: 11px 14px; min-height: var(--qb-tap, 46px); border-radius: var(--qb-radius-opt);
+    border: 2px solid var(--qb-rule); background: var(--qb-page); cursor: pointer;
+  }
+  .qb-row .qb-opt { text-align: center; font-weight: 600; padding-left: 6px; padding-right: 6px; }
+  .qb-opt:not(:disabled):hover { border-color: var(--qb-accent); }
+  .qb-opt:disabled, .qb-part:disabled { cursor: default; }
+  .qb-letter { font-family: var(--qb-font); font-weight: var(--qb-font-weight); margin-right: 10px; color: var(--qb-accent); }
+  .qb-note { font-size: 12.5px; font-weight: 400; color: var(--qb-soft); }
+  .qb-punct { font-size: 22px; line-height: 0; font-weight: 700; }
+  .qb-spot { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 0 0 4px; }
+  .qb-part {
+    font: inherit; font-size: var(--qb-opt-size, 16px); line-height: 1.35; text-align: left; color: var(--qb-ink); cursor: pointer;
+    background: var(--qb-accent-soft); border: none; border-bottom: 3px dashed var(--qb-accent);
+    border-radius: 4px 4px 0 0; padding: 7px 9px; min-height: 40px;
+  }
+  .qb-opt.qb-correct, .qb-opt.qb-reveal { background: var(--qb-right-soft); border-color: var(--qb-right); }
+  .qb-opt.qb-incorrect { background: var(--qb-wrong-soft); border-color: var(--qb-wrong); }
+  .qb-part.qb-correct, .qb-part.qb-reveal { background: var(--qb-right-soft); border-bottom: 3px solid var(--qb-right); }
+  .qb-part.qb-incorrect { background: var(--qb-wrong-soft); border-bottom: 3px solid var(--qb-wrong); }
+  .qb-feedback { display: none; margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--qb-rule); font-size: 14px; line-height: 1.55; }
+  .qb-feedback.qb-show { display: block; }
+  .qb-verdict { display: block; font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 18px; margin-bottom: 2px; }
+  .qb-fb-ok .qb-verdict { color: var(--qb-right); }
+  .qb-fb-no .qb-verdict { color: var(--qb-wrong); }
+  .qb-summary {
+    background: var(--qb-card); color: var(--qb-ink); border: 3px solid var(--qb-accent);
+    border-radius: var(--qb-radius); padding: 18px 20px; margin-top: 8px;
+  }
+  .qb-summary h3 { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 30px; line-height: 1.1; margin: 0 0 6px; color: var(--qb-accent); }
+  .qb-summary p { margin: 0 0 10px; line-height: 1.55; }
+  .qb-sum-label { font-weight: 700; margin-top: 14px !important; }
+  .qb-areas { list-style: none; margin: 0 0 12px; padding: 0; }
+  .qb-areas li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--qb-rule); }
+  .qb-areas a { color: var(--qb-ink); font-weight: 600; }
+  .qb-areas span { color: var(--qb-wrong); font-weight: 700; white-space: nowrap; }
+  .qb-meta { font-size: 13px; color: var(--qb-soft); }
+  .qb-go {
+    font: inherit; font-weight: 700; font-size: 16px; width: 100%; min-height: 50px; margin-top: 4px; cursor: pointer;
+    border: none; border-radius: var(--qb-radius); background: var(--qb-accent); color: var(--qb-on-accent);
+  }
+  :root {
+    --qb-page: var(--surface-2);
+    --qb-card: var(--surface);
+    --qb-ink: var(--ink);
+    --qb-soft: var(--ink-soft);
+    --qb-accent: var(--stop);
+    --qb-accent-soft: var(--stop-soft);
+    --qb-on-accent: var(--surface);
+    --qb-right: var(--right);
+    --qb-right-soft: var(--right-soft);
+    --qb-wrong: var(--wrong);
+    --qb-wrong-soft: var(--wrong-soft);
+    --qb-rule: var(--rule);
+    --qb-bar: var(--kraft);
+    --qb-bar-ink: var(--surface);
+    --qb-font: var(--font-body);
+    --qb-font-weight: 600;
+    --qb-radius: 14px;
+    --qb-radius-opt: 10px;
+    --qb-card-border: none;
+    --qb-card-shadow: none;
+    --qb-text-size: 18px;
+    --qb-opt-size: 17px;
+    --qb-tap: 50px;
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index.html#middle">← Back to the shelf</a>
+
+  <!-- 1. HERO -->
+  <header class="hero">
+    <span class="book-tag">BOOK 1B + 1D · FULL STOP, QUESTION MARK, EXCLAMATION MARK</span>
+    <h1>The Ending <span>Stamps</span></h1>
+    <p class="lead">At this post office, no sentence leaves without an ending stamp. There are only three. Read each slip, decide what kind of sentence it is, then press the right stamp.</p>
+    <div class="counter">
+      <div class="counter-top"><span>SENTENCE COUNTER</span><span id="slipNo">SLIP 1 OF 8</span></div>
+      <div class="slip" aria-live="polite"><span id="slipText"></span><span class="postmark" id="postmark" hidden>SENT</span></div>
+      <div class="stamps">
+        <button class="stamp s" type="button" data-mark="."><span class="big">.</span><span class="nm">FULL STOP</span><span class="jb">it tells</span></button>
+        <button class="stamp a" type="button" data-mark="?"><span class="big">?</span><span class="nm">QUESTION MARK</span><span class="jb">it asks</span></button>
+        <button class="stamp b" type="button" data-mark="!"><span class="big">!</span><span class="nm">EXCLAMATION MARK</span><span class="jb">a strong feeling or an order</span></button>
+      </div>
+      <p class="counter-msg" id="counterMsg" aria-live="polite">Which stamp does this sentence need?</p>
+      <button class="next-btn" id="slipNext" type="button" hidden>Next slip →</button>
+    </div>
+  </header>
+
+  <!-- 2. THE RULE -->
+  <section id="rule">
+    <h2>Three questions, three stamps</h2>
+    <p class="sub">Ask these in order. The first "yes" tells you which stamp to use.</p>
+    <div class="steps">
+      <div class="step a"><span class="n">?</span><div>
+        <p><b>Is it asking something?</b> A <b>direct question</b>, the exact words someone asks, ends with a <b>question mark</b>.</p>
+        <p class="hint">Do you want to live here<span class="m a">?</span> · Am I really frightening<span class="m a">?</span></p></div></div>
+      <div class="step b"><span class="n">!</span><div>
+        <p><b>Is it a sudden or strong feeling, or an order?</b> It ends with an <b>exclamation mark</b>.</p>
+        <p class="hint">Help<span class="m b">!</span> Help<span class="m b">!</span> What a scary place<span class="m b">!</span> · Keep quiet<span class="m b">!</span></p></div></div>
+      <div class="step s"><span class="n">.</span><div>
+        <p><b>No to both?</b> Then it is a telling sentence, and it ends with a <b>full stop</b>.</p>
+        <p class="hint">There are many charities in Singapore<span class="m s">.</span></p></div></div>
+    </div>
+    <p class="remember">The full stop has two more jobs: it makes a word shorter (<b>No<span class="m s">.</span> 5</b>) and it comes after initials (<b>J<span class="m s">.</span>J<span class="m s">.</span> Lin</b>). See <a href="#abbr">Shortened words and initials</a>.</p>
+  </section>
+
+  <!-- 3. TRAPS -->
+  <section id="traps">
+    <h2>Three traps</h2>
+    <div class="trap">
+      <h3>Trap 1: Two sentences squashed into one</h3>
+      <p class="eg"><span class="no">The bookshop was very big they found many books.</span></p>
+      <p class="eg"><span class="yes">The bookshop was very big. They found many books.</span></p>
+      <p class="why">When one idea finishes and a new one starts, put a full stop and begin the next sentence with a capital letter. A comma is not strong enough to join them.</p>
+      <div class="fixer">
+        <p class="task">Try it: this needs two more full stops. Tap the word that ends each sentence.</p>
+        <div class="passage" id="passage"></div>
+        <p class="fixer-msg" id="fixerMsg" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="trap">
+      <h3>Trap 2: "asked if" is not a question</h3>
+      <p class="eg"><span class="no">Mr Ghost asked if he was really frightening?</span></p>
+      <p class="eg"><span class="yes">Mr Ghost asked if he was really frightening.</span></p>
+      <p class="why">This sentence only <i>tells</i> us what Mr Ghost asked. It is an <b>indirect question</b>, as in reported speech, so it ends with a full stop. His own words, “Am I really frightening?”, would get the question mark. The same goes for <i>wanted to know where …</i> and <i>I wonder why …</i>: they tell, so they take a full stop.</p>
+    </div>
+    <div class="trap">
+      <h3>Trap 3: "How" and "What" don't always ask</h3>
+      <p class="eg"><span class="no">What a beautiful morning?</span> <span class="no">How scary?</span></p>
+      <p class="eg"><span class="yes">What a beautiful morning! · How scary!</span></p>
+      <p class="why"><b>What a …</b> and <b>How + a describing word</b> show a strong feeling, so they take an exclamation mark. Only a real question takes a question mark: <i>What is your name?</i> · <i>How old are you?</i></p>
+    </div>
+  </section>
+
+  <!-- 4. CASES -->
+  <section id="cases">
+    <h2>Each stamp's jobs</h2>
+    <p class="sub">Examples from the book, plus a few from home.</p>
+    <div class="cards">
+      <div class="card s" id="full"><h3><span class="m s">.</span> Full stop: telling sentences</h3>
+        <p>We place a full stop at the end of a sentence when it is not a question or an exclamation.</p>
+        <div class="rows">
+          <div class="row"><span class="k">a fact</span><span>This organisation provides animal welfare services to the community<span class="m s">.</span></span></div>
+          <div class="row"><span class="k">something that happened</span><span>We had chicken rice at the hawker centre<span class="m s">.</span></span></div>
+          <div class="row"><span class="k">a wish or plan</span><span>I would like to learn Spanish<span class="m s">.</span></span></div>
+        </div></div>
+      <div class="card s" id="abbr"><h3><span class="m s">.</span> Full stop: shortened words and initials</h3>
+        <div class="rows">
+          <div class="row"><span class="k">to make a word shorter (abbreviations)</span><span>No<span class="m s">.</span> 5 (number) · e<span class="m s">.</span>g<span class="m s">.</span> (for example) · Dept<span class="m s">.</span> of Science (Department)</span></div>
+          <div class="row"><span class="k">after initials</span><span>S<span class="m s">.</span>P<span class="m s">.</span>C<span class="m s">.</span>A<span class="m s">.</span> (Society for the Prevention of Cruelty to Animals) · J<span class="m s">.</span>J<span class="m s">.</span> Lin</span></div>
+        </div>
+        <p class="note"><b>Remember!</b> We can also write initials in a name without a full stop: <b>SPCA</b> and <b>JJ Lin</b> are correct too. Just don't mix the two styles in one word.</p></div>
+      <div class="card a" id="question"><h3><span class="m a">?</span> Question mark: direct questions</h3>
+        <div class="rows">
+          <div class="row"><span class="k">question words</span><span>Where does your grandmother live<span class="m a">?</span> · Why is the bus late<span class="m a">?</span></span></div>
+          <div class="row"><span class="k">helping words first</span><span>Do you have any tissue paper<span class="m a">?</span> · Will Peter come to the party<span class="m a">?</span> · Can I sit here<span class="m a">?</span></span></div>
+          <div class="row"><span class="k">inside speech marks</span><span>“Am I really frightening<span class="m a">?</span>” Mr Ghost asked.</span></div>
+        </div></div>
+      <div class="card b" id="exclaim"><h3><span class="m b">!</span> Exclamation mark: feelings and orders</h3>
+        <div class="rows">
+          <div class="row"><span class="k">exclamations: delight, surprise, fear or anger</span><span>How scary<span class="m b">!</span> · What a beautiful morning<span class="m b">!</span> · What an amazing story<span class="m b">!</span></span></div>
+          <div class="row"><span class="k">interjections: one word only</span><span>Help<span class="m b">!</span> · Hurray<span class="m b">!</span> · Ouch<span class="m b">!</span> · Stop<span class="m b">!</span></span></div>
+          <div class="row"><span class="k">orders</span><span>Open your books at once<span class="m b">!</span> · Keep quiet<span class="m b">!</span> · Put that back<span class="m b">!</span></span></div>
+        </div></div>
+    </div>
+  </section>
+
+  <!-- 5. SPECIAL CASES -->
+  <section id="specials">
+    <h2>Two small details</h2>
+    <div class="specials">
+      <div class="special"><h3>A tiny question at the end</h3>
+        <p>A telling sentence with a short question added at the end becomes a question. It needs a question mark.</p>
+        <p class="eg">Ms Chan is our class teacher, isn't she<span class="m a">?</span></p>
+        <p class="eg">It's hot today, isn't it<span class="m a">?</span></p></div>
+      <div class="special"><h3>A shortened word at the end</h3>
+        <p>Keep the dots of the shortened word. A question mark or exclamation mark still goes after them, but a telling sentence needs only one full stop.</p>
+        <p class="eg">What is S.P.C.A.<span class="m a">?</span></p>
+        <p class="eg">We gave old towels to the S.P.C.A<span class="m s">.</span></p></div>
+    </div>
+  </section>
+
+  <!-- 6. PRACTICE -->
+  <section id="practice">
+    <h2>Stamp it</h2>
+    <p class="sub">Each attempt draws <span id="qbDraw">15</span> questions from a bank of <span id="qbBank">106</span>, so every try is different. The questions get trickier as you go. Finish them all to see which parts to look at again.</p>
+    <div class="qb" id="qb">
+      <div class="qb-bar">
+        <div><div class="qb-label">Your score</div><div class="qb-score" id="qbScore">0 / 15</div><div class="qb-progress" id="qbProgress">0 of 15 answered</div></div>
+        <button class="qb-new" id="qbNew" type="button">New quiz</button>
+      </div>
+      <div class="qb-list" id="qbList"></div>
+      <div class="qb-summary" id="qbSummary" hidden></div>
+    </div>
+  </section>
+
+  <!-- 7. PIN THIS UP -->
+  <section class="pin">
+    <h2>Pin This Up</h2>
+    <ul>
+      <li><span class="m a">?</span> <b>Asking:</b> a direct question, and a tiny question at the end (<i>isn't she?</i>).</li>
+      <li><span class="m b">!</span> <b>Strong feelings and orders:</b> <i>Help!</i> · <i>How scary!</i> · <i>What a mess!</i> · <i>Keep quiet!</i></li>
+      <li><span class="m s">.</span> <b>Telling:</b> everything else, including "asked if" sentences.</li>
+      <li><span class="m s">.</span> <b>Short forms and initials:</b> No. 5 · e.g. · Dept. · S.P.C.A. · J.J. Lin (or SPCA, JJ Lin).</li>
+      <li><b>New idea, new sentence:</b> full stop, then a capital letter.</li>
+    </ul>
+    <p class="chant">Telling? A dot. Asking? A hook.<br>A feeling or an order? A stick and a dot. Look!</p>
+  </section>
+
+  <footer>My Grammar Shelf · P3–P4 shelf, Lesson 02 · Book 1B + 1D</footer>
+</div>
+
+<script>
+(function () {
+  /* ---------- Hero: the sentence counter ---------- */
+  /* [sentence, right mark, why it's right, hint after a wrong stamp] */
+  const SLIPS = [
+    ['Where does your grandmother live', '?', 'It asks something, so it is a question.', 'Read it aloud. Is it telling us something, or asking?'],
+    ['There are many charities in Singapore', '.', 'It tells us a fact. It is not a question or an exclamation.', 'It isn\'t asking, and there is no strong feeling. It just tells.'],
+    ['Help! Help! What a scary place', '!', '"What a …" shows a strong feeling: fear.', 'Imagine the boy running from the ghost. How does he feel?'],
+    ['Keep quiet', '!', 'It is an order, and orders take an exclamation mark.', 'Someone is telling you to do something. What kind of sentence is that?'],
+    ['Mr Ghost asked if he was really frightening', '.', 'It only tells us what he asked. It isn\'t his own question, so it takes a full stop.', 'Careful! Is this Mr Ghost\'s own question, or a sentence telling us what he asked?'],
+    ['How scary', '!', '"How + a describing word" shows a strong feeling. It isn\'t really asking.', 'It starts with "How", but is it really asking something?'],
+    ['Ms Chan is our class teacher, isn\'t she', '?', 'The tiny question at the end, "isn\'t she", makes it a question.', 'Look at the last two words. What do they do?'],
+    ['What is S.P.C.A.', '?', 'It asks a question. The dots belong to S.P.C.A., and the question mark still goes after them.', 'The dots belong to S.P.C.A. What is the whole sentence doing?']
+  ];
+  const NAMES = { '.': 'full stop', '?': 'question mark', '!': 'exclamation mark' };
+  const CLS = { '.': 's', '?': 'a', '!': 'b' };
+  const textEl = document.getElementById('slipText'), noEl = document.getElementById('slipNo');
+  const msg = document.getElementById('counterMsg'), next = document.getElementById('slipNext'), post = document.getElementById('postmark');
+  const stamps = [...document.querySelectorAll('.stamp')];
+  let k = 0, done = false;
+  function esc1(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function showSlip() {
+    done = false;
+    textEl.innerHTML = '<span>' + esc1(SLIPS[k][0]) + '</span><span class="gap"></span>';
+    noEl.textContent = 'SLIP ' + (k + 1) + ' OF ' + SLIPS.length;
+    msg.textContent = 'Which stamp does this sentence need?';
+    next.hidden = true; post.hidden = true;
+    stamps.forEach(s => s.disabled = false);
+  }
+  stamps.forEach(s => s.addEventListener('click', () => {
+    if (done) return;
+    const mk = s.dataset.mark, slip = SLIPS[k];
+    if (mk === slip[1]) {
+      done = true;
+      textEl.innerHTML = '<span>' + esc1(slip[0]) + '</span><span class="ink m ' + CLS[mk] + '">' + mk + '</span>';
+      msg.innerHTML = '<b class="good">Stamped!</b> ' + slip[2];
+      post.hidden = false; post.style.color = 'var(--' + ({ '.': 'stop', '?': 'ask', '!': 'bang' })[mk] + ')';
+      stamps.forEach(b => b.disabled = b !== s);
+      next.hidden = false;
+      next.textContent = k === SLIPS.length - 1 ? 'Start the pile again ↺' : 'Next slip →';
+    } else {
+      s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake');
+      msg.innerHTML = '<b class="try">Not the ' + NAMES[mk] + '.</b> ' + slip[3];
+    }
+  }));
+  next.addEventListener('click', () => { k = (k + 1) % SLIPS.length; showSlip(); });
+  showSlip();
+
+  /* ---------- Trap 1: find where each sentence ends ---------- */
+  const PASSAGE = 'We went to Jurong Bird Park on Sunday we saw pink flamingos and noisy parrots then we had lunch at a hawker centre.'.split(' ');
+  const ENDS = { 7: 'Sunday', 14: 'parrots' };   /* index of the word a sentence ends on */
+  const pas = document.getElementById('passage'), fmsg = document.getElementById('fixerMsg');
+  let found = 0;
+  PASSAGE.forEach((w, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'w'; b.textContent = w;
+    b.addEventListener('click', () => {
+      if (b.classList.contains('done')) return;
+      if (ENDS[i]) {
+        b.classList.add('done'); b.innerHTML = esc1(w) + '<span class="dot">.</span>';
+        const nb = pas.children[i + 1];
+        nb.innerHTML = '<span class="cap">' + nb.textContent.charAt(0).toUpperCase() + '</span>' + esc1(nb.textContent.slice(1));
+        found++;
+        fmsg.innerHTML = found < 2
+          ? '<b class="good">Yes!</b> The first idea ends after "' + w + '". A full stop goes there, and the next word gets a capital. One more to find.'
+          : '<b class="good">All fixed!</b> Three sentences now, each with a full stop and a capital letter.';
+      } else if (i === PASSAGE.length - 1) {
+        fmsg.innerHTML = '<b class="try">That one already has its full stop.</b> Look for the places where a new idea starts.';
+      } else {
+        b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+        fmsg.innerHTML = '<b class="try">Not there.</b> The sentence isn\'t finished after "' + w + '". Keep reading until one idea is complete.';
+      }
+    });
+    pas.appendChild(b);
+  });
+
+  { /* qb-start: quiz engine in its own scope, so its names can't clash with the lesson's */
+  /* ================= QUIZ: question bank (106 questions) ================= */
+  const LESSON_KEY = "shelf-middle-02";
+  const QB_BANDS = [6, 5, 4];
+  const QB_TEXT = {"ask": {"check": "Is the punctuation correct?", "pick": "Which one is correct?", "fill": "Which one fits the gap?", "spot": "Tap the part with the punctuation mistake."}, "yn": ["Needs fixing", "Correct"], "speak": true, "right": ["Stamped!", "Well done!", "Spot on!"], "wrong": "Not quite.", "summary": {"perfect": "Every slip stamped right! Try a new set to make sure it sticks.", "review": "Look at these again"}};
+  const TAGS = {
+    end: { label: "Full stop: telling sentences", href: '#full' },
+    runon: { label: "Two sentences squashed together", href: '#traps' },
+    abbr: { label: "Shortened words: No., e.g., Dept.", href: '#abbr' },
+    init: { label: "Initials: S.P.C.A., J.J. Lin", href: '#abbr' },
+    ques: { label: "Question mark: direct questions", href: '#question' },
+    indirect: { label: "\"asked if\" sentences end with a full stop", href: '#traps' },
+    feel: { label: "Exclamations and interjections", href: '#exclaim' },
+    order: { label: "Exclamation mark for orders", href: '#exclaim' },
+    howwhat: { label: "\"How\" and \"What\": asking or exclaiming?", href: '#traps' },
+  };
+  const BANK = [
+    {"id": "f01", "t": "fill", "d": 1, "tag": "end", "q": "My cousin lives in Tampines___", "o": [".", "?"], "why": "It tells us something, so it ends with a full stop.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f02", "t": "fill", "d": 1, "tag": "end", "q": "We had chicken rice for lunch___", "o": [".", "?"], "why": "It tells us what happened, so it ends with a full stop.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f03", "t": "fill", "d": 1, "tag": "end", "q": "I would like to learn Spanish___", "o": [".", "?"], "why": "It tells us a wish. It is not a question, so it takes a full stop.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f04", "t": "fill", "d": 2, "tag": "end", "q": "The library opens at ten o'clock___", "o": [".", "?", "!"], "why": "It is a plain fact, with no question and no strong feeling.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f05", "t": "fill", "d": 2, "tag": "end", "q": "Brenda sits next to me in class___", "o": [".", "?", "!"], "why": "It just tells us something, so it takes a full stop.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f06", "t": "fill", "d": 3, "tag": "end", "q": "My father takes the MRT to work every day___", "o": [".", "?", "!"], "why": "It tells us a fact, so it ends with a full stop.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "c01", "t": "check", "d": 1, "tag": "end", "q": "Our school hall is on the second floor.", "a": 1, "why": "It tells us a fact, so the full stop is right."},
+    {"id": "c02", "t": "check", "d": 1, "tag": "end", "q": "Siti plays the piano every evening?", "a": 0, "why": "It tells us something; it doesn't ask. It needs a full stop: … every evening."},
+    {"id": "c03", "t": "check", "d": 2, "tag": "end", "q": "There are many charities in Singapore.", "a": 1, "why": "A telling sentence ends with a full stop."},
+    {"id": "c04", "t": "check", "d": 2, "tag": "end", "q": "My grandmother grows chillies in pots?", "a": 0, "why": "It tells us a fact, so it needs a full stop, not a question mark."},
+    {"id": "p01", "t": "pick", "d": 2, "tag": "end", "ask": "Which sentence ends with the correct stamp?", "o": ["We visited the zoo on Saturday.", "We visited the zoo on Saturday?", "We visited the zoo on Saturday"], "why": "A telling sentence needs an ending, and the ending is a full stop."},
+    {"id": "p02", "t": "pick", "d": 3, "tag": "end", "ask": "Which sentence needs a full stop?", "o": ["The bus was late this morning", "Was the bus late this morning", "Why was the bus late this morning"], "why": "Only the first one tells. The other two ask, so they need question marks."},
+    {"id": "f07", "t": "fill", "d": 1, "tag": "runon", "q": "The bookshop was very big___ found many books.", "o": [". They", " they", ", they"], "why": "Two ideas, two sentences: a full stop, then a capital letter.", "ask": "How should the two sentences be joined?"},
+    {"id": "f08", "t": "fill", "d": 2, "tag": "runon", "q": "It started to rain___ ran home quickly.", "o": [". We", " we", ", we"], "why": "The first idea ends after \"rain\". Put a full stop and start the next sentence with a capital.", "ask": "How should the two sentences be joined?"},
+    {"id": "f09", "t": "fill", "d": 2, "tag": "runon", "q": "Jenny's mother bought a cookbook___ wanted to make some special dishes.", "o": [". She", " she", ", she"], "why": "Two sentences: a full stop after \"cookbook\", then \"She\" with a capital.", "ask": "How should the two sentences be joined?"},
+    {"id": "f10", "t": "fill", "d": 3, "tag": "runon", "q": "My brother fell off his bicycle___ hurt his knee.", "o": [". He", " he", ", he"], "why": "A comma isn't strong enough to join two sentences. Use a full stop and a capital.", "ask": "How should the two sentences be joined?"},
+    {"id": "c05", "t": "check", "d": 1, "tag": "runon", "q": "The bookshop was very big they found many books.", "a": 0, "why": "Two sentences are squashed together: … very big. They found …"},
+    {"id": "c06", "t": "check", "d": 2, "tag": "runon", "q": "We went to the supermarket. We bought some groceries.", "a": 1, "why": "Each sentence has its own full stop and capital letter."},
+    {"id": "c07", "t": "check", "d": 2, "tag": "runon", "q": "Mei finished her homework then she watched TV.", "a": 0, "why": "Two sentences are squashed together: … her homework. Then she watched TV."},
+    {"id": "c08", "t": "check", "d": 3, "tag": "runon", "q": "The cat was hungry, it ate all its food.", "a": 0, "why": "A comma can't join two sentences: The cat was hungry. It ate all its food."},
+    {"id": "c09", "t": "check", "d": 3, "tag": "runon", "q": "Ravi was tired. He went to bed early.", "a": 1, "why": "Two sentences, each with a full stop and a capital letter."},
+    {"id": "p03", "t": "pick", "d": 2, "tag": "runon", "ask": "Which is punctuated correctly?", "o": ["Later, we went to the supermarket. We bought some groceries there.", "Later, we went to the supermarket we bought some groceries there.", "Later, we went to the supermarket, we bought some groceries there."], "why": "The first sentence ends after \"supermarket\", so it needs a full stop and a capital."},
+    {"id": "p04", "t": "pick", "d": 3, "tag": "runon", "ask": "Which is punctuated correctly?", "o": ["Aunty Lim baked a cake. It was delicious.", "Aunty Lim baked a cake it was delicious.", "Aunty Lim baked a cake, it was delicious."], "why": "Two ideas, so two sentences."},
+    {"id": "s01", "t": "spot", "d": 2, "tag": "runon", "parts": ["Last week", "Jenny went to a bookshop", "the bookshop", "was very big."], "a": 2, "why": "A new sentence starts here: … a bookshop. The bookshop was very big.", "ask": "Where is the missing full stop and capital?"},
+    {"id": "s02", "t": "spot", "d": 3, "tag": "runon", "parts": ["We had dinner", "at a food court", "then we", "went home."], "a": 2, "why": "A new sentence starts at \"then\": … at a food court. Then we went home.", "ask": "Where is the missing full stop and capital?"},
+    {"id": "f11", "t": "fill", "d": 1, "tag": "abbr", "q": "Our house is at ___ 5 Jalan Bunga.", "o": ["No.", "No?", "No!"], "why": "\"No.\" is short for \"number\". The full stop shows the word is shortened."},
+    {"id": "f12", "t": "fill", "d": 2, "tag": "abbr", "q": "Bring some fruit, ___ apples or bananas.", "o": ["e.g.", "e?g?", "e!g!"], "why": "\"e.g.\" means \"for example\". It is a shortened form, so it takes full stops."},
+    {"id": "f13", "t": "fill", "d": 3, "tag": "abbr", "q": "My uncle works in the ___ of Science.", "o": ["Dept.", "Dept?", "Dept,"], "why": "\"Dept.\" is short for \"Department\", so it takes a full stop."},
+    {"id": "c10", "t": "check", "d": 1, "tag": "abbr", "q": "My seat is No. 5.", "a": 1, "why": "\"No.\" is short for number, and the sentence ends with one full stop."},
+    {"id": "c11", "t": "check", "d": 2, "tag": "abbr", "q": "We need some fruit, e,g, apples and pears.", "a": 0, "why": "\"e.g.\" takes full stops, not commas."},
+    {"id": "c12", "t": "check", "d": 3, "tag": "abbr", "q": "The meeting is in the Dept. of Science.", "a": 1, "why": "\"Dept.\" is a shortened word, so the full stop is right."},
+    {"id": "p05", "t": "pick", "d": 1, "tag": "abbr", "ask": "Why is there a full stop in \"No. 5\"?", "o": ["It shows that \"number\" has been made shorter.", "It shows that the sentence has ended.", "It shows that someone is asking a question."], "why": "We use a full stop to make a word shorter. This is called an abbreviation."},
+    {"id": "p06", "t": "pick", "d": 2, "tag": "abbr", "ask": "What does \"e.g.\" mean?", "o": ["for example", "the end", "and so on"], "why": "\"e.g.\" means \"for example\": We sell books, e.g. novels and magazines."},
+    {"id": "p07", "t": "pick", "d": 3, "tag": "abbr", "ask": "What is a shortened word with a full stop called?", "o": ["an abbreviation", "an exclamation", "an interjection"], "why": "A word made shorter, like Dept. or No., is an abbreviation."},
+    {"id": "s03", "t": "spot", "d": 2, "tag": "abbr", "parts": ["They sell", "many books,", "e,g,", "novels and comics."], "a": 2, "why": "\"e.g.\" takes full stops, not commas."},
+    {"id": "f14", "t": "fill", "d": 1, "tag": "init", "q": "S.P.C.A. stands for the Society for the Prevention of Cruelty to ___.", "o": ["Animals", "Children"], "why": "The S.P.C.A. looks after animals. Each letter stands for a word.", "ask": "Which word does the last initial stand for?"},
+    {"id": "f15", "t": "fill", "d": 2, "tag": "init", "q": "J.J. Lin is a famous Singaporean singer___", "o": [".", "?"], "why": "\"J.J.\" has full stops after the initials, and the telling sentence ends with a full stop.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "c13", "t": "check", "d": 1, "tag": "init", "q": "J.J. Lin sang at the concert.", "a": 1, "why": "Initials can have a full stop after each letter."},
+    {"id": "c14", "t": "check", "d": 2, "tag": "init", "q": "JJ Lin sang at the concert.", "a": 1, "why": "The book says we can also write initials without full stops. This is correct too."},
+    {"id": "c15", "t": "check", "d": 2, "tag": "init", "q": "We gave old towels to the S.P.C.A.", "a": 1, "why": "The full stops after the initials are right, and one full stop is enough at the end."},
+    {"id": "c16", "t": "check", "d": 3, "tag": "init", "q": "My favourite author is J.K Rowling.", "a": 0, "why": "Don't mix the two styles in one word: J.K. Rowling or JK Rowling."},
+    {"id": "p08", "t": "pick", "d": 2, "tag": "init", "ask": "Why does \"S.P.C.A.\" have full stops?", "o": ["Each letter is the first letter of a word.", "It is four short sentences.", "It is a question."], "why": "Each letter stands for a word: Society, Prevention, Cruelty, Animals. A full stop comes after each initial."},
+    {"id": "p09", "t": "pick", "d": 3, "tag": "init", "ask": "Which one is NOT correct?", "o": ["S.P.CA.", "S.P.C.A.", "SPCA"], "why": "Initials can all have full stops (S.P.C.A.) or none (SPCA), but don't mix them."},
+    {"id": "p10", "t": "pick", "d": 3, "tag": "init", "ask": "Which sentence is correct?", "o": ["J.J. Lin and K.T. Ong are singers.", "J.J Lin and K.T. Ong are singers.", "J.J. Lin and K.T Ong are singers."], "why": "Each initial in a name has its own full stop."},
+    {"id": "f16", "t": "fill", "d": 1, "tag": "ques", "q": "Where does your grandmother live___", "o": ["?", "."], "why": "It asks something, so it ends with a question mark.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f17", "t": "fill", "d": 1, "tag": "ques", "q": "Do you have any tissue paper___", "o": ["?", "."], "why": "It begins with \"Do you\" and asks something, so it takes a question mark.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f18", "t": "fill", "d": 1, "tag": "ques", "q": "Can I borrow your eraser___", "o": ["?", "."], "why": "It asks for something, so it ends with a question mark.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f19", "t": "fill", "d": 2, "tag": "ques", "q": "Why are you late for school___", "o": ["?", ".", "!"], "why": "\"Why\" begins a real question here, so it takes a question mark.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f20", "t": "fill", "d": 2, "tag": "ques", "q": "Ms Chan is our class teacher, isn't she___", "o": ["?", ".", "!"], "why": "The tiny question at the end, \"isn't she\", turns it into a question.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f21", "t": "fill", "d": 3, "tag": "ques", "q": "You have finished your homework, haven't you___", "o": ["?", ".", "!"], "why": "\"haven't you\" is a tiny question at the end, so it needs a question mark.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f22", "t": "fill", "d": 3, "tag": "ques", "q": "What is S.P.C.A.___", "o": ["?", ".", "!"], "why": "The dots belong to S.P.C.A. The sentence asks a question, so a question mark goes after them.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "c17", "t": "check", "d": 1, "tag": "ques", "q": "Will Peter come to the party?", "a": 1, "why": "It asks something, so the question mark is right."},
+    {"id": "c18", "t": "check", "d": 1, "tag": "ques", "q": "How old is your sister.", "a": 0, "why": "It asks a real question, so it needs a question mark: How old is your sister?"},
+    {"id": "c19", "t": "check", "d": 2, "tag": "ques", "q": "Are you coming to Speech Day.", "a": 0, "why": "It asks something, so it needs a question mark."},
+    {"id": "c20", "t": "check", "d": 2, "tag": "ques", "q": "It's very hot today, isn't it?", "a": 1, "why": "\"isn't it\" is a tiny question at the end, so the question mark is right."},
+    {"id": "c21", "t": "check", "d": 3, "tag": "ques", "q": "“Am I really frightening?” Mr Ghost asked.", "a": 1, "why": "His own words ask a question, so the question mark goes inside the speech marks."},
+    {"id": "p11", "t": "pick", "d": 2, "tag": "ques", "ask": "Which sentence is a direct question?", "o": ["Where is the nearest MRT station?", "Tell me where the MRT station is.", "Mum asked where the MRT station was."], "why": "A direct question uses the exact words someone asks."},
+    {"id": "p12", "t": "pick", "d": 3, "tag": "ques", "ask": "Which sentence needs a question mark?", "o": ["We are going to the zoo, aren't we", "We are going to the zoo tomorrow", "Mei asked if we were going to the zoo"], "why": "\"aren't we\" is a tiny question at the end."},
+    {"id": "s04", "t": "spot", "d": 2, "tag": "ques", "parts": ["When", "does the", "next bus", "come."], "a": 3, "why": "It asks something, so it needs a question mark: … come?"},
+    {"id": "f23", "t": "fill", "d": 1, "tag": "indirect", "q": "Maggie asked if she could use the bathroom___", "o": [".", "?"], "why": "It only tells us what Maggie asked, so it takes a full stop.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f24", "t": "fill", "d": 2, "tag": "indirect", "q": "Mr Ghost asked if he was really frightening___", "o": [".", "?"], "why": "It is an indirect question in reported speech, so it ends with a full stop.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f25", "t": "fill", "d": 2, "tag": "indirect", "q": "The teacher asked us why we were late___", "o": [".", "?"], "why": "It tells us what the teacher asked. It is not her exact words, so it takes a full stop.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f26", "t": "fill", "d": 3, "tag": "indirect", "q": "Dad wanted to know where I had put the keys___", "o": [".", "?"], "why": "It tells us what Dad wanted to know, so it ends with a full stop.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "c22", "t": "check", "d": 1, "tag": "indirect", "q": "Ali asked me where I lived?", "a": 0, "why": "It tells us what Ali asked, so it needs a full stop: … where I lived."},
+    {"id": "c23", "t": "check", "d": 2, "tag": "indirect", "q": "Grandma asked if I was hungry.", "a": 1, "why": "It is an indirect question, so the full stop is right."},
+    {"id": "c24", "t": "check", "d": 2, "tag": "indirect", "q": "Wei Ling asked whether the shop was open?", "a": 0, "why": "It only tells us what she asked, so it needs a full stop."},
+    {"id": "c25", "t": "check", "d": 3, "tag": "indirect", "q": "I wonder why the sky is blue.", "a": 1, "why": "It tells us what I wonder. It isn't asking anyone, so it takes a full stop."},
+    {"id": "p13", "t": "pick", "d": 2, "tag": "indirect", "ask": "Which sentence is correct?", "o": ["Mr Ghost asked if he was really frightening.", "Mr Ghost asked if he was really frightening?", "Mr Ghost asked if he was really frightening!"], "why": "It is reported speech, an indirect question, so it takes a full stop."},
+    {"id": "p14", "t": "pick", "d": 3, "tag": "indirect", "ask": "Which sentence needs a question mark?", "o": ["“Is the shop open?”", "She asked if the shop was open.", "She wanted to know whether the shop was open."], "why": "Only the exact question, in speech marks, takes a question mark."},
+    {"id": "s05", "t": "spot", "d": 3, "tag": "indirect", "parts": ["Raju", "asked his mother", "if he could", "go out to play?"], "a": 3, "why": "It tells us what Raju asked, so it needs a full stop: … go out to play."},
+    {"id": "f27", "t": "fill", "d": 1, "tag": "feel", "q": "Hurray___ We won the match!", "o": ["!", "?"], "why": "\"Hurray\" is an interjection: one word showing great delight.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f28", "t": "fill", "d": 1, "tag": "feel", "q": "Ouch___ That hurt!", "o": ["!", "?"], "why": "\"Ouch\" is a sudden feeling, so it takes an exclamation mark.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f29", "t": "fill", "d": 1, "tag": "feel", "q": "Help___ Help!", "o": ["!", "?"], "why": "\"Help\" is a cry of fear, so it takes an exclamation mark.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f30", "t": "fill", "d": 2, "tag": "feel", "q": "What a beautiful morning___", "o": ["!", "?"], "why": "\"What a …\" shows a strong feeling. It isn't asking anything.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f31", "t": "fill", "d": 2, "tag": "feel", "q": "What an amazing story___", "o": ["!", "?"], "why": "\"What an …\" shows delight, so it takes an exclamation mark.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f32", "t": "fill", "d": 3, "tag": "feel", "q": "How delicious this durian is___", "o": ["!", "?"], "why": "It shows great delight. It isn't asking how delicious it is.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "c26", "t": "check", "d": 1, "tag": "feel", "q": "Wow! What a big birthday cake!", "a": 1, "why": "Both show surprise and delight, so the exclamation marks are right."},
+    {"id": "c27", "t": "check", "d": 2, "tag": "feel", "q": "Oh no? I forgot my water bottle!", "a": 0, "why": "\"Oh no\" is a sudden feeling, not a question: Oh no!"},
+    {"id": "c28", "t": "check", "d": 2, "tag": "feel", "q": "What a mess!", "a": 1, "why": "\"What a …\" shows a strong feeling, so the exclamation mark is right."},
+    {"id": "c29", "t": "check", "d": 3, "tag": "feel", "q": "What a scary place?", "a": 0, "why": "It shows fear. It isn't a question: What a scary place!"},
+    {"id": "p15", "t": "pick", "d": 1, "tag": "feel", "ask": "Which word is an interjection?", "o": ["Hurray!", "Hurray, we won the match.", "We won the match."], "why": "An interjection is a one-word exclamation."},
+    {"id": "p16", "t": "pick", "d": 2, "tag": "feel", "ask": "Which feeling does an exclamation mark show?", "o": ["a sudden or strong feeling", "a plain fact", "a question"], "why": "Exclamation marks show feelings like great delight, surprise or anger."},
+    {"id": "s06", "t": "spot", "d": 2, "tag": "feel", "parts": ["Yay?", "We are going", "to the beach", "today!"], "a": 0, "why": "\"Yay\" shows delight, so it needs an exclamation mark: Yay!"},
+    {"id": "f33", "t": "fill", "d": 1, "tag": "order", "q": "Open your books at once___", "o": ["!", "?"], "why": "It is an order, so it takes an exclamation mark.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f34", "t": "fill", "d": 1, "tag": "order", "q": "Stop___ Don't cross the road!", "o": ["!", "?"], "why": "\"Stop\" is an order, so it takes an exclamation mark.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f35", "t": "fill", "d": 2, "tag": "order", "q": "Put that back___", "o": ["!", "?"], "why": "It tells someone what to do. Orders take an exclamation mark.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f36", "t": "fill", "d": 2, "tag": "order", "q": "Don't take my book___", "o": ["!", "?"], "why": "It is an order, so it takes an exclamation mark.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f37", "t": "fill", "d": 3, "tag": "order", "q": "Get away from the fire at once___", "o": ["!", "?"], "why": "It is an urgent order, so it takes an exclamation mark.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "c30", "t": "check", "d": 1, "tag": "order", "q": "Keep quiet!", "a": 1, "why": "It is an order, so the exclamation mark is right."},
+    {"id": "c31", "t": "check", "d": 2, "tag": "order", "q": "Come here at once?", "a": 0, "why": "It is an order, not a question: Come here at once!"},
+    {"id": "c32", "t": "check", "d": 2, "tag": "order", "q": "Don't touch the hot pan!", "a": 1, "why": "It is a warning order, so the exclamation mark is right."},
+    {"id": "c33", "t": "check", "d": 3, "tag": "order", "q": "Sit down and stop talking?", "a": 0, "why": "The teacher is giving an order, so it needs an exclamation mark."},
+    {"id": "p17", "t": "pick", "d": 2, "tag": "order", "ask": "Which sentence is an order?", "o": ["Wash your hands now!", "I washed my hands.", "Did you wash your hands?"], "why": "An order tells someone what to do."},
+    {"id": "p18", "t": "pick", "d": 3, "tag": "order", "ask": "Which sentence uses the exclamation mark for an order?", "o": ["Put on your seat belt now!", "What a long trip!", "Hurray!"], "why": "The other two show feelings. Only the first tells someone what to do."},
+    {"id": "f38", "t": "fill", "d": 1, "tag": "howwhat", "q": "What is your name___", "o": ["?", "!"], "why": "It is a real question asking for an answer.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f39", "t": "fill", "d": 2, "tag": "howwhat", "q": "How old is your brother___", "o": ["?", "!"], "why": "It asks for an answer, so it takes a question mark.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f40", "t": "fill", "d": 2, "tag": "howwhat", "q": "How scary___", "o": ["!", "?"], "why": "\"How + a describing word\" shows a strong feeling here. It isn't asking.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f41", "t": "fill", "d": 3, "tag": "howwhat", "q": "What a lovely surprise___", "o": ["!", "?"], "why": "\"What a …\" shows delight. It isn't a question.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "f42", "t": "fill", "d": 3, "tag": "howwhat", "q": "What time does the movie start___", "o": ["?", "!"], "why": "\"What time does …\" asks for an answer, so it takes a question mark.", "ask": "Which ending stamp does this sentence need?"},
+    {"id": "c34", "t": "check", "d": 1, "tag": "howwhat", "q": "How are you today?", "a": 1, "why": "It is a real question, so the question mark is right."},
+    {"id": "c35", "t": "check", "d": 2, "tag": "howwhat", "q": "How kind you are?", "a": 0, "why": "It shows a feeling, not a question: How kind you are!"},
+    {"id": "c36", "t": "check", "d": 3, "tag": "howwhat", "q": "What do you want for dinner!", "a": 0, "why": "It asks for an answer: What do you want for dinner?"},
+    {"id": "c37", "t": "check", "d": 3, "tag": "howwhat", "q": "How tall the giraffe is!", "a": 1, "why": "It shows surprise. It isn't asking how tall, so the exclamation mark is right."},
+    {"id": "p19", "t": "pick", "d": 2, "tag": "howwhat", "ask": "Which sentence needs a question mark?", "o": ["What colour is your bag", "What a colourful bag", "How colourful your bag is"], "why": "Only the first asks for an answer."},
+    {"id": "p20", "t": "pick", "d": 3, "tag": "howwhat", "ask": "Which sentence needs an exclamation mark?", "o": ["How noisy the class is", "How many pupils are in the class", "How does the class get to the hall"], "why": "\"How noisy the class is\" shows a feeling. The other two ask."},
+    {"id": "s07", "t": "spot", "d": 3, "tag": "howwhat", "parts": ["Look at the fireworks!", "How bright", "they are?", "I love them."], "a": 2, "why": "\"How bright they are\" shows delight, so it needs an exclamation mark."},
+  ];
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson) =================
+     Needs, defined above it: LESSON_KEY, TAGS, BANK.
+     Optional: QB_BANDS = [easy, medium, tricky] questions per attempt (default 7/7/6 = 20);
+     QB_TEXT = { ask: {...}, yn: [...], right: [...], wrong: '...', speak: true, summary: {...} }.
+     Each attempt draws BAND_SIZES questions (easy, medium, tricky). The draw builds many
+     candidate quizzes and keeps the best: every tag present, 3+ of each type, balanced
+     check answers, unseen questions first. Options are shuffled; ids seen are remembered. */
+  const BAND_SIZES = (typeof QB_BANDS !== 'undefined') ? QB_BANDS : [7, 7, 6];
+  const DRAW = BAND_SIZES.reduce((a, b) => a + b, 0);
+  const TYPE_TARGET = Math.max(1, Math.min(3, Math.floor(DRAW / new Set(BANK.map(q => q.t)).size)));   // e.g. 20 Qs → 3 of each type, 10 Qs with 4 types → 2
+  const QBT = (typeof QB_TEXT !== 'undefined') ? QB_TEXT : {};
+  const ASK = Object.assign({
+    check: 'Is this sentence correct?',
+    pick:  'Pick the correct sentence.',
+    fill:  'Which choice fills the gap correctly?',
+    spot:  'Tap the part with the mistake.'
+  }, QBT.ask || {});
+  const YN = QBT.yn || ['Needs fixing', 'Correct'];
+  const RIGHT = QBT.right || ['Correct!'];
+  const WRONG = QBT.wrong || 'Not quite.';
+  const SUM = Object.assign({
+    perfect: 'A perfect run! Try another set to make sure it sticks.',
+    high: 'Strong work. Have a quick look at the areas below, then try a fresh set.',
+    mid: 'Good progress. Re-read the parts below before your next attempt.',
+    low: 'Worth another look at the lesson. Start with the areas below, then try a fresh set.',
+    review: 'Areas to review'
+  }, QBT.summary || {});
+  const CAN_SPEAK = !!QBT.speak && typeof window !== 'undefined' && !!window.speechSynthesis &&
+    typeof window.speechSynthesis.speak === 'function' && typeof SpeechSynthesisUtterance !== 'undefined';
+  function speak(text) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* no speech on this device */ }
+  }
+
+  const store = {
+    get(k, fallback) { try { const v = localStorage.getItem(LESSON_KEY + ':' + k); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+    set(k, v) { try { localStorage.setItem(LESSON_KEY + ':' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable: quiz still works */ } }
+  };
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function buildCandidate(seen) {
+    const chosen = [], tagN = {}, typeN = {};
+    let fixN = 0, okN = 0;
+    for (let band = 1; band <= 3; band++) {
+      const picks = [];
+      for (let k = 0; k < BAND_SIZES[band - 1]; k++) {
+        let best = null, bestScore = -Infinity;
+        BANK.forEach(q => {
+          if (q.d !== band || picks.includes(q)) return;
+          let s = Math.random() * 3;
+          if (!seen.has(q.id)) s += 6;
+          if (!tagN[q.tag]) s += 12;
+          s -= (typeN[q.t] || 0) * 1.2;
+          if ((typeN[q.t] || 0) < TYPE_TARGET) s += 3;   // nudge every type up to its target
+          if (q.t === 'check') { const lean = q.a === 0 ? fixN - okN : okN - fixN; if (lean >= 1) s -= 4; }
+          if (s > bestScore) { bestScore = s; best = q; }
+        });
+        if (!best) break;
+        picks.push(best);
+        tagN[best.tag] = (tagN[best.tag] || 0) + 1;
+        typeN[best.t] = (typeN[best.t] || 0) + 1;
+        if (best.t === 'check') { if (best.a === 0) fixN++; else okN++; }
+      }
+      chosen.push(...shuffle(picks));
+    }
+    return chosen;
+  }
+
+  function rateCandidate(c, seen) {
+    const tags = new Set(c.map(q => q.tag)).size;
+    const types = {};
+    c.forEach(q => types[q.t] = (types[q.t] || 0) + 1);
+    const used = [...new Set(BANK.map(q => q.t))];
+    const minType = Math.min(...used.map(t => types[t] || 0));
+    const checks = c.filter(q => q.t === 'check');
+    const lean = Math.abs(checks.filter(q => q.a === 0).length * 2 - checks.length);
+    return (tags === Object.keys(TAGS).length ? 10000 : tags * 500)
+         + (c.length === DRAW ? 5000 : 0)
+         + Math.min(minType, TYPE_TARGET) * 300
+         + (lean <= 2 ? 200 : 0)
+         + c.filter(q => !seen.has(q.id)).length * 10;
+  }
+
+  function drawQuiz() {
+    let seen = new Set(store.get('seen', []));
+    if (BANK.length - seen.size < DRAW) seen = new Set(store.get('last', []));   // new cycle, but skip the last attempt
+    let chosen = null, bestRate = -1;
+    for (let tries = 0; tries < 200; tries++) {
+      const c = buildCandidate(seen), r = rateCandidate(c, seen);
+      if (r > bestRate) { bestRate = r; chosen = c; }
+    }
+    chosen.forEach(q => seen.add(q.id));
+    store.set('seen', [...seen]);
+    store.set('last', chosen.map(q => q.id));
+    return chosen.map(q => {
+      if (q.t === 'pick' || q.t === 'fill') {
+        const opts = shuffle(q.o.map((text, i) => ({ text, ok: i === 0 })));
+        return { q, opts, answer: opts.findIndex(o => o.ok) };
+      }
+      if (q.t === 'check') return { q, opts: YN.map(text => ({ text })), answer: q.a };
+      return { q, opts: null, answer: q.a };
+    });
+  }
+
+  const listEl = document.getElementById('qbList');
+  const scoreEl = document.getElementById('qbScore');
+  const progressEl = document.getElementById('qbProgress');
+  const summaryEl = document.getElementById('qbSummary');
+  let current = [], score = 0, done = 0, missed = [];
+
+  function updateScore() {
+    scoreEl.textContent = score + ' / ' + current.length;
+    progressEl.textContent = done + ' of ' + current.length + ' answered';
+  }
+
+  /* Small or empty options are hard to see on a button, so label them. */
+  function optLabel(text) {
+    const t = text.trim();
+    if (t === '') return '<span class="qb-note">(nothing)</span>';
+    if (t === ',') return '<span class="qb-punct">,</span> <span class="qb-note">(a comma)</span>';
+    if (t === '.') return '<span class="qb-punct">.</span> <span class="qb-note">(a full stop)</span>';
+    if (t === '?') return '<span class="qb-punct">?</span> <span class="qb-note">(a question mark)</span>';
+    if (t === '!') return '<span class="qb-punct">!</span> <span class="qb-note">(an exclamation mark)</span>';
+    return esc(text);
+  }
+  function plainLabel(text) {
+    const t = text.trim();
+    return t === '' ? 'nothing' : t === ',' ? 'a comma' : t === '.' ? 'a full stop'
+      : t === '?' ? 'a question mark' : t === '!' ? 'an exclamation mark' : '"' + t + '"';
+  }
+  function sentenceWithGap(q, text) {
+    let filler = '<span class="qb-blank">___</span>';
+    if (text !== undefined) {
+      filler = text.trim() === ''
+        ? '<span class="qb-blank qb-filled qb-none">(nothing)</span>'
+        : '<span class="qb-blank qb-filled">' + esc(text) + '</span>';
+    }
+    return esc(q.q).replace('___', filler);
+  }
+
+  function render() {
+    listEl.innerHTML = '';
+    summaryEl.hidden = true;
+    current.forEach((item, i) => {
+      const q = item.q;
+      const card = document.createElement('div');
+      card.className = 'qb-card';
+      card.dataset.type = q.t;
+      let body;
+      if (q.t === 'spot') {
+        body = '<div class="qb-spot">' + q.parts.map((p, k) =>
+          '<button type="button" class="qb-part" data-k="' + k + '">' + esc(p) + '</button>').join('') + '</div>';
+      } else if (q.t === 'fill') {
+        const cols = item.opts.length;
+        body = '<p class="qb-text">' + sentenceWithGap(q) + '</p><div class="qb-opts qb-row" style="--qb-cols:' + cols + '"></div>';
+      } else if (q.t === 'check') {
+        body = '<p class="qb-text">' + esc(q.q) + '</p><div class="qb-opts qb-row"></div>';
+      } else {
+        body = (q.q ? '<p class="qb-text">' + esc(q.q) + '</p>' : '') + '<div class="qb-opts"></div>';
+      }
+      card.innerHTML =
+        (CAN_SPEAK ? '<button type="button" class="qb-speak" aria-label="Read this question aloud">🔊 Read it to me</button>' : '') +
+        '<p class="qb-num">Question ' + (i + 1) + ' of ' + current.length + '</p>' +
+        '<p class="qb-ask">' + esc(q.ask || ASK[q.t]) + '</p>' + body +
+        '<div class="qb-feedback" role="status"></div>';
+      if (CAN_SPEAK) {
+        const bits = [q.ask || ASK[q.t]];
+        if (q.t === 'spot') bits.push(q.parts.join(' '));
+        else if (q.q) bits.push(q.q.replace('___', 'blank'));
+        const sayOpt = t => { const x = t.trim(); return x === '' ? 'nothing' : x === '.' ? 'full stop' : x === ',' ? 'comma' : x === '?' ? 'question mark' : x === '!' ? 'exclamation mark' : x; };
+        if (q.t === 'pick' || q.t === 'fill') item.opts.forEach((o, j) => bits.push((q.t === 'pick' ? String.fromCharCode(65 + j) + ': ' : '') + sayOpt(o.text)));
+        if (q.t === 'check') bits.push(YN.join(', or '));
+        const spoken = bits.map(t => t.trim().replace(/[.\s]+$/, '')).filter(Boolean)
+          .map(t => /[?!]$/.test(t) ? t : t + '.').join(' ');
+        card.querySelector('.qb-speak').addEventListener('click', () => speak(spoken));
+      }
+      if (q.t === 'spot') {
+        card.querySelectorAll('.qb-part').forEach(b => b.addEventListener('click', () => answer(i, +b.dataset.k, card)));
+      } else {
+        const opts = card.querySelector('.qb-opts');
+        item.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'qb-opt';
+          b.innerHTML = (q.t === 'pick' ? '<span class="qb-letter">' + String.fromCharCode(65 + j) + '</span>' : '') + optLabel(o.text);
+          b.addEventListener('click', () => answer(i, j, card));
+          opts.appendChild(b);
+        });
+      }
+      listEl.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function answer(i, j, card) {
+    const item = current[i];
+    if (item.done) return;
+    item.done = true; done++;
+    const q = item.q, ok = j === item.answer;
+    if (ok) score++; else missed.push(q.tag);
+    card.querySelectorAll(q.t === 'spot' ? '.qb-part' : '.qb-opt').forEach((b, k) => {
+      b.disabled = true;
+      if (k === j) b.classList.add(ok ? 'qb-correct' : 'qb-incorrect');
+      else if (k === item.answer && !ok) b.classList.add('qb-reveal');
+    });
+    if (q.t === 'fill') card.querySelector('.qb-text').innerHTML = sentenceWithGap(q, item.opts[j].text);
+    let right;
+    if (q.t === 'spot') right = 'The mistake is in "' + esc(q.parts[item.answer]) + '".';
+    else if (q.t === 'pick') right = 'The answer is ' + String.fromCharCode(65 + item.answer) + '.';
+    else right = 'The answer is ' + esc(plainLabel(item.opts[item.answer].text)) + '.';
+    const fb = card.querySelector('.qb-feedback');
+    fb.classList.add('qb-show', ok ? 'qb-fb-ok' : 'qb-fb-no');
+    fb.innerHTML = '<span class="qb-verdict">' + (ok ? RIGHT[Math.floor(Math.random() * RIGHT.length)] : WRONG + ' ' + right) + '</span>' + esc(q.why);
+    updateScore();
+    if (done === current.length) showSummary();
+  }
+
+  function showSummary() {
+    const best = Math.max(store.get('best', 0), score);
+    store.set('best', best);
+    const attempts = store.get('attempts', 0) + 1;
+    store.set('attempts', attempts);
+    const counts = {};
+    missed.forEach(t => counts[t] = (counts[t] || 0) + 1);
+    const areas = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const n = current.length;
+    let msg;
+    if (score === n) msg = SUM.perfect;
+    else if (score >= Math.ceil(n * 0.8)) msg = SUM.high;
+    else if (score >= Math.ceil(n * 0.6)) msg = SUM.mid;
+    else msg = SUM.low;
+    summaryEl.innerHTML =
+      '<h3>You scored ' + score + ' / ' + n + '</h3><p>' + msg + '</p>' +
+      (areas.length ? '<p class="qb-sum-label">' + esc(SUM.review) + '</p><ul class="qb-areas">' + areas.map(t =>
+        '<li><a href="' + TAGS[t].href + '">' + esc(TAGS[t].label) + '</a><span>' + counts[t] + ' wrong</span></li>').join('') + '</ul>' : '') +
+      '<p class="qb-meta">Attempts on this device: ' + attempts + ' · Best score: ' + best + ' / ' + n + '</p>' +
+      '<button type="button" class="qb-go" id="qbAgain">Try ' + n + ' new questions</button>';
+    summaryEl.hidden = false;
+    document.getElementById('qbAgain').addEventListener('click', () => { newQuiz(); listEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    summaryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function newQuiz() {
+    current = drawQuiz(); score = 0; done = 0; missed = [];
+    render();
+  }
+
+  const bankEl = document.getElementById('qbBank'), drawEl = document.getElementById('qbDraw');
+  if (bankEl) bankEl.textContent = BANK.length;
+  if (drawEl) drawEl.textContent = DRAW;
+  document.getElementById('qbNew').addEventListener('click', () => {
+    newQuiz();
+    listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  newQuiz();
+  } /* qb-end */
+
+})();
+</script>
+</body>
+</html>

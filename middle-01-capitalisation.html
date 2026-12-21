@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Upper Case Drawer: Capital Letters</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔠</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Fira+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #E9EEF2;
+    --surface: #FFFFFF;
+    --surface-2: #F3F6F9;
+    --ink: #1C2230;
+    --ink-soft: #50596B;
+    --upper: #B42318;  --upper-soft: #FBE1DE;   /* red ink: upper case */
+    --lower: #2F5F8A;  --lower-soft: #DDE9F4;   /* slate: lower case */
+    --wood: #6E4320;   --wood-soft: #F1E4D6;    /* the type drawers */
+    --right: #1D7A45; --right-soft: #DCF1E3;
+    --wrong: #B3261E; --wrong-soft: #F9DEDC;
+    --rule: rgba(28,34,48,0.14);
+    --font-display: 'Rye', 'Georgia', serif;
+    --font-body: 'Fira Sans', -apple-system, 'Segoe UI', sans-serif;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12161E; --surface: #1B212C; --surface-2: #222A37;
+      --ink: #EEF1F6; --ink-soft: #AEB7C6;
+      --upper: #FF8A7D; --upper-soft: #42201D;
+      --lower: #8DB9E6; --lower-soft: #1C2D40;
+      --wood: #D9A574; --wood-soft: #33261A;
+      --right: #72D69D; --right-soft: #17311F;
+      --wrong: #F48D84; --wrong-soft: #3D1F1D;
+      --rule: rgba(238,241,246,0.16);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12161E; --surface: #1B212C; --surface-2: #222A37;
+    --ink: #EEF1F6; --ink-soft: #AEB7C6;
+    --upper: #FF8A7D; --upper-soft: #42201D;
+    --lower: #8DB9E6; --lower-soft: #1C2D40;
+    --wood: #D9A574; --wood-soft: #33261A;
+    --right: #72D69D; --right-soft: #17311F;
+    --wrong: #F48D84; --wrong-soft: #3D1F1D;
+    --rule: rgba(238,241,246,0.16);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 18px; line-height: 1.55; }
+  .wrap { max-width: 700px; margin: 0 auto; padding: 22px 18px 64px; }
+  :focus-visible { outline: 3px solid var(--lower); outline-offset: 3px; }
+  .back-link {
+    display: inline-block; margin: 0 0 20px; padding: 10px 16px; min-height: 44px;
+    font-weight: 600; font-size: 15px; color: var(--ink); text-decoration: none;
+    background: var(--surface); border: 2px solid var(--rule); border-radius: 999px;
+  }
+  h1, h2 { font-family: var(--font-display); font-weight: 400; line-height: 1.12; letter-spacing: 0.01em; }
+  h2 { font-size: 30px; margin: 0 0 8px; }
+  h3 { font-family: var(--font-body); font-weight: 800; font-size: 20px; margin: 0 0 6px; }
+  section { margin-bottom: 48px; }
+  .sub { color: var(--ink-soft); margin: 0 0 18px; }
+  .book-tag { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: var(--wood); background: var(--wood-soft); border-radius: 6px; padding: 3px 9px; margin: 0 0 10px; }
+  .U { color: var(--upper); font-weight: 800; }      /* an upper case letter */
+  .l { color: var(--lower); font-weight: 600; }      /* a lower case letter */
+  .no { color: var(--wrong); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .yes { color: var(--right); font-weight: 600; }
+  .eg { font-size: 19px; margin: 0 0 6px; }
+
+  /* ---------- Hero ---------- */
+  .hero h1 { font-size: clamp(36px, 10vw, 56px); margin: 0 0 12px; }
+  .hero h1 span { color: var(--upper); }
+  .lead { font-size: 20px; margin: 0 0 18px; }
+  .press { background: var(--surface); border-radius: 18px; padding: 14px; border: 3px solid var(--rule); }
+  .drawers { display: grid; gap: 8px; margin-bottom: 14px; }
+  .drawer { background: var(--wood); border-radius: 10px; padding: 8px 8px 6px; }
+  .drawer .lab { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--surface); margin: 0 0 5px; }
+  .tiles { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 3px; }
+  .tile { font-family: 'Georgia', serif; font-weight: 700; font-size: 14px; text-align: center; line-height: 22px; border-radius: 3px; background: var(--surface-2); color: var(--ink); transition: background .2s, transform .2s; }
+  .tile.hot-u { background: var(--upper); color: var(--surface); transform: translateY(-4px); }
+  .tile.hot-l { background: var(--lower); color: var(--surface); transform: translateY(-4px); }
+  .press-q { text-align: center; font-weight: 600; margin: 0 0 4px; }
+  .left { text-align: center; color: var(--ink-soft); font-size: 15px; margin: 0 0 10px; min-height: 1.4em; }
+  .line { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 6px; }
+  .wd {
+    font: inherit; font-size: 20px; font-weight: 600; cursor: pointer; padding: 6px 9px; min-height: 46px; border-radius: 8px;
+    border: 2px dashed var(--rule); background: var(--surface-2); color: var(--ink);
+  }
+  .wd.set { border: 2px solid var(--upper); background: var(--upper-soft); cursor: default; }
+  .wd.set .cap { color: var(--upper); font-weight: 800; }
+  .wd.shake { animation: shake .4s; }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .press-msg { margin: 12px 4px 0; text-align: center; font-size: 17px; min-height: 2.8em; }
+  .press-msg b.good { color: var(--right); } .press-msg b.try { color: var(--wrong); }
+  .proof { margin: 10px 0 0; padding: 12px 14px; border-radius: 6px; background: var(--surface-2); border-left: 6px solid var(--upper);
+    font-family: 'Georgia', serif; font-size: 19px; text-align: center; }
+  .proof[hidden] { display: none; }
+  .next-btn {
+    display: block; margin: 10px auto 0; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer;
+    padding: 10px 20px; min-height: 46px; border-radius: 999px; border: none; background: var(--wood); color: var(--surface);
+  }
+  .next-btn[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .wd.shake { animation: none; } .tile { transition: none; } }
+
+  /* ---------- Rule ---------- */
+  .steps { display: grid; gap: 12px; }
+  .step { background: var(--surface); border-radius: 14px; padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start; }
+  .step .n { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 22px; background: var(--wood); color: var(--surface); }
+  .step p { margin: 0; }
+  .step .hint { margin-top: 6px; color: var(--ink-soft); }
+  .remember { margin: 14px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--upper-soft); font-weight: 600; }
+
+  /* ---------- Traps ---------- */
+  .trap { background: var(--surface); border-radius: 14px; padding: 16px 18px; border-left: 7px solid var(--wrong); margin-bottom: 12px; }
+  .trap p { margin: 0 0 8px; }
+  .trap p:last-child { margin-bottom: 0; }
+  .why { color: var(--ink-soft); font-size: 16.5px; }
+
+  /* ---------- Cases ---------- */
+  .cards { display: grid; gap: 12px; }
+  .card { background: var(--surface); border-radius: 14px; padding: 16px 18px; scroll-margin-top: 100px; }
+  .card .rows { display: grid; gap: 6px; }
+  .card .row { display: grid; grid-template-columns: 150px 1fr; gap: 10px; padding: 6px 0; border-top: 1px solid var(--rule); }
+  .card .row:first-child { border-top: none; }
+  .card .k { font-weight: 600; color: var(--ink-soft); font-size: 16px; }
+  @media (max-width: 520px) { .card .row { grid-template-columns: 1fr; gap: 2px; } }
+
+  .specials { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .specials { grid-template-columns: 1fr; } }
+  .special { background: var(--surface-2); border-radius: 14px; padding: 16px 18px; border: 2px dashed var(--wood); }
+  .special p { margin: 0 0 6px; }
+
+  .pin { background: var(--surface); border-radius: 18px; padding: 20px; border: 3px solid var(--rule); }
+  .pin ul { margin: 0; padding-left: 22px; line-height: 1.7; }
+  .chant { margin: 16px 0 0; padding: 16px; border-radius: 12px; text-align: center; background: var(--wood-soft);
+    font-family: var(--font-display); font-size: 22px; line-height: 1.4; }
+  footer { text-align: center; font-size: 14px; color: var(--ink-soft); margin-top: 32px; }
+  /* ================= QUIZ BANK ENGINE (shared by every lesson; qb- prefix avoids clashes) ================= */
+  .qb { --qb-cols: 2; }
+  .qb-bar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; margin: 0 0 18px; border-radius: var(--qb-radius);
+    background: var(--qb-bar); color: var(--qb-bar-ink);
+  }
+  .qb-label { font-size: 12.5px; opacity: 0.8; }
+  .qb-score { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 28px; line-height: 1.05; }
+  .qb-progress { font-size: 12.5px; opacity: 0.85; margin-top: 2px; }
+  .qb-new {
+    font: inherit; font-weight: 700; font-size: 14px; padding: 10px 16px; min-height: 44px;
+    border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer;
+  }
+  .qb-list, .qb-summary { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 96px); }
+  .qb-card {
+    background: var(--qb-card); border: var(--qb-card-border); box-shadow: var(--qb-card-shadow);
+    border-radius: var(--qb-radius); padding: 16px 16px 14px; margin: 0 0 14px; color: var(--qb-ink);
+  }
+  .qb-speak {
+    float: right; margin: -4px 0 6px 10px; font: inherit; font-size: 13.5px; font-weight: 700;
+    padding: 7px 12px; min-height: 38px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--qb-accent); background: var(--qb-accent-soft); color: var(--qb-ink);
+  }
+  .qb-num { font-size: 12.5px; color: var(--qb-soft); margin: 0 0 4px; }
+  .qb-ask { font-size: 13.5px; font-weight: 700; color: var(--qb-accent); margin: 0 0 6px; }
+  .qb-text { font-size: var(--qb-text-size, 16.5px); line-height: 1.6; margin: 0 0 14px; }
+  .qb-blank {
+    display: inline-block; min-width: 60px; padding: 0 3px; text-align: center;
+    border-bottom: 2.5px dashed var(--qb-soft); color: var(--qb-soft);
+  }
+  .qb-blank.qb-filled { border-bottom-style: solid; border-bottom-color: var(--qb-accent); color: var(--qb-accent); font-weight: 700; }
+  .qb-blank.qb-none { font-style: italic; font-weight: 400; }
+  .qb-opts { display: flex; flex-direction: column; gap: 9px; }
+  .qb-opts.qb-row { display: grid; grid-template-columns: repeat(var(--qb-cols), minmax(0, 1fr)); }
+  .qb-opt {
+    font: inherit; font-size: var(--qb-opt-size, 15.5px); line-height: 1.45; text-align: left; color: var(--qb-ink);
+    padding: 11px 14px; min-height: var(--qb-tap, 46px); border-radius: var(--qb-radius-opt);
+    border: 2px solid var(--qb-rule); background: var(--qb-page); cursor: pointer;
+  }
+  .qb-row .qb-opt { text-align: center; font-weight: 600; padding-left: 6px; padding-right: 6px; }
+  .qb-opt:not(:disabled):hover { border-color: var(--qb-accent); }
+  .qb-opt:disabled, .qb-part:disabled { cursor: default; }
+  .qb-letter { font-family: var(--qb-font); font-weight: var(--qb-font-weight); margin-right: 10px; color: var(--qb-accent); }
+  .qb-note { font-size: 12.5px; font-weight: 400; color: var(--qb-soft); }
+  .qb-punct { font-size: 22px; line-height: 0; font-weight: 700; }
+  .qb-spot { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 0 0 4px; }
+  .qb-part {
+    font: inherit; font-size: var(--qb-opt-size, 16px); line-height: 1.35; text-align: left; color: var(--qb-ink); cursor: pointer;
+    background: var(--qb-accent-soft); border: none; border-bottom: 3px dashed var(--qb-accent);
+    border-radius: 4px 4px 0 0; padding: 7px 9px; min-height: 40px;
+  }
+  .qb-opt.qb-correct, .qb-opt.qb-reveal { background: var(--qb-right-soft); border-color: var(--qb-right); }
+  .qb-opt.qb-incorrect { background: var(--qb-wrong-soft); border-color: var(--qb-wrong); }
+  .qb-part.qb-correct, .qb-part.qb-reveal { background: var(--qb-right-soft); border-bottom: 3px solid var(--qb-right); }
+  .qb-part.qb-incorrect { background: var(--qb-wrong-soft); border-bottom: 3px solid var(--qb-wrong); }
+  .qb-feedback { display: none; margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--qb-rule); font-size: 14px; line-height: 1.55; }
+  .qb-feedback.qb-show { display: block; }
+  .qb-verdict { display: block; font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 18px; margin-bottom: 2px; }
+  .qb-fb-ok .qb-verdict { color: var(--qb-right); }
+  .qb-fb-no .qb-verdict { color: var(--qb-wrong); }
+  .qb-summary {
+    background: var(--qb-card); color: var(--qb-ink); border: 3px solid var(--qb-accent);
+    border-radius: var(--qb-radius); padding: 18px 20px; margin-top: 8px;
+  }
+  .qb-summary h3 { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 30px; line-height: 1.1; margin: 0 0 6px; color: var(--qb-accent); }
+  .qb-summary p { margin: 0 0 10px; line-height: 1.55; }
+  .qb-sum-label { font-weight: 700; margin-top: 14px !important; }
+  .qb-areas { list-style: none; margin: 0 0 12px; padding: 0; }
+  .qb-areas li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--qb-rule); }
+  .qb-areas a { color: var(--qb-ink); font-weight: 600; }
+  .qb-areas span { color: var(--qb-wrong); font-weight: 700; white-space: nowrap; }
+  .qb-meta { font-size: 13px; color: var(--qb-soft); }
+  .qb-go {
+    font: inherit; font-weight: 700; font-size: 16px; width: 100%; min-height: 50px; margin-top: 4px; cursor: pointer;
+    border: none; border-radius: var(--qb-radius); background: var(--qb-accent); color: var(--qb-on-accent);
+  }
+  :root {
+    --qb-page: var(--surface-2);
+    --qb-card: var(--surface);
+    --qb-ink: var(--ink);
+    --qb-soft: var(--ink-soft);
+    --qb-accent: var(--upper);
+    --qb-accent-soft: var(--upper-soft);
+    --qb-on-accent: var(--surface);
+    --qb-right: var(--right);
+    --qb-right-soft: var(--right-soft);
+    --qb-wrong: var(--wrong);
+    --qb-wrong-soft: var(--wrong-soft);
+    --qb-rule: var(--rule);
+    --qb-bar: var(--wood);
+    --qb-bar-ink: var(--surface);
+    --qb-font: var(--font-body);
+    --qb-font-weight: 800;
+    --qb-radius: 14px;
+    --qb-radius-opt: 10px;
+    --qb-card-border: none;
+    --qb-card-shadow: none;
+    --qb-text-size: 18px;
+    --qb-opt-size: 17px;
+    --qb-tap: 50px;
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index.html#middle">← Back to the shelf</a>
+
+  <!-- 1. HERO -->
+  <header class="hero">
+    <span class="book-tag">BOOK 1A · CAPITALISATION</span>
+    <h1>The <span>Upper Case</span> Drawer</h1>
+    <p class="lead">Long ago, printers built every page from little metal letters. They kept the capital letters in the <b>upper case</b>, the top drawer, and the small letters in the <b>lower case</b>, the bottom drawer. That's why capital letters are still called <span class="U">upper case letters</span>. Your job: decide which words need a letter from the top drawer.</p>
+    <div class="press">
+      <div class="drawers" aria-hidden="true">
+        <div class="drawer"><span class="lab">UPPER CASE</span><div class="tiles" id="upperTiles"></div></div>
+        <div class="drawer"><span class="lab">lower case</span><div class="tiles" id="lowerTiles"></div></div>
+      </div>
+      <p class="press-q">Tap every word that needs an upper case letter.</p>
+      <p class="left" id="left"></p>
+      <div class="line" id="line" aria-live="polite"></div>
+      <p class="press-msg" id="pressMsg" aria-live="polite"></p>
+      <p class="proof" id="proof" hidden></p>
+      <button class="next-btn" id="pressNext" type="button" hidden>Next line of type →</button>
+    </div>
+  </header>
+
+  <!-- 2. THE RULE -->
+  <section id="rule">
+    <h2>Two checks</h2>
+    <p class="sub">Ask these about any word. If the answer to either one is yes, it needs a capital letter.</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div>
+        <p><b>Is it a first word?</b> The first word of a sentence, of a greeting or closing (<i>Best wishes</i>), or of someone's words in speech marks. The word <span class="U">I</span> always counts too.</p>
+        <p class="hint"><span class="U">W</span>e visited many places. · My brother said, “<span class="U">Y</span>ummy!”</p></div></div>
+      <div class="step"><span class="n">2</span><div>
+        <p><b>Is it the name or title of one particular person, place, thing, day or event?</b></p>
+        <p class="hint"><span class="U">K</span>aren · <span class="U">O</span>rchard <span class="U">R</span>oad · <span class="U">S</span>aturday · <span class="U">C</span>hinese <span class="U">N</span>ew <span class="U">Y</span>ear · <span class="U">M</span>rs <span class="U">L</span>im</p></div></div>
+    </div>
+    <p class="remember">Remember: always begin a new sentence with a capital letter.</p>
+  </section>
+
+  <!-- 3. TRAPS -->
+  <section id="traps">
+    <h2>Three traps</h2>
+    <div class="trap">
+      <h3>Trap 1: Every main word in a title</h3>
+      <p class="eg"><span class="no">“Charlie and the chocolate factory”</span></p>
+      <p class="eg"><span class="yes">“Charlie and the Chocolate Factory”</span></p>
+      <p class="why">In the title of a book, song, film or newspaper, every main word gets a capital. Only small joining words like <span class="l">and</span>, <span class="l">the</span>, <span class="l">of</span> and <span class="l">a</span> stay small, unless they come first: <i>Harry Potter and the Chamber of Secrets</i>.</p>
+    </div>
+    <div class="trap">
+      <h3>Trap 2: Ordinary words stay small</h3>
+      <p class="eg"><span class="no">Mrs Tan is singing in the Kitchen.</span></p>
+      <p class="eg"><span class="yes">Mrs Tan is singing in the kitchen.</span></p>
+      <p class="why">"Kitchen", "teacher", "park" and "school" can mean any kitchen, teacher, park or school, so they take lower case. A word gets a capital only when it names one particular person, place or thing.</p>
+    </div>
+    <div class="trap">
+      <h3>Trap 3: Only the first word of a closing</h3>
+      <p class="eg"><span class="no">Yours Sincerely, · Best Wishes,</span></p>
+      <p class="eg"><span class="yes">Yours sincerely, · Best wishes,</span></p>
+      <p class="why">In a greeting or closing phrase, only the first word gets a capital, plus any name: <i>Dear Jill,</i> · <i>Good morning, Mrs Lim.</i></p>
+    </div>
+  </section>
+
+  <!-- 4. CASES -->
+  <section id="cases">
+    <h2>Where capitals go</h2>
+    <p class="sub">The book sorts them into four groups.</p>
+    <div class="cards">
+      <div class="card" id="first"><h3>The first word in …</h3>
+        <div class="rows">
+          <div class="row"><span class="k">a sentence</span><span><span class="U">T</span>his is my new house.</span></div>
+          <div class="row"><span class="k">a greeting or closing</span><span><span class="U">D</span>ear Jill, · <span class="U">G</span>ood morning · <span class="U">Y</span>ours sincerely</span></div>
+          <div class="row"><span class="k">direct speech</span><span>“<span class="U">D</span>id you enjoy the concert?” Henry asked.</span></div>
+          <div class="row"><span class="k">and the word I</span><span>She laughed when <span class="U">I</span> said <span class="U">I</span> didn't know.</span></div>
+        </div></div>
+      <div class="card" id="names"><h3>The names of …</h3>
+        <div class="rows">
+          <div class="row"><span class="k">people, pets and characters</span><span><span class="U">K</span>aren, <span class="U">J</span>osie <span class="U">S</span>ee, <span class="U">R</span>over, <span class="U">M</span>ickey <span class="U">M</span>ouse, <span class="U">C</span>inderella</span></div>
+          <div class="row"><span class="k">religious figures</span><span><span class="U">G</span>od, <span class="U">A</span>llah, <span class="U">J</span>esus <span class="U">C</span>hrist</span></div>
+        </div></div>
+      <div class="card" id="places"><h3>Places, streets and buildings</h3>
+        <div class="rows">
+          <div class="row"><span class="k">places</span><span><span class="U">P</span>aris, <span class="U">F</span>rance, <span class="U">S</span>ingapore, <span class="U">J</span>urong, <span class="U">A</span>frica</span></div>
+          <div class="row"><span class="k">streets, roads and buildings</span><span><span class="U">O</span>rchard <span class="U">R</span>oad, the <span class="U">E</span>iffel <span class="U">T</span>ower, the <span class="U">N</span>ational <span class="U">L</span>ibrary</span></div>
+        </div></div>
+      <div class="card" id="time"><h3>Days, months and special days</h3>
+        <div class="rows">
+          <div class="row"><span class="k">days and months</span><span>We arrived on <span class="U">S</span>aturday. · The party is on 19th <span class="U">A</span>pril.</span></div>
+          <div class="row"><span class="k">special days and events</span><span><span class="U">C</span>hristmas <span class="U">D</span>ay, <span class="U">H</span>ari <span class="U">R</span>aya, <span class="U">C</span>hinese <span class="U">N</span>ew <span class="U">Y</span>ear, <span class="U">S</span>peech <span class="U">D</span>ay</span></div>
+        </div></div>
+      <div class="card" id="lang"><h3>Nationalities and languages</h3>
+        <div class="rows">
+          <div class="row"><span class="k">nationalities</span><span><span class="U">F</span>rench, <span class="U">S</span>ingaporean, <span class="U">T</span>hai</span></div>
+          <div class="row"><span class="k">languages</span><span><span class="U">E</span>nglish, <span class="U">M</span>alay, <span class="U">T</span>amil, <span class="U">T</span>agalog</span></div>
+        </div></div>
+      <div class="card" id="titles"><h3>The titles of …</h3>
+        <div class="rows">
+          <div class="row"><span class="k">people</span><span><span class="U">M</span>r <span class="U">S</span>mith, <span class="U">M</span>rs <span class="U">L</span>im, <span class="U">D</span>r <span class="U">T</span>ang, <span class="U">Q</span>ueen <span class="U">E</span>lizabeth, <span class="U">S</span>ir <span class="U">H</span>umphry <span class="U">D</span>avy</span></div>
+          <div class="row"><span class="k">books, songs, films, newspapers, paintings and poems</span><span><span class="U">T</span>he <span class="U">S</span>traits <span class="U">T</span>imes, <span class="U">M</span>ona <span class="U">L</span>isa, <span class="U">T</span>winkle <span class="U">T</span>winkle <span class="U">L</span>ittle <span class="U">S</span>tar</span></div>
+        </div></div>
+    </div>
+  </section>
+
+  <!-- 5. SPECIAL CASES -->
+  <section id="specials">
+    <h2>Two small details</h2>
+    <div class="specials">
+      <div class="special"><h3>Initials</h3>
+        <p>Each initial in a person's name is a capital letter with a full stop after it.</p>
+        <p class="eg">My doctor is Dr <span class="U">K</span>.<span class="U">T</span>. Lee.</p>
+        <p class="eg"><span class="U">J</span>.<span class="U">K</span>. Rowling is my favourite author.</p></div>
+      <div class="special"><h3>"the" before a name</h3>
+        <p>In the middle of a sentence, "the" before a building's name stays small. Only the name gets capitals.</p>
+        <p class="eg">We visited <span class="l">the</span> <span class="U">E</span>iffel <span class="U">T</span>ower.</p>
+        <p class="eg">I borrowed it from <span class="l">the</span> <span class="U">N</span>ational <span class="U">L</span>ibrary.</p></div>
+    </div>
+  </section>
+
+  <!-- 6. PRACTICE -->
+  <section id="practice">
+    <h2>Set the type</h2>
+    <p class="sub">Each attempt draws <span id="qbDraw">15</span> questions from a bank of <span id="qbBank">122</span>, so every try is different. The questions get trickier as you go. Finish them all to see which parts to look at again.</p>
+    <div class="qb" id="qb">
+      <div class="qb-bar">
+        <div><div class="qb-label">Your score</div><div class="qb-score" id="qbScore">0 / 15</div><div class="qb-progress" id="qbProgress">0 of 15 answered</div></div>
+        <button class="qb-new" id="qbNew" type="button">New quiz</button>
+      </div>
+      <div class="qb-list" id="qbList"></div>
+      <div class="qb-summary" id="qbSummary" hidden></div>
+    </div>
+  </section>
+
+  <!-- 7. PIN THIS UP -->
+  <section class="pin">
+    <h2>Pin This Up</h2>
+    <ul>
+      <li><b>First words:</b> a sentence, a greeting or closing, words in speech marks, and always <span class="U">I</span>.</li>
+      <li><b>Names:</b> people, pets, characters, religious figures, places, streets, roads and buildings.</li>
+      <li><b>Time:</b> days, months, special days and events.</li>
+      <li><b>Nationalities and languages:</b> French, Singaporean, English, Malay.</li>
+      <li><b>Titles:</b> Mr, Mrs, Dr; every main word of a book, song or film title.</li>
+      <li><b>Lower case:</b> ordinary words (kitchen, teacher), the second word of a closing, "the" before a building's name.</li>
+    </ul>
+    <p class="chant">First words, names and titles too —<br>the top drawer's waiting just for you!</p>
+  </section>
+
+  <footer>My Grammar Shelf · P3–P4 shelf, Lesson 01 · Book 1A</footer>
+</div>
+
+<script>
+(function () {
+  /* ---------- Hero: set the type ---------- */
+  const ABC = 'abcdefghijklmnopqrstuvwxyz';
+  const up = document.getElementById('upperTiles'), lo = document.getElementById('lowerTiles');
+  [...ABC].forEach(ch => {
+    const u = document.createElement('span'); u.className = 'tile'; u.textContent = ch.toUpperCase(); u.dataset.c = ch; up.appendChild(u);
+    const l = document.createElement('span'); l.className = 'tile'; l.textContent = ch; l.dataset.c = ch; lo.appendChild(l);
+  });
+  /* [word as shown, needs a capital?, reason] */
+  const LINES = [
+    [['on', 1, 'It is the first word of the sentence.'], ['saturday,', 1, 'Saturday is a day of the week.'], ['mei', 1, 'Mei is a person\'s name.'], ['and', 0], ['i', 1, 'The word I always takes a capital.'], ['will', 0], ['visit', 0], ['sentosa.', 1, 'Sentosa is the name of a place.']],
+    [['my', 1, 'It is the first word of the sentence.'], ['aunt', 0, 'aunt'], ['lives', 0], ['on', 0], ['orchard', 1, 'Orchard Road is the name of a road.'], ['road,', 1, 'Road is part of the road\'s name, so it gets a capital too.'], ['near', 0], ['the', 0, 'the', '"the" before a building\'s name stays small.'], ['national', 1, 'The National Library is the name of a building.'], ['library.', 1, 'Every word of the building\'s name gets a capital.']],
+    [['“did', 1, 'It is the first word inside the speech marks.'], ['you', 0], ['enjoy', 0], ['the', 0], ['concert?”', 0, 'concert'], ['dr', 1, 'Dr is a person\'s title.'], ['k.t.', 1, 'Initials are always capitals.'], ['lee', 1, 'Lee is a person\'s name.'], ['asked.', 0, 'asked', 'The word after the speech, "asked", stays small.']],
+    [['we', 1, 'It is the first word of the sentence.'], ['sang', 0], ['twinkle', 1, 'It is the first word of a song title.'], ['twinkle', 1, 'Every main word in a song title gets a capital.'], ['little', 1, 'Every main word in a song title gets a capital.'], ['star', 1, 'Every main word in a song title gets a capital.'], ['on', 0], ['speech', 1, 'Speech Day is a special day.'], ['day.', 1, 'Day is part of the special day\'s name.']],
+    [['ravi', 1, 'Ravi is a person\'s name.'], ['writes', 0], ['to', 0], ['his', 0], ['french', 1, 'French is a nationality.'], ['pen', 0, 'pen pal'], ['pal', 0, 'pen pal'], ['in', 0], ['english.', 1, 'English is a language.']],
+    [['best', 1, 'It is the first word of a closing phrase.'], ['wishes,', 0, 'wishes', 'Only the first word of a closing phrase gets a capital.'], ['karen', 1, 'Karen is a person\'s name.']]
+  ];
+  const line = document.getElementById('line'), msg = document.getElementById('pressMsg');
+  const leftEl = document.getElementById('left'), proof = document.getElementById('proof'), next = document.getElementById('pressNext');
+  let k = 0;
+  const clean = w => w.replace(/[^a-z.]/gi, '').replace(/\.$/, '');
+  function capOf(w) {
+    if (/^[a-z]\.[a-z]\.$/.test(w)) return w.toUpperCase();
+    const i = w.search(/[a-z]/);
+    return w.slice(0, i) + w.charAt(i).toUpperCase() + w.slice(i + 1);
+  }
+  function flash(ch, upper) {
+    const t = (upper ? up : lo).querySelector('[data-c="' + ch + '"]');
+    if (!t) return;
+    t.classList.add(upper ? 'hot-u' : 'hot-l');
+    setTimeout(() => t.classList.remove('hot-u', 'hot-l'), 700);
+  }
+  function remaining() { return LINES[k].filter((w, i) => w[1] && !line.children[i].classList.contains('set')).length; }
+  function showLeft() { const n = remaining(); leftEl.textContent = n ? n + (n === 1 ? ' word still needs' : ' words still need') + ' a capital' : ''; }
+  function showLine() {
+    line.innerHTML = '';
+    LINES[k].forEach((w, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'wd'; b.textContent = w[0];
+      b.addEventListener('click', () => tap(i, b));
+      line.appendChild(b);
+    });
+    msg.innerHTML = ''; proof.hidden = true; next.hidden = true; showLeft();
+  }
+  function tap(i, b) {
+    const w = LINES[k][i];
+    if (b.classList.contains('set')) return;
+    const first = w[0].charAt(w[0].search(/[a-z]/));
+    if (w[1]) {
+      const c = capOf(w[0]); const j = c.search(/[A-Z]/);
+      b.innerHTML = c.slice(0, j) + '<span class="cap">' + (w[0] === 'k.t.' ? 'K.T.' : c.charAt(j)) + '</span>' + (w[0] === 'k.t.' ? '' : c.slice(j + 1));
+      b.classList.add('set');
+      flash(first, true);
+      msg.innerHTML = '<b class="good">Top drawer!</b> ' + w[2];
+      showLeft();
+      if (!remaining()) {
+        msg.innerHTML = '<b class="good">Ready to print!</b> Every capital is in place.';
+        proof.textContent = LINES[k].map(x => x[1] ? capOf(x[0]) : x[0]).join(' ');
+        proof.hidden = false; next.hidden = false;
+      }
+    } else {
+      flash(first, false);
+      b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+      msg.innerHTML = '<b class="try">Bottom drawer.</b> ' + (w[3] || ('"' + (w[2] || clean(w[0])) + '" is an ordinary word here, so it stays lower case.'));
+    }
+  }
+  next.addEventListener('click', () => { k = (k + 1) % LINES.length; showLine(); });
+  showLine();
+
+  { /* qb-start: quiz engine in its own scope, so its names can't clash with the lesson's */
+  /* ================= QUIZ: question bank (122 questions) ================= */
+  const LESSON_KEY = "shelf-middle-01";
+  const QB_BANDS = [6, 5, 4];
+  const QB_TEXT = {"ask": {"check": "Are the capital letters correct?", "pick": "Which one is correct?", "fill": "Which word fits the gap?", "spot": "Tap the part with the capital letter mistake."}, "yn": ["Needs fixing", "Correct"], "speak": true, "right": ["Correct!", "Well done!", "Spot on!"], "wrong": "Not quite.", "summary": {"perfect": "A perfect page! Try a new set to make sure it sticks.", "review": "Look at these again"}};
+  const TAGS = {
+    first: { label: "First word of a sentence, and I", href: '#first' },
+    greet: { label: "Greetings and closings", href: '#traps' },
+    speech: { label: "First word of direct speech", href: '#first' },
+    names: { label: "Names of people, pets and characters", href: '#names' },
+    places: { label: "Places, roads and buildings", href: '#places' },
+    time: { label: "Days, months and special days", href: '#time' },
+    lang: { label: "Nationalities and languages", href: '#lang' },
+    titles: { label: "Titles of people, books and songs", href: '#titles' },
+    plain: { label: "Ordinary words stay small", href: '#traps' },
+  };
+  const BANK = [
+    {"id": "f01", "t": "fill", "d": 1, "tag": "first", "q": "___ baby is crying loudly.", "o": ["The", "the"], "why": "It is the first word of the sentence, so it needs a capital."},
+    {"id": "f02", "t": "fill", "d": 1, "tag": "first", "q": "Mei and ___ walked to the bus stop.", "o": ["I", "i"], "why": "The word I always takes a capital letter."},
+    {"id": "f03", "t": "fill", "d": 1, "tag": "first", "q": "___ visited many different places.", "o": ["We", "we"], "why": "Always begin a new sentence with a capital letter."},
+    {"id": "f04", "t": "fill", "d": 2, "tag": "first", "q": "She laughed when ___ said I didn't know.", "o": ["I", "i"], "why": "The word I is a capital letter wherever it is in the sentence."},
+    {"id": "f05", "t": "fill", "d": 2, "tag": "first", "q": "It rained all day. ___ stayed at home.", "o": ["We", "we"], "why": "A new sentence starts after the full stop, so it needs a capital."},
+    {"id": "c01", "t": "check", "d": 1, "tag": "first", "q": "this is my new house.", "a": 0, "why": "The first word of a sentence needs a capital: This is my new house."},
+    {"id": "c02", "t": "check", "d": 1, "tag": "first", "q": "My brother and I like football.", "a": 1, "why": "The sentence starts with a capital, and I is a capital."},
+    {"id": "c03", "t": "check", "d": 2, "tag": "first", "q": "After lunch, i read a book.", "a": 0, "why": "The word I always takes a capital: After lunch, I read a book."},
+    {"id": "c04", "t": "check", "d": 2, "tag": "first", "q": "The bus was late. we waited for an hour.", "a": 0, "why": "A new sentence starts after the full stop: We waited for an hour."},
+    {"id": "p01", "t": "pick", "d": 2, "tag": "first", "ask": "Pick the correct sentence.", "o": ["Can I sit next to you?", "can I sit next to you?", "Can i sit next to you?"], "why": "First word and the word I both need capitals."},
+    {"id": "s01", "t": "spot", "d": 1, "tag": "first", "parts": ["the bell rang", "and we", "went", "to class."], "a": 0, "why": "The first word of the sentence needs a capital: The bell rang."},
+    {"id": "s02", "t": "spot", "d": 3, "tag": "first", "parts": ["Ali and", "i", "are in", "the same class."], "a": 1, "why": "The word I always takes a capital letter."},
+    {"id": "f06", "t": "fill", "d": 1, "tag": "greet", "q": "___ morning, class!", "o": ["Good", "good"], "why": "The first word of a greeting takes a capital."},
+    {"id": "f07", "t": "fill", "d": 1, "tag": "greet", "q": "___ Jill,", "o": ["Dear", "dear"], "why": "A letter's greeting starts with a capital: Dear Jill,"},
+    {"id": "f08", "t": "fill", "d": 2, "tag": "greet", "q": "Yours ___,", "o": ["sincerely", "Sincerely"], "why": "In a closing phrase, only the first word gets a capital."},
+    {"id": "f09", "t": "fill", "d": 2, "tag": "greet", "q": "Best ___,", "o": ["wishes", "Wishes"], "why": "Only the first word of a closing phrase gets a capital: Best wishes,"},
+    {"id": "f10", "t": "fill", "d": 3, "tag": "greet", "q": "Yours ___,", "o": ["faithfully", "Faithfully"], "why": "Only the first word of a closing phrase gets a capital."},
+    {"id": "c05", "t": "check", "d": 2, "tag": "greet", "q": "Best Wishes,", "a": 0, "why": "Only the first word of a closing gets a capital: Best wishes,"},
+    {"id": "c06", "t": "check", "d": 2, "tag": "greet", "q": "Yours sincerely,", "a": 1, "why": "Only the first word of the closing has a capital."},
+    {"id": "c07", "t": "check", "d": 3, "tag": "greet", "q": "Good Morning, Mrs Lim.", "a": 0, "why": "Only the first word of the greeting gets a capital: Good morning, Mrs Lim."},
+    {"id": "c08", "t": "check", "d": 3, "tag": "greet", "q": "Dear Mrs Lim,", "a": 1, "why": "Dear starts the greeting, and the title and name have capitals."},
+    {"id": "p02", "t": "pick", "d": 2, "tag": "greet", "ask": "Which closing is correct?", "o": ["Yours sincerely,", "Yours Sincerely,", "yours sincerely,"], "why": "Only the first word of a closing phrase gets a capital."},
+    {"id": "p03", "t": "pick", "d": 3, "tag": "greet", "ask": "Which greeting is correct?", "o": ["Good afternoon, Dr Tang.", "Good Afternoon, Dr Tang.", "Good afternoon, dr tang."], "why": "Only the first word of the greeting gets a capital, plus the person's title and name."},
+    {"id": "s03", "t": "spot", "d": 3, "tag": "greet", "parts": ["Thank you", "for the gift.", "Best Wishes,", "Karen"], "a": 2, "why": "Only the first word of a closing gets a capital: Best wishes,"},
+    {"id": "f11", "t": "fill", "d": 1, "tag": "speech", "q": "My brother said, “___!”", "o": ["Yummy", "yummy"], "why": "The first word inside speech marks takes a capital."},
+    {"id": "f12", "t": "fill", "d": 2, "tag": "speech", "q": "“___ you enjoy the concert?” Henry asked.", "o": ["Did", "did"], "why": "The first word inside speech marks takes a capital."},
+    {"id": "f13", "t": "fill", "d": 2, "tag": "speech", "q": "“Where is my basketball?” ___ asked.", "o": ["Susan", "susan"], "why": "Susan is a name, so it needs a capital, even after the speech."},
+    {"id": "f14", "t": "fill", "d": 3, "tag": "speech", "q": "“Where is my basketball?” she ___.", "o": ["asked", "Asked"], "why": "The words after the speech belong to the same sentence, so they stay small."},
+    {"id": "f15", "t": "fill", "d": 3, "tag": "speech", "q": "“I am hungry,” ___ said.", "o": ["he", "He"], "why": "The words after the speech stay small, unless they are a name."},
+    {"id": "c09", "t": "check", "d": 1, "tag": "speech", "q": "Mum said, “dinner is ready.”", "a": 0, "why": "The first word inside speech marks needs a capital: “Dinner is ready.”"},
+    {"id": "c10", "t": "check", "d": 2, "tag": "speech", "q": "“Can I help you?” the shopkeeper asked.", "a": 1, "why": "The first spoken word has a capital, and the words after the speech stay small."},
+    {"id": "c11", "t": "check", "d": 2, "tag": "speech", "q": "“where are you going?” Dad asked.", "a": 0, "why": "The first word inside speech marks needs a capital: “Where are you going?”"},
+    {"id": "c12", "t": "check", "d": 3, "tag": "speech", "q": "“We won!” Shouted the boys.", "a": 0, "why": "The words after the speech stay small: “We won!” shouted the boys."},
+    {"id": "p04", "t": "pick", "d": 2, "tag": "speech", "ask": "Pick the correct sentence.", "o": ["Mei said, “See you tomorrow.”", "Mei said, “see you tomorrow.”", "mei said, “See you tomorrow.”"], "why": "Capitals for the first word, the name, and the first spoken word."},
+    {"id": "p05", "t": "pick", "d": 3, "tag": "speech", "ask": "Pick the correct sentence.", "o": ["“Is it raining?” Raju asked.", "“is it raining?” Raju asked.", "“Is it raining?” raju asked."], "why": "The first spoken word and the name both need capitals."},
+    {"id": "s04", "t": "spot", "d": 2, "tag": "speech", "parts": ["Grandpa said,", "“time for", "bed,", "children.”"], "a": 1, "why": "The first word inside the speech marks needs a capital: “Time for bed”."},
+    {"id": "s05", "t": "spot", "d": 3, "tag": "speech", "parts": ["“Look at", "the rainbow!”", "Cried", "my sister."], "a": 2, "why": "The words after the speech stay small: cried my sister."},
+    {"id": "f16", "t": "fill", "d": 1, "tag": "names", "q": "My best friend is ___.", "o": ["Karen", "karen"], "why": "Karen is a person's name."},
+    {"id": "f17", "t": "fill", "d": 1, "tag": "names", "q": "Our dog is called ___.", "o": ["Rover", "rover"], "why": "A pet's name takes a capital letter."},
+    {"id": "f18", "t": "fill", "d": 2, "tag": "names", "q": "The children waved to ___ at the parade.", "o": ["Mickey Mouse", "mickey mouse", "Mickey mouse"], "why": "Every word of a character's name gets a capital."},
+    {"id": "f19", "t": "fill", "d": 2, "tag": "names", "q": "My doctor is Dr ___ Lee.", "o": ["K.T.", "k.t.", "K.t."], "why": "Initials in a person's name are capitals, each with a full stop."},
+    {"id": "f20", "t": "fill", "d": 3, "tag": "names", "q": "___ Rowling is my favourite author.", "o": ["J.K.", "j.k.", "J.k."], "why": "Each initial is a capital letter."},
+    {"id": "f21", "t": "fill", "d": 2, "tag": "names", "q": "Muslims pray to ___.", "o": ["Allah", "allah"], "why": "Religious figures take a capital letter."},
+    {"id": "c13", "t": "check", "d": 1, "tag": "names", "q": "My cat Fluffy sleeps all day.", "a": 1, "why": "Fluffy is a pet's name, so it has a capital."},
+    {"id": "c14", "t": "check", "d": 1, "tag": "names", "q": "I sat next to josie see.", "a": 0, "why": "Both words of a person's name need capitals: Josie See."},
+    {"id": "c15", "t": "check", "d": 2, "tag": "names", "q": "We watched a play about cinderella.", "a": 0, "why": "Cinderella is a character's name: Cinderella."},
+    {"id": "c16", "t": "check", "d": 3, "tag": "names", "q": "Dr k.t. Lee is very kind.", "a": 0, "why": "Initials are capitals: Dr K.T. Lee."},
+    {"id": "c17", "t": "check", "d": 3, "tag": "names", "q": "The story is about Jesus Christ.", "a": 1, "why": "Religious figures take capital letters."},
+    {"id": "p06", "t": "pick", "d": 2, "tag": "names", "ask": "Pick the correct sentence.", "o": ["Ali and his rabbit Snowy are home.", "Ali and his rabbit snowy are home.", "ali and his rabbit Snowy are home."], "why": "Ali and Snowy are names, so both need capitals."},
+    {"id": "p07", "t": "pick", "d": 3, "tag": "names", "ask": "Pick the correct sentence.", "o": ["J.K. Rowling wrote it.", "j.k. Rowling wrote it.", "J.K. rowling wrote it."], "why": "Initials and the surname all need capitals."},
+    {"id": "s06", "t": "spot", "d": 2, "tag": "names", "parts": ["Yesterday,", "I played", "with", "nurul."], "a": 3, "why": "Nurul is a person's name."},
+    {"id": "s07", "t": "spot", "d": 3, "tag": "names", "parts": ["My uncle", "took his dog", "max", "for a walk."], "a": 2, "why": "Max is a pet's name, so it needs a capital."},
+    {"id": "f22", "t": "fill", "d": 1, "tag": "places", "q": "I live in ___.", "o": ["Singapore", "singapore"], "why": "Singapore is the name of a place."},
+    {"id": "f23", "t": "fill", "d": 1, "tag": "places", "q": "My grandparents live in ___.", "o": ["Jurong", "jurong"], "why": "Jurong is the name of a place."},
+    {"id": "f24", "t": "fill", "d": 2, "tag": "places", "q": "We went shopping on ___.", "o": ["Orchard Road", "orchard road", "Orchard road"], "why": "Every word in a road's name gets a capital."},
+    {"id": "f25", "t": "fill", "d": 2, "tag": "places", "q": "Paris is in ___.", "o": ["France", "france"], "why": "Countries take a capital letter."},
+    {"id": "f26", "t": "fill", "d": 2, "tag": "places", "q": "Lions live in parts of ___.", "o": ["Africa", "africa"], "why": "Africa is the name of a place."},
+    {"id": "f27", "t": "fill", "d": 3, "tag": "places", "q": "We took photos of the ___.", "o": ["Eiffel Tower", "eiffel tower", "Eiffel tower"], "why": "Every word in a building's name gets a capital."},
+    {"id": "f28", "t": "fill", "d": 3, "tag": "places", "q": "I borrowed this book from ___ National Library.", "o": ["the", "The"], "why": "In the middle of a sentence, \"the\" before a building's name stays small."},
+    {"id": "c18", "t": "check", "d": 1, "tag": "places", "q": "We flew to japan last year.", "a": 0, "why": "Countries take a capital: Japan."},
+    {"id": "c19", "t": "check", "d": 2, "tag": "places", "q": "My school is on Holland Road.", "a": 1, "why": "Both words of the road's name have capitals."},
+    {"id": "c20", "t": "check", "d": 2, "tag": "places", "q": "We visited the louvre museum.", "a": 0, "why": "Every word of the building's name gets a capital: the Louvre Museum."},
+    {"id": "c21", "t": "check", "d": 3, "tag": "places", "q": "We had lunch near The Eiffel Tower.", "a": 0, "why": "In the middle of a sentence, \"the\" before a building's name stays small: the Eiffel Tower."},
+    {"id": "c22", "t": "check", "d": 3, "tag": "places", "q": "Raju lives in Tampines.", "a": 1, "why": "Tampines is the name of a place."},
+    {"id": "p08", "t": "pick", "d": 2, "tag": "places", "ask": "Pick the correct sentence.", "o": ["My aunt lives in Paris, France.", "My aunt lives in paris, France.", "My aunt lives in Paris, france."], "why": "The city and the country both need capitals."},
+    {"id": "p09", "t": "pick", "d": 3, "tag": "places", "ask": "Pick the correct sentence.", "o": ["We walked along Orchard Road.", "We walked along Orchard road.", "We walked along orchard Road."], "why": "Every word of the road's name gets a capital."},
+    {"id": "s08", "t": "spot", "d": 2, "tag": "places", "parts": ["We will", "fly to", "macau", "in June."], "a": 2, "why": "Macau is the name of a place."},
+    {"id": "s09", "t": "spot", "d": 3, "tag": "places", "parts": ["The tourists", "visited", "the eiffel tower", "in Paris."], "a": 2, "why": "The building's name needs capitals: the Eiffel Tower."},
+    {"id": "f29", "t": "fill", "d": 1, "tag": "time", "q": "We arrived on ___.", "o": ["Saturday", "saturday"], "why": "Days of the week take a capital letter."},
+    {"id": "f30", "t": "fill", "d": 1, "tag": "time", "q": "The party is on 19th ___.", "o": ["April", "april"], "why": "Months of the year take a capital letter."},
+    {"id": "f31", "t": "fill", "d": 2, "tag": "time", "q": "Peter will visit Macau in ___.", "o": ["December", "december"], "why": "Months of the year take a capital letter."},
+    {"id": "f32", "t": "fill", "d": 2, "tag": "time", "q": "We eat ketupat during ___.", "o": ["Hari Raya", "hari raya", "Hari raya"], "why": "Every word of a special day's name gets a capital."},
+    {"id": "f33", "t": "fill", "d": 3, "tag": "time", "q": "My parents came to watch me on ___.", "o": ["Speech Day", "speech day", "Speech day"], "why": "Speech Day is a special event, so both words get capitals."},
+    {"id": "f34", "t": "fill", "d": 3, "tag": "time", "q": "We visit Grandma during ___.", "o": ["Chinese New Year", "Chinese new year", "chinese new year"], "why": "Every word of a festival's name gets a capital."},
+    {"id": "c23", "t": "check", "d": 1, "tag": "time", "q": "My birthday is in july.", "a": 0, "why": "Months take a capital: July."},
+    {"id": "c24", "t": "check", "d": 2, "tag": "time", "q": "School starts again on Monday.", "a": 1, "why": "Days take a capital letter."},
+    {"id": "c25", "t": "check", "d": 2, "tag": "time", "q": "We open presents on christmas Day.", "a": 0, "why": "Both words need capitals: Christmas Day."},
+    {"id": "c26", "t": "check", "d": 3, "tag": "time", "q": "Sports Day is on Friday, 5th March.", "a": 1, "why": "The special day, the day and the month all have capitals."},
+    {"id": "p10", "t": "pick", "d": 2, "tag": "time", "ask": "Pick the correct sentence.", "o": ["We have art on Tuesday.", "We have art on tuesday.", "We Have art on Tuesday."], "why": "Days take a capital, but ordinary words like \"have\" do not."},
+    {"id": "p11", "t": "pick", "d": 3, "tag": "time", "ask": "Pick the correct sentence.", "o": ["The concert is on Children's Day.", "The concert is on children's day.", "The concert is on Children's day."], "why": "Every word of a special day's name gets a capital."},
+    {"id": "s10", "t": "spot", "d": 2, "tag": "time", "parts": ["The holidays", "start", "in", "november."], "a": 3, "why": "Months take a capital: November."},
+    {"id": "s11", "t": "spot", "d": 3, "tag": "time", "parts": ["Our class", "will celebrate", "hari raya", "together."], "a": 2, "why": "Both words of the festival's name need capitals: Hari Raya."},
+    {"id": "f35", "t": "fill", "d": 1, "tag": "lang", "q": "My cousin speaks ___.", "o": ["English", "english"], "why": "Languages take a capital letter."},
+    {"id": "f36", "t": "fill", "d": 2, "tag": "lang", "q": "We ate some delicious ___ food.", "o": ["French", "french"], "why": "Words for nationalities take a capital letter."},
+    {"id": "f37", "t": "fill", "d": 2, "tag": "lang", "q": "Mrs Tan is ___.", "o": ["Singaporean", "singaporean"], "why": "Nationalities take a capital letter."},
+    {"id": "f38", "t": "fill", "d": 3, "tag": "lang", "q": "Maria speaks ___ and English.", "o": ["Tagalog", "tagalog"], "why": "Languages take a capital letter."},
+    {"id": "c27", "t": "check", "d": 1, "tag": "lang", "q": "Ravi can speak tamil.", "a": 0, "why": "Languages take a capital: Tamil."},
+    {"id": "c28", "t": "check", "d": 2, "tag": "lang", "q": "We tried some Thai noodles.", "a": 1, "why": "Thai is a nationality, so it has a capital."},
+    {"id": "c29", "t": "check", "d": 3, "tag": "lang", "q": "My pen pal is French.", "a": 1, "why": "French is a nationality, so it has a capital."},
+    {"id": "p12", "t": "pick", "d": 2, "tag": "lang", "ask": "Pick the correct sentence.", "o": ["Mei is learning Malay.", "Mei is learning malay.", "mei is learning Malay."], "why": "Names and languages both take capitals."},
+    {"id": "p13", "t": "pick", "d": 3, "tag": "lang", "ask": "Pick the correct sentence.", "o": ["Many Singaporeans speak English.", "Many singaporeans speak English.", "Many Singaporeans speak english."], "why": "Nationalities and languages both take capitals."},
+    {"id": "s12", "t": "spot", "d": 2, "tag": "lang", "parts": ["Siti", "is learning", "to speak", "japanese."], "a": 3, "why": "Languages take a capital: Japanese."},
+    {"id": "f39", "t": "fill", "d": 1, "tag": "titles", "q": "___ Lim is our form teacher.", "o": ["Mrs", "mrs"], "why": "A person's title, like Mrs, takes a capital."},
+    {"id": "f40", "t": "fill", "d": 2, "tag": "titles", "q": "We were taught by ___ Smith.", "o": ["Mr", "mr"], "why": "A person's title takes a capital."},
+    {"id": "f41", "t": "fill", "d": 2, "tag": "titles", "q": "Our history book has a picture of ___ Elizabeth.", "o": ["Queen", "queen"], "why": "Queen is part of her title, so it takes a capital."},
+    {"id": "f42", "t": "fill", "d": 2, "tag": "titles", "q": "We sang “Twinkle Twinkle Little ___”.", "o": ["Star", "star"], "why": "Every main word in a song title gets a capital."},
+    {"id": "f43", "t": "fill", "d": 3, "tag": "titles", "q": "Roald Dahl wrote “Charlie and the Chocolate ___”.", "o": ["Factory", "factory"], "why": "Every main word in a book title gets a capital."},
+    {"id": "f44", "t": "fill", "d": 3, "tag": "titles", "q": "I read “Harry Potter ___ the Chamber of Secrets”.", "o": ["and", "And"], "why": "Small joining words like \"and\" stay small in a title, unless they come first."},
+    {"id": "c30", "t": "check", "d": 1, "tag": "titles", "q": "We waited to see dr tang.", "a": 0, "why": "The title and the name both need capitals: Dr Tang."},
+    {"id": "c31", "t": "check", "d": 2, "tag": "titles", "q": "Dad reads The Straits Times every morning.", "a": 1, "why": "Every main word of the newspaper's name has a capital."},
+    {"id": "c32", "t": "check", "d": 2, "tag": "titles", "q": "My favourite song is “Happy birthday”.", "a": 0, "why": "Every main word in a song title gets a capital: “Happy Birthday”."},
+    {"id": "c33", "t": "check", "d": 3, "tag": "titles", "q": "Have you seen the “Mona Lisa”?", "a": 1, "why": "Both words in the painting's title have capitals."},
+    {"id": "c34", "t": "check", "d": 3, "tag": "titles", "q": "Roald Dahl is the author of “Charlie and the chocolate factory”.", "a": 0, "why": "Every main word in a title needs a capital: “Charlie and the Chocolate Factory”."},
+    {"id": "p14", "t": "pick", "d": 2, "tag": "titles", "ask": "Which title is correct?", "o": ["Charlie and the Chocolate Factory", "Charlie and the chocolate factory", "Charlie And The Chocolate Factory"], "why": "Main words get capitals; small words like and and the stay small."},
+    {"id": "p15", "t": "pick", "d": 3, "tag": "titles", "ask": "Which title is correct?", "o": ["Harry Potter and the Chamber of Secrets", "Harry Potter and the chamber of secrets", "Harry Potter And The Chamber Of Secrets"], "why": "Main words get capitals; and, the and of stay small."},
+    {"id": "p16", "t": "pick", "d": 3, "tag": "titles", "ask": "Pick the correct sentence.", "o": ["We met Mrs Lim and Dr Tang.", "We met mrs Lim and Dr Tang.", "We met Mrs Lim and dr Tang."], "why": "Titles like Mrs and Dr take capitals."},
+    {"id": "s13", "t": "spot", "d": 2, "tag": "titles", "parts": ["We", "sang", "“Happy Birthday”", "to mr Chan."], "a": 3, "why": "A person's title takes a capital: Mr Chan."},
+    {"id": "s14", "t": "spot", "d": 3, "tag": "titles", "parts": ["My favourite book", "is", "“The very Hungry Caterpillar”", "by Eric Carle."], "a": 2, "why": "Every main word in a title gets a capital: The Very Hungry Caterpillar."},
+    {"id": "f45", "t": "fill", "d": 1, "tag": "plain", "q": "Mrs Tan is singing in the ___.", "o": ["kitchen", "Kitchen"], "why": "\"kitchen\" is an ordinary word, so it stays lower case."},
+    {"id": "f46", "t": "fill", "d": 1, "tag": "plain", "q": "I gave the card to my ___.", "o": ["teacher", "Teacher"], "why": "\"teacher\" is an ordinary word here, not a name."},
+    {"id": "f47", "t": "fill", "d": 2, "tag": "plain", "q": "We crossed the ___ carefully.", "o": ["road", "Road"], "why": "\"the road\" can mean any road, so it stays small."},
+    {"id": "f48", "t": "fill", "d": 2, "tag": "plain", "q": "My ___ lives in Malaysia.", "o": ["aunt", "Aunt"], "why": "\"my aunt\" is not her name, so it stays small."},
+    {"id": "f49", "t": "fill", "d": 3, "tag": "plain", "q": "There are many ___ to choose from.", "o": ["restaurants", "Restaurants"], "why": "\"restaurants\" is an ordinary word, so it stays lower case."},
+    {"id": "c35", "t": "check", "d": 1, "tag": "plain", "q": "We played in the Park after school.", "a": 0, "why": "\"park\" is an ordinary word here: in the park."},
+    {"id": "c36", "t": "check", "d": 2, "tag": "plain", "q": "My teacher is Mrs Lim.", "a": 1, "why": "\"teacher\" stays small, and her title and name have capitals."},
+    {"id": "c37", "t": "check", "d": 2, "tag": "plain", "q": "The Baby is crying loudly.", "a": 0, "why": "\"baby\" is an ordinary word: The baby is crying loudly."},
+    {"id": "c38", "t": "check", "d": 3, "tag": "plain", "q": "We bought fresh Fish at the market.", "a": 0, "why": "\"fish\" is an ordinary word: fresh fish."},
+    {"id": "c39", "t": "check", "d": 3, "tag": "plain", "q": "Our school hall is very big.", "a": 1, "why": "\"school hall\" is an ordinary name for the place, so it stays small."},
+    {"id": "p17", "t": "pick", "d": 2, "tag": "plain", "ask": "Pick the correct sentence.", "o": ["The library is closed today.", "The Library is closed today.", "the library is closed today."], "why": "\"library\" alone is an ordinary word, but the first word needs a capital."},
+    {"id": "p18", "t": "pick", "d": 3, "tag": "plain", "ask": "Pick the correct sentence.", "o": ["My cousin works at Changi Airport.", "My Cousin works at Changi Airport.", "My cousin works at changi airport."], "why": "\"cousin\" stays small; the airport's name gets capitals."},
+    {"id": "s15", "t": "spot", "d": 2, "tag": "plain", "parts": ["Mrs Tan", "is singing", "in the", "Kitchen."], "a": 3, "why": "\"kitchen\" is an ordinary word, so it stays lower case."},
+    {"id": "s16", "t": "spot", "d": 3, "tag": "plain", "parts": ["After school,", "Wei Ling", "fed her", "Rabbit."], "a": 3, "why": "\"rabbit\" is an ordinary word here, not the pet's name."},
+  ];
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson) =================
+     Needs, defined above it: LESSON_KEY, TAGS, BANK.
+     Optional: QB_BANDS = [easy, medium, tricky] questions per attempt (default 7/7/6 = 20);
+     QB_TEXT = { ask: {...}, yn: [...], right: [...], wrong: '...', speak: true, summary: {...} }.
+     Each attempt draws BAND_SIZES questions (easy, medium, tricky). The draw builds many
+     candidate quizzes and keeps the best: every tag present, 3+ of each type, balanced
+     check answers, unseen questions first. Options are shuffled; ids seen are remembered. */
+  const BAND_SIZES = (typeof QB_BANDS !== 'undefined') ? QB_BANDS : [7, 7, 6];
+  const DRAW = BAND_SIZES.reduce((a, b) => a + b, 0);
+  const TYPE_TARGET = Math.max(1, Math.min(3, Math.floor(DRAW / new Set(BANK.map(q => q.t)).size)));   // e.g. 20 Qs → 3 of each type, 10 Qs with 4 types → 2
+  const QBT = (typeof QB_TEXT !== 'undefined') ? QB_TEXT : {};
+  const ASK = Object.assign({
+    check: 'Is this sentence correct?',
+    pick:  'Pick the correct sentence.',
+    fill:  'Which choice fills the gap correctly?',
+    spot:  'Tap the part with the mistake.'
+  }, QBT.ask || {});
+  const YN = QBT.yn || ['Needs fixing', 'Correct'];
+  const RIGHT = QBT.right || ['Correct!'];
+  const WRONG = QBT.wrong || 'Not quite.';
+  const SUM = Object.assign({
+    perfect: 'A perfect run! Try another set to make sure it sticks.',
+    high: 'Strong work. Have a quick look at the areas below, then try a fresh set.',
+    mid: 'Good progress. Re-read the parts below before your next attempt.',
+    low: 'Worth another look at the lesson. Start with the areas below, then try a fresh set.',
+    review: 'Areas to review'
+  }, QBT.summary || {});
+  const CAN_SPEAK = !!QBT.speak && typeof window !== 'undefined' && !!window.speechSynthesis &&
+    typeof window.speechSynthesis.speak === 'function' && typeof SpeechSynthesisUtterance !== 'undefined';
+  function speak(text) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* no speech on this device */ }
+  }
+
+  const store = {
+    get(k, fallback) { try { const v = localStorage.getItem(LESSON_KEY + ':' + k); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+    set(k, v) { try { localStorage.setItem(LESSON_KEY + ':' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable: quiz still works */ } }
+  };
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function buildCandidate(seen) {
+    const chosen = [], tagN = {}, typeN = {};
+    let fixN = 0, okN = 0;
+    for (let band = 1; band <= 3; band++) {
+      const picks = [];
+      for (let k = 0; k < BAND_SIZES[band - 1]; k++) {
+        let best = null, bestScore = -Infinity;
+        BANK.forEach(q => {
+          if (q.d !== band || picks.includes(q)) return;
+          let s = Math.random() * 3;
+          if (!seen.has(q.id)) s += 6;
+          if (!tagN[q.tag]) s += 12;
+          s -= (typeN[q.t] || 0) * 1.2;
+          if ((typeN[q.t] || 0) < TYPE_TARGET) s += 3;   // nudge every type up to its target
+          if (q.t === 'check') { const lean = q.a === 0 ? fixN - okN : okN - fixN; if (lean >= 1) s -= 4; }
+          if (s > bestScore) { bestScore = s; best = q; }
+        });
+        if (!best) break;
+        picks.push(best);
+        tagN[best.tag] = (tagN[best.tag] || 0) + 1;
+        typeN[best.t] = (typeN[best.t] || 0) + 1;
+        if (best.t === 'check') { if (best.a === 0) fixN++; else okN++; }
+      }
+      chosen.push(...shuffle(picks));
+    }
+    return chosen;
+  }
+
+  function rateCandidate(c, seen) {
+    const tags = new Set(c.map(q => q.tag)).size;
+    const types = {};
+    c.forEach(q => types[q.t] = (types[q.t] || 0) + 1);
+    const used = [...new Set(BANK.map(q => q.t))];
+    const minType = Math.min(...used.map(t => types[t] || 0));
+    const checks = c.filter(q => q.t === 'check');
+    const lean = Math.abs(checks.filter(q => q.a === 0).length * 2 - checks.length);
+    return (tags === Object.keys(TAGS).length ? 10000 : tags * 500)
+         + (c.length === DRAW ? 5000 : 0)
+         + Math.min(minType, TYPE_TARGET) * 300
+         + (lean <= 2 ? 200 : 0)
+         + c.filter(q => !seen.has(q.id)).length * 10;
+  }
+
+  function drawQuiz() {
+    let seen = new Set(store.get('seen', []));
+    if (BANK.length - seen.size < DRAW) seen = new Set(store.get('last', []));   // new cycle, but skip the last attempt
+    let chosen = null, bestRate = -1;
+    for (let tries = 0; tries < 200; tries++) {
+      const c = buildCandidate(seen), r = rateCandidate(c, seen);
+      if (r > bestRate) { bestRate = r; chosen = c; }
+    }
+    chosen.forEach(q => seen.add(q.id));
+    store.set('seen', [...seen]);
+    store.set('last', chosen.map(q => q.id));
+    return chosen.map(q => {
+      if (q.t === 'pick' || q.t === 'fill') {
+        const opts = shuffle(q.o.map((text, i) => ({ text, ok: i === 0 })));
+        return { q, opts, answer: opts.findIndex(o => o.ok) };
+      }
+      if (q.t === 'check') return { q, opts: YN.map(text => ({ text })), answer: q.a };
+      return { q, opts: null, answer: q.a };
+    });
+  }
+
+  const listEl = document.getElementById('qbList');
+  const scoreEl = document.getElementById('qbScore');
+  const progressEl = document.getElementById('qbProgress');
+  const summaryEl = document.getElementById('qbSummary');
+  let current = [], score = 0, done = 0, missed = [];
+
+  function updateScore() {
+    scoreEl.textContent = score + ' / ' + current.length;
+    progressEl.textContent = done + ' of ' + current.length + ' answered';
+  }
+
+  /* Small or empty options are hard to see on a button, so label them. */
+  function optLabel(text) {
+    const t = text.trim();
+    if (t === '') return '<span class="qb-note">(nothing)</span>';
+    if (t === ',') return '<span class="qb-punct">,</span> <span class="qb-note">(a comma)</span>';
+    if (t === '.') return '<span class="qb-punct">.</span> <span class="qb-note">(a full stop)</span>';
+    if (t === '?') return '<span class="qb-punct">?</span> <span class="qb-note">(a question mark)</span>';
+    if (t === '!') return '<span class="qb-punct">!</span> <span class="qb-note">(an exclamation mark)</span>';
+    return esc(text);
+  }
+  function plainLabel(text) {
+    const t = text.trim();
+    return t === '' ? 'nothing' : t === ',' ? 'a comma' : t === '.' ? 'a full stop'
+      : t === '?' ? 'a question mark' : t === '!' ? 'an exclamation mark' : '"' + t + '"';
+  }
+  function sentenceWithGap(q, text) {
+    let filler = '<span class="qb-blank">___</span>';
+    if (text !== undefined) {
+      filler = text.trim() === ''
+        ? '<span class="qb-blank qb-filled qb-none">(nothing)</span>'
+        : '<span class="qb-blank qb-filled">' + esc(text) + '</span>';
+    }
+    return esc(q.q).replace('___', filler);
+  }
+
+  function render() {
+    listEl.innerHTML = '';
+    summaryEl.hidden = true;
+    current.forEach((item, i) => {
+      const q = item.q;
+      const card = document.createElement('div');
+      card.className = 'qb-card';
+      card.dataset.type = q.t;
+      let body;
+      if (q.t === 'spot') {
+        body = '<div class="qb-spot">' + q.parts.map((p, k) =>
+          '<button type="button" class="qb-part" data-k="' + k + '">' + esc(p) + '</button>').join('') + '</div>';
+      } else if (q.t === 'fill') {
+        const cols = item.opts.length;
+        body = '<p class="qb-text">' + sentenceWithGap(q) + '</p><div class="qb-opts qb-row" style="--qb-cols:' + cols + '"></div>';
+      } else if (q.t === 'check') {
+        body = '<p class="qb-text">' + esc(q.q) + '</p><div class="qb-opts qb-row"></div>';
+      } else {
+        body = (q.q ? '<p class="qb-text">' + esc(q.q) + '</p>' : '') + '<div class="qb-opts"></div>';
+      }
+      card.innerHTML =
+        (CAN_SPEAK ? '<button type="button" class="qb-speak" aria-label="Read this question aloud">🔊 Read it to me</button>' : '') +
+        '<p class="qb-num">Question ' + (i + 1) + ' of ' + current.length + '</p>' +
+        '<p class="qb-ask">' + esc(q.ask || ASK[q.t]) + '</p>' + body +
+        '<div class="qb-feedback" role="status"></div>';
+      if (CAN_SPEAK) {
+        const bits = [q.ask || ASK[q.t]];
+        if (q.t === 'spot') bits.push(q.parts.join(' '));
+        else if (q.q) bits.push(q.q.replace('___', 'blank'));
+        const sayOpt = t => { const x = t.trim(); return x === '' ? 'nothing' : x === '.' ? 'full stop' : x === ',' ? 'comma' : x === '?' ? 'question mark' : x === '!' ? 'exclamation mark' : x; };
+        if (q.t === 'pick' || q.t === 'fill') item.opts.forEach((o, j) => bits.push((q.t === 'pick' ? String.fromCharCode(65 + j) + ': ' : '') + sayOpt(o.text)));
+        if (q.t === 'check') bits.push(YN.join(', or '));
+        const spoken = bits.map(t => t.trim().replace(/[.\s]+$/, '')).filter(Boolean)
+          .map(t => /[?!]$/.test(t) ? t : t + '.').join(' ');
+        card.querySelector('.qb-speak').addEventListener('click', () => speak(spoken));
+      }
+      if (q.t === 'spot') {
+        card.querySelectorAll('.qb-part').forEach(b => b.addEventListener('click', () => answer(i, +b.dataset.k, card)));
+      } else {
+        const opts = card.querySelector('.qb-opts');
+        item.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'qb-opt';
+          b.innerHTML = (q.t === 'pick' ? '<span class="qb-letter">' + String.fromCharCode(65 + j) + '</span>' : '') + optLabel(o.text);
+          b.addEventListener('click', () => answer(i, j, card));
+          opts.appendChild(b);
+        });
+      }
+      listEl.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function answer(i, j, card) {
+    const item = current[i];
+    if (item.done) return;
+    item.done = true; done++;
+    const q = item.q, ok = j === item.answer;
+    if (ok) score++; else missed.push(q.tag);
+    card.querySelectorAll(q.t === 'spot' ? '.qb-part' : '.qb-opt').forEach((b, k) => {
+      b.disabled = true;
+      if (k === j) b.classList.add(ok ? 'qb-correct' : 'qb-incorrect');
+      else if (k === item.answer && !ok) b.classList.add('qb-reveal');
+    });
+    if (q.t === 'fill') card.querySelector('.qb-text').innerHTML = sentenceWithGap(q, item.opts[j].text);
+    let right;
+    if (q.t === 'spot') right = 'The mistake is in "' + esc(q.parts[item.answer]) + '".';
+    else if (q.t === 'pick') right = 'The answer is ' + String.fromCharCode(65 + item.answer) + '.';
+    else right = 'The answer is ' + esc(plainLabel(item.opts[item.answer].text)) + '.';
+    const fb = card.querySelector('.qb-feedback');
+    fb.classList.add('qb-show', ok ? 'qb-fb-ok' : 'qb-fb-no');
+    fb.innerHTML = '<span class="qb-verdict">' + (ok ? RIGHT[Math.floor(Math.random() * RIGHT.length)] : WRONG + ' ' + right) + '</span>' + esc(q.why);
+    updateScore();
+    if (done === current.length) showSummary();
+  }
+
+  function showSummary() {
+    const best = Math.max(store.get('best', 0), score);
+    store.set('best', best);
+    const attempts = store.get('attempts', 0) + 1;
+    store.set('attempts', attempts);
+    const counts = {};
+    missed.forEach(t => counts[t] = (counts[t] || 0) + 1);
+    const areas = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const n = current.length;
+    let msg;
+    if (score === n) msg = SUM.perfect;
+    else if (score >= Math.ceil(n * 0.8)) msg = SUM.high;
+    else if (score >= Math.ceil(n * 0.6)) msg = SUM.mid;
+    else msg = SUM.low;
+    summaryEl.innerHTML =
+      '<h3>You scored ' + score + ' / ' + n + '</h3><p>' + msg + '</p>' +
+      (areas.length ? '<p class="qb-sum-label">' + esc(SUM.review) + '</p><ul class="qb-areas">' + areas.map(t =>
+        '<li><a href="' + TAGS[t].href + '">' + esc(TAGS[t].label) + '</a><span>' + counts[t] + ' wrong</span></li>').join('') + '</ul>' : '') +
+      '<p class="qb-meta">Attempts on this device: ' + attempts + ' · Best score: ' + best + ' / ' + n + '</p>' +
+      '<button type="button" class="qb-go" id="qbAgain">Try ' + n + ' new questions</button>';
+    summaryEl.hidden = false;
+    document.getElementById('qbAgain').addEventListener('click', () => { newQuiz(); listEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    summaryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function newQuiz() {
+    current = drawQuiz(); score = 0; done = 0; missed = [];
+    render();
+  }
+
+  const bankEl = document.getElementById('qbBank'), drawEl = document.getElementById('qbDraw');
+  if (bankEl) bankEl.textContent = BANK.length;
+  if (drawEl) drawEl.textContent = DRAW;
+  document.getElementById('qbNew').addEventListener('click', () => {
+    newQuiz();
+    listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  newQuiz();
+  } /* qb-end */
+
+})();
+</script>
+</body>
+</html>
