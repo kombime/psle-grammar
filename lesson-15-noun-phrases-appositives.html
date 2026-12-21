@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exhibit and Label: Noun Phrases and Appositives</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖼️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F0EFEB;            /* gallery wall */
+    --surface: #FFFFFF;
+    --ink: #1E1E24;
+    --ink-soft: #5A5A66;
+    --gallery: #1F5C45;       /* museum green: accent */
+    --gallery-soft: #DDEDE5;
+    --head: #8A5A00;          /* head noun: brass spotlight */
+    --head-soft: #FBEFD2;
+    --det: #6A4C93;           /* determiners and adjectives: plum */
+    --det-soft: #EEE7F6;
+    --label: #1D5F8A;         /* appositive: label blue */
+    --label-soft: #DDEBF5;
+    --right: #1F7A45;   --right-soft: #DDF1E4;
+    --wrong: #B3261E;   --wrong-soft: #F8DEDC;
+    --rule: rgba(30,30,36,0.14);
+    --font-display: 'Gloock', Georgia, serif;
+    --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17181C; --surface: #222329; --ink: #F0EFEB; --ink-soft: #B5B5BF;
+      --gallery: #6FD1A8; --gallery-soft: #173329;
+      --head: #F3C56B; --head-soft: #3A2C10;
+      --det: #C7AEF0; --det-soft: #2C2340;
+      --label: #8CC4EC; --label-soft: #16293A;
+      --right: #6FD49A; --right-soft: #17321F;
+      --wrong: #F08A82; --wrong-soft: #3A1E1C;
+      --rule: rgba(240,239,235,0.15);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17181C; --surface: #222329; --ink: #F0EFEB; --ink-soft: #B5B5BF;
+    --gallery: #6FD1A8; --gallery-soft: #173329;
+    --head: #F3C56B; --head-soft: #3A2C10;
+    --det: #C7AEF0; --det-soft: #2C2340;
+    --label: #8CC4EC; --label-soft: #16293A;
+    --right: #6FD49A; --right-soft: #17321F;
+    --wrong: #F08A82; --wrong-soft: #3A1E1C;
+    --rule: rgba(240,239,235,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16.5px; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 28px 18px 64px; }
+  section { margin-bottom: 52px; }
+  h1, h2 { font-family: var(--font-display); font-weight: 400; }
+  h2 { font-size: 32px; line-height: 1.1; margin: 0 0 8px; }
+  h3 { font-weight: 700; font-size: 18px; margin: 0 0 8px; }
+  p { line-height: 1.6; }
+  .sub { color: var(--ink-soft); margin: 0 0 20px; max-width: 60ch; }
+  :focus-visible { outline: 3px solid var(--gallery); outline-offset: 2px; }
+  .hd { color: var(--head); font-weight: 700; }
+  .dt { color: var(--det); font-style: italic; }
+  .dt.u { font-style: normal; text-decoration: underline; text-underline-offset: 3px; }
+  .lb { color: var(--label); font-weight: 700; }
+  .bad { color: var(--wrong); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .good { color: var(--right); font-weight: 700; }
+  .why { color: var(--ink-soft); font-size: 15px; }
+
+  .back-link { display: inline-block; margin: 0 0 22px; padding: 9px 16px; min-height: 40px; font-weight: 700; font-size: 14px; color: var(--ink); text-decoration: none; background: var(--surface); border: 1px solid var(--ink); }
+  .book-ref { display: inline-block; margin-left: 8px; font-size: 13px; color: var(--ink-soft); }
+
+  /* Frames: the lesson's motif */
+  .frame { background: var(--surface); padding: 18px; border: 1px solid var(--rule); box-shadow: inset 0 0 0 6px var(--bg), inset 0 0 0 7px var(--rule); }
+  .frame.g { box-shadow: inset 0 0 0 6px var(--bg), inset 0 0 0 8px var(--gallery); }
+  .frame.l { box-shadow: inset 0 0 0 6px var(--bg), inset 0 0 0 8px var(--label); }
+  .frame.w { box-shadow: inset 0 0 0 6px var(--bg), inset 0 0 0 8px var(--wrong); }
+  .frame > *:first-child { margin-top: 6px; }
+  .plaque { display: inline-block; background: var(--gallery); color: var(--surface); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; margin-bottom: 8px; }
+
+  /* ---------- Hero ---------- */
+  header.hero { margin-bottom: 52px; }
+  .hero h1 { font-size: clamp(44px, 12vw, 72px); line-height: 1; margin: 0 0 14px; }
+  .hero h1 .a { color: var(--head); } .hero h1 .b { color: var(--label); }
+  .lead { font-size: 17.5px; max-width: 60ch; margin: 0 0 22px; }
+  .room { padding: 22px 18px 18px; }
+  .r-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+  .r-ctx { margin: 10px 0 12px; font-size: 16.5px; }
+  .chipsrow { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wbtn { font: inherit; font-weight: 600; font-size: 19px; min-height: 50px; padding: 8px 14px; border: 2px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; border-radius: 2px; }
+  .wbtn.ok { background: var(--head-soft); border-color: var(--head); color: var(--ink); box-shadow: 0 0 0 4px var(--head-soft); }
+  .wbtn:disabled { cursor: default; }
+  .wbtn.no { opacity: .45; }
+  .sbtn { display: block; width: 100%; text-align: left; font: inherit; font-size: 16.5px; min-height: 52px; padding: 10px 12px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; margin-bottom: 10px; }
+  .sbtn.ok { background: #1F7A45; color: #fff; border-color: #1F7A45; }
+  .sbtn.no { opacity: .45; }
+  .r-msg { margin: 12px 2px 6px; min-height: 76px; font-size: 15.5px; }
+  .r-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .r-count { font-size: 13px; color: var(--ink-soft); }
+  .next { font: inherit; font-weight: 700; font-size: 14.5px; min-height: 44px; padding: 10px 18px; border: none; background: var(--gallery); color: var(--bg); cursor: pointer; }
+
+  /* ---------- Layout ---------- */
+  .stack { display: grid; gap: 18px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+  .pattern { font-size: 17px; font-weight: 600; background: var(--bg); padding: 8px 12px; margin: 4px 0 8px; display: inline-block; }
+  .ex { font-size: 18px; margin: 4px 0; }
+  .frame p { margin: 6px 0; }
+  .frame ul { margin: 6px 0; padding-left: 18px; line-height: 1.7; }
+  .combine { display: grid; gap: 4px; margin: 8px 0; }
+  .combine .from { color: var(--ink-soft); }
+  .combine .to { font-weight: 600; }
+
+  /* ---------- Pin This Up ---------- */
+  .summary ul { margin: 0 0 14px; padding-left: 18px; line-height: 1.7; }
+  .chant { font-family: var(--font-display); font-size: 22px; line-height: 1.3; margin: 0; color: var(--gallery); }
+  footer { text-align: center; color: var(--ink-soft); font-size: 13px; margin-top: 30px; }
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson; qb- prefix avoids clashes) ================= */
+  .qb { --qb-cols: 2; }
+  .qb-bar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; margin: 0 0 18px; border-radius: var(--qb-radius);
+    background: var(--qb-bar); color: var(--qb-bar-ink);
+  }
+  .qb-label { font-size: 12.5px; opacity: 0.8; }
+  .qb-score { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 28px; line-height: 1.05; }
+  .qb-progress { font-size: 12.5px; opacity: 0.85; margin-top: 2px; }
+  .qb-new {
+    font: inherit; font-weight: 700; font-size: 14px; padding: 10px 16px; min-height: 44px;
+    border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer;
+  }
+  .qb-list, .qb-summary { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 96px); }
+  .qb-card {
+    background: var(--qb-card); border: var(--qb-card-border); box-shadow: var(--qb-card-shadow);
+    border-radius: var(--qb-radius); padding: 16px 16px 14px; margin: 0 0 14px; color: var(--qb-ink);
+  }
+  .qb-speak {
+    float: right; margin: -4px 0 6px 10px; font: inherit; font-size: 13.5px; font-weight: 700;
+    padding: 7px 12px; min-height: 38px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--qb-accent); background: var(--qb-accent-soft); color: var(--qb-ink);
+  }
+  .qb-num { font-size: 12.5px; color: var(--qb-soft); margin: 0 0 4px; }
+  .qb-ask { font-size: 13.5px; font-weight: 700; color: var(--qb-accent); margin: 0 0 6px; }
+  .qb-text { font-size: var(--qb-text-size, 16.5px); line-height: 1.6; margin: 0 0 14px; }
+  .qb-blank {
+    display: inline-block; min-width: 60px; padding: 0 3px; text-align: center;
+    border-bottom: 2.5px dashed var(--qb-soft); color: var(--qb-soft);
+  }
+  .qb-blank.qb-filled { border-bottom-style: solid; border-bottom-color: var(--qb-accent); color: var(--qb-accent); font-weight: 700; }
+  .qb-blank.qb-none { font-style: italic; font-weight: 400; }
+  .qb-opts { display: flex; flex-direction: column; gap: 9px; }
+  .qb-opts.qb-row { display: grid; grid-template-columns: repeat(var(--qb-cols), minmax(0, 1fr)); }
+  .qb-opt {
+    font: inherit; font-size: var(--qb-opt-size, 15.5px); line-height: 1.45; text-align: left; color: var(--qb-ink);
+    padding: 11px 14px; min-height: var(--qb-tap, 46px); border-radius: var(--qb-radius-opt);
+    border: 2px solid var(--qb-rule); background: var(--qb-page); cursor: pointer;
+  }
+  .qb-row .qb-opt { text-align: center; font-weight: 600; padding-left: 6px; padding-right: 6px; }
+  .qb-opt:not(:disabled):hover { border-color: var(--qb-accent); }
+  .qb-opt:disabled, .qb-part:disabled { cursor: default; }
+  .qb-letter { font-family: var(--qb-font); font-weight: var(--qb-font-weight); margin-right: 10px; color: var(--qb-accent); }
+  .qb-note { font-size: 12.5px; font-weight: 400; color: var(--qb-soft); }
+  .qb-punct { font-size: 22px; line-height: 0; font-weight: 700; }
+  .qb-spot { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 0 0 4px; }
+  .qb-part {
+    font: inherit; font-size: var(--qb-opt-size, 16px); line-height: 1.35; text-align: left; color: var(--qb-ink); cursor: pointer;
+    background: var(--qb-accent-soft); border: none; border-bottom: 3px dashed var(--qb-accent);
+    border-radius: 4px 4px 0 0; padding: 7px 9px; min-height: 40px;
+  }
+  .qb-opt.qb-correct, .qb-opt.qb-reveal { background: var(--qb-right-soft); border-color: var(--qb-right); }
+  .qb-opt.qb-incorrect { background: var(--qb-wrong-soft); border-color: var(--qb-wrong); }
+  .qb-part.qb-correct, .qb-part.qb-reveal { background: var(--qb-right-soft); border-bottom: 3px solid var(--qb-right); }
+  .qb-part.qb-incorrect { background: var(--qb-wrong-soft); border-bottom: 3px solid var(--qb-wrong); }
+  .qb-feedback { display: none; margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--qb-rule); font-size: 14px; line-height: 1.55; }
+  .qb-feedback.qb-show { display: block; }
+  .qb-verdict { display: block; font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 18px; margin-bottom: 2px; }
+  .qb-fb-ok .qb-verdict { color: var(--qb-right); }
+  .qb-fb-no .qb-verdict { color: var(--qb-wrong); }
+  .qb-summary {
+    background: var(--qb-card); color: var(--qb-ink); border: 3px solid var(--qb-accent);
+    border-radius: var(--qb-radius); padding: 18px 20px; margin-top: 8px;
+  }
+  .qb-summary h3 { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 30px; line-height: 1.1; margin: 0 0 6px; color: var(--qb-accent); }
+  .qb-summary p { margin: 0 0 10px; line-height: 1.55; }
+  .qb-sum-label { font-weight: 700; margin-top: 14px !important; }
+  .qb-areas { list-style: none; margin: 0 0 12px; padding: 0; }
+  .qb-areas li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--qb-rule); }
+  .qb-areas a { color: var(--qb-ink); font-weight: 600; }
+  .qb-areas span { color: var(--qb-wrong); font-weight: 700; white-space: nowrap; }
+  .qb-meta { font-size: 13px; color: var(--qb-soft); }
+  .qb-go {
+    font: inherit; font-weight: 700; font-size: 16px; width: 100%; min-height: 50px; margin-top: 4px; cursor: pointer;
+    border: none; border-radius: var(--qb-radius); background: var(--qb-accent); color: var(--qb-on-accent);
+  }
+
+  /* Theme the quiz engine through these tokens only. */
+  :root {
+    --qb-page: var(--bg);
+    --qb-card: var(--surface);
+    --qb-ink: var(--ink);
+    --qb-soft: var(--ink-soft);
+    --qb-accent: var(--gallery);
+    --qb-accent-soft: var(--gallery-soft);
+    --qb-on-accent: #FFFFFF;
+    --qb-right: var(--right);
+    --qb-right-soft: var(--right-soft);
+    --qb-wrong: var(--wrong);
+    --qb-wrong-soft: var(--wrong-soft);
+    --qb-rule: var(--rule);
+    --qb-bar: var(--gallery);
+    --qb-bar-ink: #FFFFFF;
+    --qb-font: var(--font-display);
+    --qb-font-weight: 400;
+    --qb-radius: 2px;
+    --qb-radius-opt: 2px;
+    --qb-card-border: 1px solid var(--rule);
+    --qb-card-shadow: none;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --qb-on-accent: #0E2A1F; --qb-bar: #1F5C45; } }
+  :root[data-theme="dark"] { --qb-on-accent: #0E2A1F; --qb-bar: #1F5C45; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index.html#upper">← Back to the shelf</a><span class="book-ref">Lesson 15 · Book 1H + 1J</span>
+
+  <!-- 1. HERO -->
+  <header class="hero">
+    <h1><span class="a">Exhibit</span> and <span class="b">Label</span></h1>
+    <p class="lead">Walk into a museum. Every display has one <b class="hd">exhibit</b> in the spotlight. That's the <b class="hd">head noun</b>. Around it are the stand and the lights that show it off: the <span class="dt">determiner</span> and <span class="dt">adjectives</span>. Together they make a <b>noun phrase</b>: <span class="dt u">that</span> <span class="dt">old, dilapidated</span> <span class="hd">building</span>. Some exhibits also get a <b class="lb">label</b> pinned right beside them to tell you more: <i>Albert Einstein</i>, <span class="lb">one of the most influential scientists of all time</span>, died in 1955. That label is an <b class="lb">appositive</b>, and the two commas are its pins.</p>
+    <div class="frame g room" aria-live="polite">
+      <div class="r-top"><span id="rKind">Find the exhibit</span><span id="rCount"></span></div>
+      <p class="r-ctx" id="rCtx"></p>
+      <div id="rOpts"></div>
+      <p class="r-msg" id="rMsg"></p>
+      <div class="r-foot"><span class="r-count">Two kinds of rounds: exhibits and labels.</span><button class="next" type="button" id="rNext">Next room →</button></div>
+    </div>
+  </header>
+
+  <!-- 2. THE RULE -->
+  <section id="rule">
+    <h2>Building the display</h2>
+    <p class="sub">A noun phrase always consists of a head noun. A determiner and/or adjectives can come before it to give more information about it.</p>
+    <div class="stack">
+      <div class="frame"><span class="plaque">Pattern 1</span>
+        <div class="pattern"><span class="dt u">determiner</span> + <span class="hd">head noun</span></div>
+        <p class="ex"><span class="dt u">the</span> <span class="hd">coat</span> · <span class="dt u">an</span> <span class="hd">aeroplane</span></p>
+      </div>
+      <div class="frame"><span class="plaque">Pattern 2</span>
+        <div class="pattern"><span class="dt u">determiner</span> + <span class="dt">adjective</span> + <span class="hd">head noun</span></div>
+        <p class="ex"><span class="dt u">the</span> <span class="dt">colourful</span> <span class="hd">kite</span> · <span class="dt u">a</span> <span class="dt">playful</span> <span class="hd">puppy</span></p>
+      </div>
+      <div class="frame"><span class="plaque">Pattern 3</span>
+        <div class="pattern"><span class="dt u">determiner</span> + <span class="dt">adjective</span> + <span class="dt">adjective</span> + <span class="hd">head noun</span></div>
+        <p class="ex"><span class="dt u">that</span> <span class="dt">old, dilapidated</span> <span class="hd">building</span> · <span class="dt u">those</span> <span class="dt">small, plastic</span> <span class="hd">toys</span></p>
+      </div>
+      <div class="two">
+        <div class="frame"><h3>As the subject</h3>
+          <p>Before the verb, doing the action or being described:</p>
+          <p><b>The yellow <span class="hd">balloon</span></b> soared high up into the sky.</p>
+          <p><b>This huge birthday <span class="hd">cake</span></b> is a gift from Mrs Tan.</p>
+          <p><b>Her long silky brown <span class="hd">hair</span></b> is the envy of many.</p>
+        </div>
+        <div class="frame"><h3>As the object</h3>
+          <p>After the verb, receiving the action:</p>
+          <p>I just bought <b>a white winter <span class="hd">jacket</span></b>.</p>
+          <p>Emily writes in <b>her favourite <span class="hd">journal</span></b> daily.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TRAPS -->
+  <section id="traps">
+    <h2>Four crooked displays</h2>
+    <p class="sub">The mistakes that cost marks in editing and synthesis.</p>
+    <div class="stack">
+      <div class="frame w"><h3>Trap 1: The verb follows the wrong word</h3>
+        <p><span class="bad">Those small, plastic toys is broken.</span> → <span class="good">Those small, plastic toys are broken.</span></p>
+        <p class="why">In a long noun phrase, find the <b>head noun</b> (toys) and make the verb agree with it, not with the adjectives or with a noun used to describe it (pineapple tarts <b>are</b>, not "pineapple is").</p>
+      </div>
+      <div class="frame w"><h3>Trap 2: A missing pin</h3>
+        <p><span class="bad">Mr Tan, our form teacher is very patient.</span> → <span class="good">Mr Tan, our form teacher, is very patient.</span></p>
+        <p class="why">An appositive in the middle of a sentence needs a comma on <b>both</b> sides. At the very end, the full stop is the second pin: I gave the card to Ms Goh, our form teacher.</p>
+      </div>
+      <div class="frame w"><h3>Trap 3: The label on the wrong exhibit</h3>
+        <p><span class="bad">Mark is from New Zealand, an exchange student.</span> → <span class="good">Mark, an exchange student, is from New Zealand.</span></p>
+        <p class="why">An appositive always follows immediately after the noun it describes.</p>
+      </div>
+      <div class="frame w"><h3>Trap 4: Leftovers when combining</h3>
+        <p><span class="bad">George, is a teacher, works five days a week.</span> · <span class="bad">George, a teacher, he works five days a week.</span></p>
+        <p>→ <span class="good">George, a teacher, works five days a week.</span></p>
+        <p class="why">The label is only the noun phrase. Drop the "is", and don't repeat the subject with "he", "she" or "it".</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CASES -->
+  <section id="cases">
+    <h2>Pinning labels</h2>
+    <p class="sub">Nouns and noun phrases in apposition are also called appositives.</p>
+    <div class="stack">
+      <div class="frame l"><h3>An appositive can appear anywhere</h3>
+        <p>…as long as it follows immediately after the noun or noun phrase it tells us more about. We use commas to separate it from the rest of the sentence.</p>
+        <p><b>At the start:</b> Harriet, <span class="lb">a rottweiler</span>, is trained to assist the police force.</p>
+        <p><b>In the middle:</b> We met Mr Raju, <span class="lb">the school's new principal</span>, at the gate.</p>
+        <p><b>At the end:</b> I gave the card to Ms Goh, <span class="lb">our form teacher</span>.</p>
+        <p><b>A long one:</b> Steve Jobs, <span class="lb">the co-founder and chief executive of Apple Inc</span>, had an interesting childhood.</p>
+      </div>
+      <div class="frame l" id="combine"><h3>Combining two sentences</h3>
+        <p>When one sentence just says what someone or something <i>is</i>, turn it into a label and pin it beside the noun.</p>
+        <div class="combine"><span class="from">Lily is my best friend. Lily lives in Taiwan.</span><span class="to">→ My best friend, <span class="lb">Lily</span>, lives in Taiwan.</span></div>
+        <div class="combine"><span class="from">Mark is from New Zealand. Mark is an exchange student.</span><span class="to">→ Mark, <span class="lb">an exchange student</span>, is from New Zealand.</span></div>
+        <div class="combine"><span class="from">The door is an entrance to a magical land. It is closed.</span><span class="to">→ The door, <span class="lb">an entrance to a magical land</span>, is closed.</span></div>
+        <p class="why"><b>Three steps:</b> (1) find the "X is a ___" sentence; (2) take only the noun phrase after "is"; (3) pin it right after X with two commas, and finish with the other sentence's verb.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SPECIAL CASES -->
+  <section id="specials">
+    <h2>Curator's notes</h2>
+    <p class="sub">The quiz checks these too.</p>
+    <div class="two">
+      <div class="frame"><h3>Which is the head noun?</h3>
+        <p>Ask: "What <i>thing</i> is this phrase about?" Words before it only describe it, even nouns doing a describing job.</p>
+        <p>a white winter <span class="hd">jacket</span> · this huge birthday <span class="hd">cake</span> · my grandmother's delicious pineapple <span class="hd">tarts</span></p>
+      </div>
+      <div class="frame"><h3>Two ways round</h3>
+        <p>Either noun can come first, as long as the label follows its noun:</p>
+        <p>Lily, <span class="lb">my best friend</span>, lives in Taiwan.</p>
+        <p>My best friend, <span class="lb">Lily</span>, lives in Taiwan.</p>
+      </div>
+      <div class="frame"><h3>Keep the head noun's verb</h3>
+        <p>When combining, the verb still agrees with the head noun, not the appositive.</p>
+        <p>The chocolate chip <span class="hd">cookies</span>, the most delicious cookies I have ever tasted, <b>are</b> sold in that shop.</p>
+      </div>
+      <div class="frame"><h3>No head noun, no noun phrase</h3>
+        <p>"The yellow" isn't a noun phrase on its own. It needs its exhibit: <span class="good">the yellow balloon</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRACTICE -->
+  <section id="practice">
+    <h2>Gallery tour</h2>
+    <p class="sub">Each attempt draws <span id="qbDraw">20</span> questions from a bank of <span id="qbBank">120</span>, so every try is different. The questions get trickier as you go. Finish them all to see which rooms to revisit.</p>
+    <div class="qb" id="qb">
+      <div class="qb-bar">
+        <div><div class="qb-label">Your score</div><div class="qb-score" id="qbScore">0 / 20</div><div class="qb-progress" id="qbProgress">0 of 20 answered</div></div>
+        <button class="qb-new" id="qbNew" type="button">New quiz</button>
+      </div>
+      <div class="qb-list" id="qbList"></div>
+      <div class="qb-summary" id="qbSummary" hidden></div>
+    </div>
+  </section>
+
+  <!-- 7. PIN THIS UP -->
+  <section class="summary">
+    <h2>Pin This Up</h2>
+    <div class="frame g">
+      <ul>
+        <li><b>Noun phrase</b> = (determiner) + (adjectives) + <span class="hd">head noun</span>: the coat · a playful puppy · that old, dilapidated building.</li>
+        <li>A noun phrase can be the <b>subject</b> (before the verb) or the <b>object</b> (after it).</li>
+        <li>The verb agrees with the <span class="hd">head noun</span>: those small, plastic toys <b>are</b>.</li>
+        <li><b class="lb">Appositive</b>: a noun or noun phrase right after another, telling us more. Commas on both sides (the full stop counts at the end).</li>
+        <li><b>Combining:</b> keep only the noun phrase, drop "is", and don't add an extra he/she/it.</li>
+      </ul>
+      <p class="chant">Spotlight the exhibit, then pin the label tight:<br>a comma on each side, and right beside it, right!</p>
+    </div>
+  </section>
+
+  <footer>My Grammar Shelf · Lesson 15 · Book 1H + 1J</footer>
+</div>
+
+<script>
+(function () {
+  /* ---------- Hero: exhibits and labels ---------- */
+  const ROOMS = [
+    { k: 'exhibit', ctx: 'Tap the head noun.', words: ['the', 'colourful', 'kite'], a: 2, m: 'Kite is the exhibit; "the colourful" shows it off.' },
+    { k: 'label', ctx: 'Harriet is a rottweiler. She assists the police. Which display is right?', o: ['Harriet, a rottweiler, assists the police.', 'Harriet a rottweiler, assists the police.', 'Harriet assists the police, a rottweiler.'], m: 'The label sits right after Harriet, with a pin (comma) on each side.' },
+    { k: 'exhibit', ctx: 'Tap the head noun.', words: ['that', 'old,', 'dilapidated', 'building'], a: 3, m: 'Old and dilapidated describe the building, the head noun.' },
+    { k: 'exhibit', ctx: 'Tap the head noun.', words: ['her', 'long', 'silky', 'brown', 'hair'], a: 4, m: 'Hair is the exhibit; four words describe it.' },
+    { k: 'label', ctx: 'Mark is an exchange student. Mark is from New Zealand.', o: ['Mark, an exchange student, is from New Zealand.', 'Mark, is an exchange student, is from New Zealand.', 'Mark, an exchange student, he is from New Zealand.'], m: 'Keep only the noun phrase (an exchange student). No "is", no extra "he".' },
+    { k: 'exhibit', ctx: 'Tap the head noun.', words: ['a', 'white', 'winter', 'jacket'], a: 3, m: 'Winter is describing here. The thing bought is the jacket.' },
+    { k: 'label', ctx: 'Which display pins the label correctly?', o: ['I gave the card to Ms Goh, our form teacher.', 'I gave the card to Ms Goh our form teacher.', 'I gave the card, our form teacher, to Ms Goh.'], m: 'At the end of the sentence, one comma and the full stop are the two pins.' },
+    { k: 'exhibit', ctx: 'Tap the head noun.', words: ['those', 'small,', 'plastic', 'toys'], a: 3, m: 'Toys is the exhibit, so the verb must be plural: those small, plastic toys are…' },
+    { k: 'label', ctx: 'The door is an entrance to a magical land. It is closed.', o: ['The door, an entrance to a magical land, is closed.', 'The door is closed, an entrance to a magical land.', 'The door, an entrance to a magical land is closed.'], m: 'Right after "The door", with commas on both sides.' }
+  ];
+  let ri = 0;
+  const kEl = document.getElementById('rKind'), cEl = document.getElementById('rCtx'), oEl = document.getElementById('rOpts'), mEl = document.getElementById('rMsg'), nEl = document.getElementById('rCount');
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function show() {
+    const R = ROOMS[ri];
+    cEl.textContent = R.ctx; oEl.innerHTML = ''; nEl.textContent = 'Room ' + (ri + 1) + ' of ' + ROOMS.length;
+    if (R.k === 'exhibit') {
+      kEl.textContent = 'Find the exhibit';
+      mEl.textContent = 'Which word is the main noun the others describe?';
+      const row = document.createElement('div'); row.className = 'chipsrow';
+      R.words.forEach((w, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'wbtn'; b.textContent = w;
+        b.addEventListener('click', () => {
+          if (i === R.a) { b.classList.add('ok'); row.querySelectorAll('button').forEach(x => x.disabled = true); mEl.innerHTML = '<b>Spotlight on.</b> ' + R.m; }
+          else { b.classList.add('no'); b.disabled = true; mEl.innerHTML = '<b>That word is part of the stand.</b> It describes or points to the exhibit. Look for the thing itself.'; }
+        });
+        row.appendChild(b);
+      });
+      oEl.appendChild(row);
+    } else {
+      kEl.textContent = 'Pin the label';
+      mEl.textContent = 'Pick the sentence with the label pinned correctly.';
+      shuffle(R.o).forEach(o => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'sbtn'; b.textContent = o;
+        b.addEventListener('click', () => {
+          if (o === R.o[0]) { b.classList.add('ok'); oEl.querySelectorAll('button').forEach(x => x.disabled = true); mEl.innerHTML = '<b>Neatly pinned.</b> ' + R.m; }
+          else { b.classList.add('no'); b.disabled = true; mEl.innerHTML = '<b>Not quite.</b> Check: is the label right after its noun, with a pin on each side, and nothing extra?'; }
+        });
+        oEl.appendChild(b);
+      });
+    }
+  }
+  document.getElementById('rNext').addEventListener('click', () => { ri = (ri + 1) % ROOMS.length; show(); });
+  show();
+
+  { /* qb-start: quiz engine in its own scope, so its names can't clash with the lesson's */
+  /* ================= QUIZ: question bank (120 questions) ================= */
+  const LESSON_KEY = "shelf-l15";
+  const QB_TEXT = {"ask": {"check": "Is this correct?", "pick": "Pick the correct answer.", "fill": "Which choice fills the gap?", "spot": "Tap the part with the mistake."}, "yn": ["Needs fixing", "Correct"], "summary": {"review": "Rooms to revisit"}};
+  const TAGS = {
+    head: { label: "Finding the head noun", href: '#rule' },
+    build: { label: "Determiner + adjective(s) + head noun", href: '#rule' },
+    role: { label: "Noun phrase as subject or object", href: '#rule' },
+    agree: { label: "Trap 1: the verb agrees with the head noun", href: '#traps' },
+    appid: { label: "What an appositive is", href: '#cases' },
+    comma: { label: "Trap 2: a comma on both sides", href: '#traps' },
+    place: { label: "Trap 3: right after its noun", href: '#traps' },
+    combine: { label: "Combining two sentences (Trap 4)", href: '#combine' },
+  };
+  const BANK = [
+    {"id": "h01", "t": "pick", "d": 1, "tag": "head", "ask": "What is the head noun in “the colourful kite”?", "o": ["kite", "colourful", "the"], "why": "The head noun is the main noun the other words describe: kite."},
+    {"id": "h02", "t": "pick", "d": 1, "tag": "head", "ask": "What is the head noun in “a playful puppy”?", "o": ["puppy", "playful", "a"], "why": "Playful describes the puppy, so puppy is the head noun."},
+    {"id": "h03", "t": "pick", "d": 1, "tag": "head", "ask": "What is the head noun in “that old, dilapidated building”?", "o": ["building", "old", "dilapidated", "that"], "why": "Old and dilapidated describe the building: building is the head noun."},
+    {"id": "h04", "t": "pick", "d": 2, "tag": "head", "ask": "What is the head noun in “Her long silky brown hair is the envy of many”?", "o": ["hair", "brown", "envy", "Her"], "why": "Long, silky and brown all describe the hair."},
+    {"id": "h05", "t": "pick", "d": 2, "tag": "head", "ask": "What is the head noun in “I just bought a white winter jacket”?", "o": ["jacket", "winter", "white", "I"], "why": "White and winter describe the jacket. The jacket is the thing bought."},
+    {"id": "h06", "t": "pick", "d": 2, "tag": "head", "ask": "What is the head noun in “This huge birthday cake is a gift from Mrs Tan”?", "o": ["cake", "birthday", "huge", "gift"], "why": "Huge and birthday describe the cake: cake is the head noun."},
+    {"id": "h07", "t": "pick", "d": 3, "tag": "head", "ask": "What is the head noun in “those small, plastic toys”?", "o": ["toys", "plastic", "small", "those"], "why": "Small and plastic describe the toys."},
+    {"id": "h08", "t": "check", "d": 1, "tag": "head", "q": "In “an aeroplane”, the head noun is “aeroplane”.", "a": 1, "why": "An is the determiner; aeroplane is the head noun."},
+    {"id": "h09", "t": "check", "d": 2, "tag": "head", "q": "In “her favourite journal”, the head noun is “favourite”.", "a": 0, "why": "Favourite describes the journal, so the head noun is journal."},
+    {"id": "h10", "t": "fill", "d": 2, "tag": "head", "q": "In “the noisy, excited pupils”, the head noun is ___.", "o": ["pupils", "excited", "noisy"], "why": "Noisy and excited describe the pupils."},
+    {"id": "h11", "t": "fill", "d": 3, "tag": "head", "q": "In “My grandmother's delicious pineapple tarts”, the head noun is ___.", "o": ["tarts", "pineapple", "grandmother's"], "why": "Everything before it tells us more about the tarts."},
+    {"id": "h12", "t": "check", "d": 3, "tag": "head", "q": "Every noun phrase must have a head noun.", "a": 1, "why": "A noun phrase always consists of a head noun; the other words are optional."},
+    {"id": "h13", "t": "check", "d": 3, "tag": "head", "q": "“The yellow” is a complete noun phrase in “The yellow soared into the sky.”", "a": 0, "why": "There is no head noun. It needs one: The yellow balloon."},
+    {"id": "b01", "t": "pick", "d": 1, "tag": "build", "ask": "Which noun phrase is in the right order?", "o": ["a playful puppy", "playful a puppy", "a puppy playful"], "why": "Determiner first, then the adjective, then the head noun."},
+    {"id": "b02", "t": "pick", "d": 1, "tag": "build", "ask": "Which noun phrase is in the right order?", "o": ["the colourful kite", "colourful the kite", "the kite colourful"], "why": "Determiner + adjective + head noun."},
+    {"id": "b03", "t": "pick", "d": 2, "tag": "build", "ask": "Which noun phrase is in the right order?", "o": ["those small, plastic toys", "small those, plastic toys", "those toys small, plastic"], "why": "Determiner + adjective + adjective + head noun."},
+    {"id": "b04", "t": "pick", "d": 2, "tag": "build", "ask": "Which word in “that old, dilapidated building” is the determiner?", "o": ["that", "old", "dilapidated", "building"], "why": "The determiner comes first and points to which one: that."},
+    {"id": "b05", "t": "pick", "d": 2, "tag": "build", "ask": "Which word in “an exciting new game” is the determiner?", "o": ["an", "exciting", "new", "game"], "why": "An is the determiner; exciting and new are adjectives."},
+    {"id": "b06", "t": "fill", "d": 1, "tag": "build", "q": "“the coat” is an example of determiner + ___.", "o": ["head noun", "adjective", "determiner"], "why": "The + coat: determiner + head noun."},
+    {"id": "b07", "t": "fill", "d": 2, "tag": "build", "q": "“a playful puppy” follows the pattern determiner + ___ + head noun.", "o": ["adjective", "determiner", "verb"], "why": "Playful is an adjective that describes the puppy."},
+    {"id": "b08", "t": "fill", "d": 3, "tag": "build", "q": "“those small, plastic toys” follows the pattern determiner + ___ + head noun.", "o": ["adjective + adjective", "adjective", "verb + adjective"], "why": "Small and plastic are two adjectives."},
+    {"id": "b09", "t": "check", "d": 1, "tag": "build", "q": "In “a playful puppy”, “a” is the determiner.", "a": 1, "why": "A is the determiner; playful is the adjective; puppy is the head noun."},
+    {"id": "b10", "t": "check", "d": 2, "tag": "build", "q": "Ali bought shoes new a pair of.", "a": 0, "why": "The noun phrase is out of order: Ali bought a new pair of shoes."},
+    {"id": "b11", "t": "spot", "d": 2, "tag": "build", "parts": ["Mum", "baked", "cake chocolate a", "for my birthday."], "a": 2, "why": "Determiner + adjective + head noun: a chocolate cake."},
+    {"id": "b12", "t": "spot", "d": 3, "tag": "build", "parts": ["We visited", "museum the old", "near", "the river."], "a": 1, "why": "The determiner goes first: the old museum."},
+    {"id": "b13", "t": "pick", "d": 3, "tag": "build", "ask": "Which is a noun phrase with TWO adjectives?", "o": ["that old, dilapidated building", "the coat", "a playful puppy", "an aeroplane"], "why": "Old and dilapidated are two adjectives before the head noun."},
+    {"id": "r01", "t": "fill", "d": 1, "tag": "role", "q": "“The yellow balloon soared high up into the sky.” The noun phrase “The yellow balloon” is the ___.", "o": ["subject", "object"], "why": "It comes before the verb and does the action (soared): the subject."},
+    {"id": "r02", "t": "fill", "d": 1, "tag": "role", "q": "“I just bought a white winter jacket.” The noun phrase “a white winter jacket” is the ___.", "o": ["object", "subject"], "why": "It receives the action (bought): the object."},
+    {"id": "r03", "t": "fill", "d": 1, "tag": "role", "q": "“This huge birthday cake is a gift from Mrs Tan.” “This huge birthday cake” is the ___.", "o": ["subject", "object"], "why": "The sentence is about the cake, and it comes before the verb: the subject."},
+    {"id": "r04", "t": "fill", "d": 2, "tag": "role", "q": "“Emily writes in her favourite journal daily.” “her favourite journal” comes ___ the verb.", "o": ["after", "before"], "why": "It comes after the verb (writes in), so it is not the subject."},
+    {"id": "r05", "t": "fill", "d": 2, "tag": "role", "q": "“The naughty monkey stole my sandwich.” “my sandwich” is the ___.", "o": ["object", "subject"], "why": "The sandwich receives the action (stole): the object."},
+    {"id": "r06", "t": "fill", "d": 2, "tag": "role", "q": "“The naughty monkey stole my sandwich.” “The naughty monkey” is the ___.", "o": ["subject", "object"], "why": "The monkey does the action: the subject."},
+    {"id": "r07", "t": "pick", "d": 2, "tag": "role", "ask": "Which noun phrase is the SUBJECT? “Our new form teacher gave us a difficult quiz.”", "o": ["Our new form teacher", "a difficult quiz", "us"], "why": "The teacher does the action (gave): the subject."},
+    {"id": "r08", "t": "pick", "d": 3, "tag": "role", "ask": "Which noun phrase is the OBJECT? “The excited children watched a magic show.”", "o": ["a magic show", "The excited children", "watched"], "why": "The show is what the children watched: the object."},
+    {"id": "r09", "t": "check", "d": 2, "tag": "role", "q": "In “Her long silky brown hair is the envy of many”, the subject is a noun phrase.", "a": 1, "why": "Her long silky brown hair is a noun phrase acting as the subject."},
+    {"id": "r10", "t": "check", "d": 3, "tag": "role", "q": "In “The tired cleaner swept the dusty floor”, “the dusty floor” is the subject.", "a": 0, "why": "The cleaner does the action; the dusty floor receives it, so it's the object."},
+    {"id": "r11", "t": "fill", "d": 3, "tag": "role", "q": "“A sudden heavy shower ruined our picnic.” The subject is ___.", "o": ["A sudden heavy shower", "our picnic", "ruined"], "why": "The shower does the action: the subject."},
+    {"id": "r12", "t": "check", "d": 1, "tag": "role", "q": "In “Marcus kicked the old football”, “the old football” is the object.", "a": 1, "why": "It receives the action (kicked)."},
+    {"id": "a01", "t": "fill", "d": 1, "tag": "agree", "q": "Those small, plastic toys ___ broken.", "o": ["are", "is"], "why": "The head noun is toys (plural), so the verb is are."},
+    {"id": "a02", "t": "fill", "d": 1, "tag": "agree", "q": "That old, dilapidated building ___ going to be torn down.", "o": ["is", "are"], "why": "The head noun is building (singular), so is."},
+    {"id": "a03", "t": "fill", "d": 2, "tag": "agree", "q": "Her long silky brown hair ___ the envy of many.", "o": ["is", "are"], "why": "The head noun is hair, which is singular here."},
+    {"id": "a04", "t": "fill", "d": 2, "tag": "agree", "q": "The three hungry kittens ___ for their mother.", "o": ["are crying", "is crying"], "why": "The head noun is kittens (plural)."},
+    {"id": "a05", "t": "fill", "d": 2, "tag": "agree", "q": "This huge birthday cake ___ a gift from Mrs Tan.", "o": ["is", "are"], "why": "The head noun is cake (singular)."},
+    {"id": "a06", "t": "check", "d": 2, "tag": "agree", "q": "These colourful kites flies high above Marina Barrage.", "a": 0, "why": "The head noun is kites (plural), so the verb is fly."},
+    {"id": "a07", "t": "check", "d": 3, "tag": "agree", "q": "That brave little girl has won a medal.", "a": 1, "why": "The head noun is girl (singular), so has is right."},
+    {"id": "a08", "t": "spot", "d": 3, "tag": "agree", "parts": ["The noisy,", "excited pupils", "was told", "to sit down."], "a": 2, "why": "The head noun is pupils (plural): were told."},
+    {"id": "a09", "t": "fill", "d": 3, "tag": "agree", "q": "My grandmother's delicious pineapple tarts ___ sold out every Chinese New Year.", "o": ["are", "is"], "why": "The head noun is tarts (plural), not grandmother or pineapple."},
+    {"id": "a10", "t": "check", "d": 1, "tag": "agree", "q": "The yellow balloon is floating away.", "a": 1, "why": "The head noun is balloon (singular), so is."},
+    {"id": "a11", "t": "spot", "d": 2, "tag": "agree", "parts": ["Those", "old wooden chairs", "needs", "to be repaired."], "a": 2, "why": "The head noun is chairs (plural): need."},
+    {"id": "a12", "t": "fill", "d": 3, "tag": "agree", "q": "Every bright, cheerful classroom ___ a reading corner.", "o": ["has", "have"], "why": "The head noun is classroom (singular after every), so has."},
+    {"id": "p01", "t": "pick", "d": 1, "tag": "appid", "ask": "What is the appositive in “Harriet, a rottweiler, is trained to assist the police force”?", "o": ["a rottweiler", "Harriet", "the police force"], "why": "A rottweiler gives more information about Harriet, right after her name."},
+    {"id": "p02", "t": "pick", "d": 1, "tag": "appid", "ask": "What is the appositive in “Mark, an exchange student, is from New Zealand”?", "o": ["an exchange student", "Mark", "New Zealand"], "why": "It tells us more about Mark, right after his name."},
+    {"id": "p03", "t": "pick", "d": 2, "tag": "appid", "ask": "What is the appositive in “Albert Einstein, one of the most influential scientists of all time, died in 1955”?", "o": ["one of the most influential scientists of all time", "Albert Einstein", "died in 1955"], "why": "The whole phrase between the commas describes Albert Einstein."},
+    {"id": "p04", "t": "pick", "d": 2, "tag": "appid", "ask": "What is the appositive in “My best friend, Lily, lives in Taiwan”?", "o": ["Lily", "My best friend", "Taiwan"], "why": "Here Lily follows “my best friend” and tells us who it is."},
+    {"id": "p05", "t": "pick", "d": 2, "tag": "appid", "ask": "Which noun does the appositive describe? “We met Mr Raju, the school's new principal, at the gate.”", "o": ["Mr Raju", "the gate", "school"], "why": "An appositive follows immediately after the noun it describes: Mr Raju."},
+    {"id": "p06", "t": "check", "d": 1, "tag": "appid", "q": "An appositive gives more information about the noun or noun phrase just before it.", "a": 1, "why": "It always follows immediately after the noun it describes."},
+    {"id": "p07", "t": "check", "d": 2, "tag": "appid", "q": "Appositives are also called nouns or noun phrases in apposition.", "a": 1, "why": "Both names mean the same thing."},
+    {"id": "p08", "t": "check", "d": 2, "tag": "appid", "q": "An appositive can only appear at the start of a sentence.", "a": 0, "why": "It can appear anywhere, as long as it follows its noun."},
+    {"id": "p09", "t": "fill", "d": 3, "tag": "appid", "q": "In “We visited Sentosa, a popular island resort, during the holidays”, the appositive describes ___.", "o": ["Sentosa", "the holidays", "We"], "why": "It comes right after Sentosa and tells us what Sentosa is."},
+    {"id": "p10", "t": "fill", "d": 3, "tag": "appid", "q": "In “I gave the card to Ms Goh, our form teacher”, the appositive is ___.", "o": ["our form teacher", "Ms Goh", "the card"], "why": "It comes right after Ms Goh and says who she is."},
+    {"id": "p11", "t": "pick", "d": 3, "tag": "appid", "ask": "Which sentence contains an appositive?", "o": ["Steve Jobs, the co-founder of Apple Inc, had an interesting childhood.", "Steve Jobs had an interesting childhood.", "Steve Jobs founded a company and had an interesting childhood."], "why": "Only the first has a noun phrase that renames Steve Jobs, set off by commas."},
+    {"id": "p12", "t": "check", "d": 1, "tag": "appid", "q": "In “Our cat, Mochi, sleeps all day”, the appositive is “Mochi”.", "a": 1, "why": "Mochi follows “our cat” and tells us which cat."},
+    {"id": "c01", "t": "pick", "d": 1, "tag": "comma", "ask": "Pick the correct sentence.", "o": ["Harriet, a rottweiler, is trained to assist the police.", "Harriet a rottweiler is trained to assist the police.", "Harriet, a rottweiler is trained to assist the police."], "why": "An appositive in the middle needs a comma on each side."},
+    {"id": "c02", "t": "pick", "d": 1, "tag": "comma", "ask": "Pick the correct sentence.", "o": ["Mark, an exchange student, is from New Zealand.", "Mark, an exchange student is from New Zealand.", "Mark an exchange student, is from New Zealand."], "why": "Put a comma before and after the appositive."},
+    {"id": "c03", "t": "check", "d": 1, "tag": "comma", "q": "Mr Tan, our form teacher, is very patient.", "a": 1, "why": "Commas on both sides of the appositive."},
+    {"id": "c04", "t": "check", "d": 2, "tag": "comma", "q": "Mr Tan, our form teacher is very patient.", "a": 0, "why": "The appositive needs a closing comma too: Mr Tan, our form teacher, is very patient."},
+    {"id": "c05", "t": "check", "d": 2, "tag": "comma", "q": "Ahmad our class monitor collected the forms.", "a": 0, "why": "Separate the appositive with commas: Ahmad, our class monitor, collected the forms."},
+    {"id": "c06", "t": "spot", "d": 2, "tag": "comma", "parts": ["Mdm Rahimah,", "the canteen auntie", "gave us", "extra noodles."], "a": 1, "why": "The appositive needs a comma after it too: the canteen auntie,"},
+    {"id": "c07", "t": "spot", "d": 2, "tag": "comma", "parts": ["Sentosa", "a popular island,", "is crowded", "on weekends."], "a": 0, "why": "The appositive needs a comma before it: Sentosa, a popular island,"},
+    {"id": "c08", "t": "check", "d": 2, "tag": "comma", "q": "I gave the card to Ms Goh, our form teacher.", "a": 1, "why": "At the end of a sentence, one comma before the appositive is enough; the full stop closes it."},
+    {"id": "c09", "t": "check", "d": 3, "tag": "comma", "q": "I gave the card to Ms Goh, our form teacher,.", "a": 0, "why": "At the end of the sentence, the full stop closes the appositive. No second comma."},
+    {"id": "c10", "t": "pick", "d": 3, "tag": "comma", "ask": "Pick the correct sentence.", "o": ["We visited Gardens by the Bay, a famous attraction, on Sunday.", "We visited Gardens by the Bay, a famous attraction on Sunday.", "We visited, Gardens by the Bay, a famous attraction on Sunday."], "why": "The appositive “a famous attraction” needs a comma on each side."},
+    {"id": "c11", "t": "fill", "d": 2, "tag": "comma", "q": "Albert Einstein___ one of the most influential scientists of all time, died in 1955.", "o": [",", ".", ""], "why": "Start the appositive with a comma."},
+    {"id": "c12", "t": "fill", "d": 3, "tag": "comma", "q": "Steve Jobs, the co-founder of Apple Inc___ had an interesting childhood.", "o": [",", ".", ""], "why": "Close the appositive with a comma before the sentence carries on."},
+    {"id": "c13", "t": "spot", "d": 3, "tag": "comma", "parts": ["Our principal", "Mr Lee,", "gave a speech", "at assembly."], "a": 0, "why": "Open the appositive with a comma: Our principal, Mr Lee,"},
+    {"id": "c14", "t": "check", "d": 3, "tag": "comma", "q": "Harriet, a rottweiler, is trained to assist the police force.", "a": 1, "why": "Commas on both sides of the appositive."},
+    {"id": "c15", "t": "fill", "d": 1, "tag": "comma", "q": "Mark___ an exchange student, is from New Zealand.", "o": [",", ".", ""], "why": "Start the appositive with a comma."},
+    {"id": "c16", "t": "check", "d": 1, "tag": "comma", "q": "Our cat, Mochi sleeps all day.", "a": 0, "why": "Close the appositive with a comma: Our cat, Mochi, sleeps all day."},
+    {"id": "l01", "t": "pick", "d": 1, "tag": "place", "ask": "Pick the correct sentence.", "o": ["Lily, my best friend, lives in Taiwan.", "Lily lives in Taiwan, my best friend.", "Lily lives, my best friend, in Taiwan."], "why": "The appositive must come immediately after the noun it describes."},
+    {"id": "l02", "t": "pick", "d": 2, "tag": "place", "ask": "Pick the correct sentence.", "o": ["George, a teacher, works five days a week.", "George works five days a week, a teacher.", "George works, a teacher, five days a week."], "why": "Put the appositive right after George."},
+    {"id": "l03", "t": "check", "d": 1, "tag": "place", "q": "Mark is from New Zealand, an exchange student.", "a": 0, "why": "“An exchange student” must follow Mark: Mark, an exchange student, is from New Zealand."},
+    {"id": "l04", "t": "check", "d": 2, "tag": "place", "q": "The chocolate chip cookies, the most delicious cookies I have ever tasted, are sold in that shop.", "a": 1, "why": "The appositive follows the cookies immediately."},
+    {"id": "l05", "t": "spot", "d": 2, "tag": "place", "parts": ["Mr Hubert", "is the Guest of Honour", "at the event,", "the president of the company."], "a": 3, "why": "The appositive must follow Mr Hubert, not come at the end."},
+    {"id": "l06", "t": "spot", "d": 3, "tag": "place", "parts": ["The door", "is closed,", "an entrance", "to a magical land."], "a": 2, "why": "The appositive must follow “The door”: The door, an entrance to a magical land, is closed."},
+    {"id": "l07", "t": "check", "d": 3, "tag": "place", "q": "Shereen, my best friend of ten years, is moving to Holland.", "a": 1, "why": "The appositive follows Shereen immediately, with commas on both sides."},
+    {"id": "l08", "t": "pick", "d": 3, "tag": "place", "ask": "Pick the correct sentence.", "o": ["Mr Hubert, the president of the company, is the Guest of Honour at the event.", "Mr Hubert is the Guest of Honour, the president of the company, at the event.", "Mr Hubert is the Guest of Honour at the event, the president of the company."], "why": "The appositive must follow Mr Hubert immediately."},
+    {"id": "l09", "t": "check", "d": 2, "tag": "place", "q": "Our neighbour, a retired nurse, waters our plants.", "a": 1, "why": "The appositive follows “our neighbour” immediately."},
+    {"id": "l10", "t": "fill", "d": 3, "tag": "place", "q": "Mrs Lim waved at us. Mrs Lim is our neighbour. → Mrs Lim, ___, waved at us.", "o": ["our neighbour", "waved at us", "is our neighbour"], "why": "Only the noun phrase goes into the appositive; drop “is”."},
+    {"id": "m01", "t": "pick", "d": 1, "tag": "combine", "ask": "Combine: “George is a teacher. He works five days a week.”", "o": ["George, a teacher, works five days a week.", "George, is a teacher, works five days a week.", "George, a teacher, he works five days a week."], "why": "Keep only the noun phrase (a teacher); drop “is” and the extra “he”."},
+    {"id": "m02", "t": "pick", "d": 1, "tag": "combine", "ask": "Combine: “Shereen is my best friend of ten years. She is moving to Holland.”", "o": ["Shereen, my best friend of ten years, is moving to Holland.", "Shereen, is my best friend of ten years, is moving to Holland.", "Shereen, my best friend of ten years, she is moving to Holland."], "why": "Turn the first sentence into an appositive and drop “She”."},
+    {"id": "m03", "t": "pick", "d": 2, "tag": "combine", "ask": "Combine: “Mr Hubert is the president of the company. He is the Guest of Honour at the event.”", "o": ["Mr Hubert, the president of the company, is the Guest of Honour at the event.", "Mr Hubert, the president of the company, he is the Guest of Honour at the event.", "Mr Hubert the president of the company is the Guest of Honour at the event."], "why": "Appositive with two commas; no extra “he”."},
+    {"id": "m04", "t": "pick", "d": 2, "tag": "combine", "ask": "Combine: “The door is an entrance to a magical land. It is closed.”", "o": ["The door, an entrance to a magical land, is closed.", "The door, an entrance to a magical land, it is closed.", "The door is an entrance to a magical land, is closed."], "why": "The appositive replaces “is an entrance”; drop “it”."},
+    {"id": "m05", "t": "pick", "d": 3, "tag": "combine", "ask": "Combine: “The chocolate chip cookies are the most delicious cookies I have ever tasted. They are sold in that shop.”", "o": ["The chocolate chip cookies, the most delicious cookies I have ever tasted, are sold in that shop.", "The chocolate chip cookies, the most delicious cookies I have ever tasted, is sold in that shop.", "The chocolate chip cookies, are the most delicious cookies I have ever tasted, are sold in that shop."], "why": "Head noun cookies is plural, so the verb stays “are”."},
+    {"id": "m06", "t": "pick", "d": 2, "tag": "combine", "ask": "Combine: “Lily is my best friend. Lily lives in Taiwan.”", "o": ["My best friend, Lily, lives in Taiwan.", "My best friend, Lily, she lives in Taiwan.", "My best friend Lily, lives in Taiwan."], "why": "Lily renames “my best friend”, set off by two commas."},
+    {"id": "m07", "t": "check", "d": 1, "tag": "combine", "q": "Mark is from New Zealand. Mark is an exchange student. → Mark, an exchange student, is from New Zealand.", "a": 1, "why": "The second sentence becomes the appositive."},
+    {"id": "m08", "t": "check", "d": 2, "tag": "combine", "q": "Arjun is our class monitor. He collected the forms. → Arjun, is our class monitor, collected the forms.", "a": 0, "why": "Drop “is”: Arjun, our class monitor, collected the forms."},
+    {"id": "m09", "t": "check", "d": 2, "tag": "combine", "q": "Toa Payoh is an old estate. It has many hawker centres. → Toa Payoh, an old estate, has many hawker centres.", "a": 1, "why": "The noun phrase “an old estate” becomes the appositive."},
+    {"id": "m10", "t": "check", "d": 3, "tag": "combine", "q": "Mrs Goh is our music teacher. She plays the piano. → Mrs Goh, our music teacher, she plays the piano.", "a": 0, "why": "Drop the extra “she”: Mrs Goh, our music teacher, plays the piano."},
+    {"id": "m11", "t": "fill", "d": 2, "tag": "combine", "q": "Rex is a golden retriever. Rex loves swimming. → Rex, ___, loves swimming.", "o": ["a golden retriever", "is a golden retriever", "loves swimming"], "why": "Only the noun phrase goes in the appositive."},
+    {"id": "m12", "t": "fill", "d": 3, "tag": "combine", "q": "The Merlion is a famous statue. It spouts water. → The Merlion, a famous statue, ___ water.", "o": ["spouts", "it spouts", "is spouts"], "why": "The appositive replaces the first sentence; the second verb follows straight on."},
+    {"id": "m13", "t": "spot", "d": 3, "tag": "combine", "parts": ["Uncle Ben,", "a hawker,", "he sells", "chicken rice."], "a": 2, "why": "After the appositive, carry on with the verb: Uncle Ben, a hawker, sells chicken rice."},
+    {"id": "m14", "t": "spot", "d": 3, "tag": "combine", "parts": ["Nurul,", "is the captain,", "scored", "the winning goal."], "a": 1, "why": "The appositive is just the noun phrase: Nurul, the captain, scored the winning goal."},
+    {"id": "m15", "t": "check", "d": 3, "tag": "combine", "q": "Pulau Ubin, a small island off Singapore, is popular with cyclists.", "a": 1, "why": "A correct combined sentence with the appositive right after Pulau Ubin."},
+    {"id": "h14", "t": "check", "d": 1, "tag": "head", "q": "In “the coat”, the head noun is “the”.", "a": 0, "why": "The is the determiner; coat is the head noun."},
+    {"id": "h15", "t": "fill", "d": 2, "tag": "head", "q": "In “their shiny new bicycles”, the head noun is ___.", "o": ["bicycles", "new", "shiny"], "why": "Shiny and new describe the bicycles."},
+    {"id": "b14", "t": "check", "d": 1, "tag": "build", "q": "“Puppy playful a” is a correct noun phrase.", "a": 0, "why": "Determiner + adjective + head noun: a playful puppy."},
+    {"id": "b15", "t": "check", "d": 2, "tag": "build", "q": "“That old, dilapidated building” has two adjectives.", "a": 1, "why": "Old and dilapidated are both adjectives describing the building."},
+    {"id": "r14", "t": "fill", "d": 1, "tag": "role", "q": "“The tall boy kicked the ball.” “The tall boy” is the ___.", "o": ["subject", "object"], "why": "The boy does the kicking: the subject."},
+    {"id": "r13", "t": "check", "d": 2, "tag": "role", "q": "In “My little brother broke the window”, the subject is “the window”.", "a": 0, "why": "The brother did the breaking, so “My little brother” is the subject; the window is the object."},
+    {"id": "a13", "t": "check", "d": 1, "tag": "agree", "q": "Those small plastic toys is broken.", "a": 0, "why": "The head noun is toys (plural), so the verb is are."},
+    {"id": "a14", "t": "check", "d": 2, "tag": "agree", "q": "The tired, hungry hikers was relieved to see the hut.", "a": 0, "why": "The head noun is hikers (plural), so the verb is were."},
+    {"id": "a15", "t": "fill", "d": 1, "tag": "agree", "q": "The tired, hungry hikers ___ relieved to see the hut.", "o": ["were", "was"], "why": "The head noun is hikers (plural)."},
+    {"id": "p13", "t": "check", "d": 1, "tag": "appid", "q": "In “Mark, an exchange student, is from New Zealand”, the appositive is “Mark”.", "a": 0, "why": "Mark is the noun being described. The appositive is “an exchange student”."},
+    {"id": "p14", "t": "fill", "d": 1, "tag": "appid", "q": "In “Rex, our dog, barks at strangers”, the appositive is ___.", "o": ["our dog", "Rex", "strangers"], "why": "Our dog comes right after Rex and tells us who Rex is."},
+    {"id": "c17", "t": "check", "d": 1, "tag": "comma", "q": "Pulau Ubin, a small island is popular with cyclists.", "a": 0, "why": "Close the appositive with a comma: Pulau Ubin, a small island, is popular with cyclists."},
+    {"id": "c18", "t": "check", "d": 2, "tag": "comma", "q": "Mrs Tan our principal, is retiring this year.", "a": 0, "why": "Open the appositive with a comma too: Mrs Tan, our principal, is retiring this year."},
+    {"id": "l11", "t": "check", "d": 1, "tag": "place", "q": "Rex is barking loudly, our dog.", "a": 0, "why": "The appositive must follow Rex: Rex, our dog, is barking loudly."},
+    {"id": "l12", "t": "spot", "d": 2, "tag": "place", "parts": ["Ali", "won the race", "on Sports Day,", "our fastest runner."], "a": 3, "why": "The appositive must follow Ali: Ali, our fastest runner, won the race on Sports Day."},
+    {"id": "m16", "t": "check", "d": 1, "tag": "combine", "q": "Grandpa is a retired bus driver. He tells funny stories. → Grandpa, a retired bus driver, he tells funny stories.", "a": 0, "why": "Drop the extra “he”: Grandpa, a retired bus driver, tells funny stories."},
+    {"id": "m17", "t": "fill", "d": 1, "tag": "combine", "q": "Sam is my cousin. Sam lives in Johor. → Sam, ___, lives in Johor.", "o": ["my cousin", "is my cousin", "lives in Johor"], "why": "Only the noun phrase goes in the appositive."},
+  ];
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson) =================
+     Needs, defined above it: LESSON_KEY, TAGS, BANK.
+     Optional: QB_BANDS = [easy, medium, tricky] questions per attempt (default 7/7/6 = 20);
+     QB_TEXT = { ask: {...}, yn: [...], right: [...], wrong: '...', speak: true, summary: {...} }.
+     Each attempt draws BAND_SIZES questions (easy, medium, tricky). The draw builds many
+     candidate quizzes and keeps the best: every tag present, 3+ of each type, balanced
+     check answers, unseen questions first. Options are shuffled; ids seen are remembered. */
+  const BAND_SIZES = (typeof QB_BANDS !== 'undefined') ? QB_BANDS : [7, 7, 6];
+  const DRAW = BAND_SIZES.reduce((a, b) => a + b, 0);
+  const TYPE_TARGET = Math.max(1, Math.min(3, Math.floor(DRAW / new Set(BANK.map(q => q.t)).size)));   // e.g. 20 Qs → 3 of each type, 10 Qs with 4 types → 2
+  const QBT = (typeof QB_TEXT !== 'undefined') ? QB_TEXT : {};
+  const ASK = Object.assign({
+    check: 'Is this sentence correct?',
+    pick:  'Pick the correct sentence.',
+    fill:  'Which choice fills the gap correctly?',
+    spot:  'Tap the part with the mistake.'
+  }, QBT.ask || {});
+  const YN = QBT.yn || ['Needs fixing', 'Correct'];
+  const RIGHT = QBT.right || ['Correct!'];
+  const WRONG = QBT.wrong || 'Not quite.';
+  const SUM = Object.assign({
+    perfect: 'A perfect run! Try another set to make sure it sticks.',
+    high: 'Strong work. Have a quick look at the areas below, then try a fresh set.',
+    mid: 'Good progress. Re-read the parts below before your next attempt.',
+    low: 'Worth another look at the lesson. Start with the areas below, then try a fresh set.',
+    review: 'Areas to review'
+  }, QBT.summary || {});
+  const CAN_SPEAK = !!QBT.speak && typeof window !== 'undefined' && !!window.speechSynthesis &&
+    typeof window.speechSynthesis.speak === 'function' && typeof SpeechSynthesisUtterance !== 'undefined';
+  function speak(text) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* no speech on this device */ }
+  }
+
+  const store = {
+    get(k, fallback) { try { const v = localStorage.getItem(LESSON_KEY + ':' + k); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+    set(k, v) { try { localStorage.setItem(LESSON_KEY + ':' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable: quiz still works */ } }
+  };
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function buildCandidate(seen) {
+    const chosen = [], tagN = {}, typeN = {};
+    let fixN = 0, okN = 0;
+    for (let band = 1; band <= 3; band++) {
+      const picks = [];
+      for (let k = 0; k < BAND_SIZES[band - 1]; k++) {
+        let best = null, bestScore = -Infinity;
+        BANK.forEach(q => {
+          if (q.d !== band || picks.includes(q)) return;
+          let s = Math.random() * 3;
+          if (!seen.has(q.id)) s += 6;
+          if (!tagN[q.tag]) s += 12;
+          s -= (typeN[q.t] || 0) * 1.2;
+          if ((typeN[q.t] || 0) < TYPE_TARGET) s += 3;   // nudge every type up to its target
+          if (q.t === 'check') { const lean = q.a === 0 ? fixN - okN : okN - fixN; if (lean >= 1) s -= 4; }
+          if (s > bestScore) { bestScore = s; best = q; }
+        });
+        if (!best) break;
+        picks.push(best);
+        tagN[best.tag] = (tagN[best.tag] || 0) + 1;
+        typeN[best.t] = (typeN[best.t] || 0) + 1;
+        if (best.t === 'check') { if (best.a === 0) fixN++; else okN++; }
+      }
+      chosen.push(...shuffle(picks));
+    }
+    return chosen;
+  }
+
+  function rateCandidate(c, seen) {
+    const tags = new Set(c.map(q => q.tag)).size;
+    const types = {};
+    c.forEach(q => types[q.t] = (types[q.t] || 0) + 1);
+    const used = [...new Set(BANK.map(q => q.t))];
+    const minType = Math.min(...used.map(t => types[t] || 0));
+    const checks = c.filter(q => q.t === 'check');
+    const lean = Math.abs(checks.filter(q => q.a === 0).length * 2 - checks.length);
+    return (tags === Object.keys(TAGS).length ? 10000 : tags * 500)
+         + (c.length === DRAW ? 5000 : 0)
+         + Math.min(minType, TYPE_TARGET) * 300
+         + (lean <= 2 ? 200 : 0)
+         + c.filter(q => !seen.has(q.id)).length * 10;
+  }
+
+  function drawQuiz() {
+    let seen = new Set(store.get('seen', []));
+    if (BANK.length - seen.size < DRAW) seen = new Set(store.get('last', []));   // new cycle, but skip the last attempt
+    let chosen = null, bestRate = -1;
+    for (let tries = 0; tries < 200; tries++) {
+      const c = buildCandidate(seen), r = rateCandidate(c, seen);
+      if (r > bestRate) { bestRate = r; chosen = c; }
+    }
+    chosen.forEach(q => seen.add(q.id));
+    store.set('seen', [...seen]);
+    store.set('last', chosen.map(q => q.id));
+    return chosen.map(q => {
+      if (q.t === 'pick' || q.t === 'fill') {
+        const opts = shuffle(q.o.map((text, i) => ({ text, ok: i === 0 })));
+        return { q, opts, answer: opts.findIndex(o => o.ok) };
+      }
+      if (q.t === 'check') return { q, opts: YN.map(text => ({ text })), answer: q.a };
+      return { q, opts: null, answer: q.a };
+    });
+  }
+
+  const listEl = document.getElementById('qbList');
+  const scoreEl = document.getElementById('qbScore');
+  const progressEl = document.getElementById('qbProgress');
+  const summaryEl = document.getElementById('qbSummary');
+  let current = [], score = 0, done = 0, missed = [];
+
+  function updateScore() {
+    scoreEl.textContent = score + ' / ' + current.length;
+    progressEl.textContent = done + ' of ' + current.length + ' answered';
+  }
+
+  /* Small or empty options are hard to see on a button, so label them. */
+  function optLabel(text) {
+    const t = text.trim();
+    if (t === '') return '<span class="qb-note">(nothing)</span>';
+    if (t === ',') return '<span class="qb-punct">,</span> <span class="qb-note">(a comma)</span>';
+    if (t === '.') return '<span class="qb-punct">.</span> <span class="qb-note">(a full stop)</span>';
+    if (t === '?') return '<span class="qb-punct">?</span> <span class="qb-note">(a question mark)</span>';
+    if (t === '!') return '<span class="qb-punct">!</span> <span class="qb-note">(an exclamation mark)</span>';
+    return esc(text);
+  }
+  function plainLabel(text) {
+    const t = text.trim();
+    return t === '' ? 'nothing' : t === ',' ? 'a comma' : t === '.' ? 'a full stop'
+      : t === '?' ? 'a question mark' : t === '!' ? 'an exclamation mark' : '"' + t + '"';
+  }
+  function sentenceWithGap(q, text) {
+    let filler = '<span class="qb-blank">___</span>';
+    if (text !== undefined) {
+      filler = text.trim() === ''
+        ? '<span class="qb-blank qb-filled qb-none">(nothing)</span>'
+        : '<span class="qb-blank qb-filled">' + esc(text) + '</span>';
+    }
+    return esc(q.q).replace('___', filler);
+  }
+
+  function render() {
+    listEl.innerHTML = '';
+    summaryEl.hidden = true;
+    current.forEach((item, i) => {
+      const q = item.q;
+      const card = document.createElement('div');
+      card.className = 'qb-card';
+      card.dataset.type = q.t;
+      let body;
+      if (q.t === 'spot') {
+        body = '<div class="qb-spot">' + q.parts.map((p, k) =>
+          '<button type="button" class="qb-part" data-k="' + k + '">' + esc(p) + '</button>').join('') + '</div>';
+      } else if (q.t === 'fill') {
+        const cols = item.opts.length;
+        body = '<p class="qb-text">' + sentenceWithGap(q) + '</p><div class="qb-opts qb-row" style="--qb-cols:' + cols + '"></div>';
+      } else if (q.t === 'check') {
+        body = '<p class="qb-text">' + esc(q.q) + '</p><div class="qb-opts qb-row"></div>';
+      } else {
+        body = (q.q ? '<p class="qb-text">' + esc(q.q) + '</p>' : '') + '<div class="qb-opts"></div>';
+      }
+      card.innerHTML =
+        (CAN_SPEAK ? '<button type="button" class="qb-speak" aria-label="Read this question aloud">🔊 Read it to me</button>' : '') +
+        '<p class="qb-num">Question ' + (i + 1) + ' of ' + current.length + '</p>' +
+        '<p class="qb-ask">' + esc(q.ask || ASK[q.t]) + '</p>' + body +
+        '<div class="qb-feedback" role="status"></div>';
+      if (CAN_SPEAK) {
+        const bits = [q.ask || ASK[q.t]];
+        if (q.t === 'spot') bits.push(q.parts.join(' '));
+        else if (q.q) bits.push(q.q.replace('___', 'blank'));
+        const sayOpt = t => { const x = t.trim(); return x === '' ? 'nothing' : x === '.' ? 'full stop' : x === ',' ? 'comma' : x === '?' ? 'question mark' : x === '!' ? 'exclamation mark' : x; };
+        if (q.t === 'pick' || q.t === 'fill') item.opts.forEach((o, j) => bits.push((q.t === 'pick' ? String.fromCharCode(65 + j) + ': ' : '') + sayOpt(o.text)));
+        if (q.t === 'check') bits.push(YN.join(', or '));
+        const spoken = bits.map(t => t.trim().replace(/[.\s]+$/, '')).filter(Boolean)
+          .map(t => /[?!]$/.test(t) ? t : t + '.').join(' ');
+        card.querySelector('.qb-speak').addEventListener('click', () => speak(spoken));
+      }
+      if (q.t === 'spot') {
+        card.querySelectorAll('.qb-part').forEach(b => b.addEventListener('click', () => answer(i, +b.dataset.k, card)));
+      } else {
+        const opts = card.querySelector('.qb-opts');
+        item.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'qb-opt';
+          b.innerHTML = (q.t === 'pick' ? '<span class="qb-letter">' + String.fromCharCode(65 + j) + '</span>' : '') + optLabel(o.text);
+          b.addEventListener('click', () => answer(i, j, card));
+          opts.appendChild(b);
+        });
+      }
+      listEl.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function answer(i, j, card) {
+    const item = current[i];
+    if (item.done) return;
+    item.done = true; done++;
+    const q = item.q, ok = j === item.answer;
+    if (ok) score++; else missed.push(q.tag);
+    card.querySelectorAll(q.t === 'spot' ? '.qb-part' : '.qb-opt').forEach((b, k) => {
+      b.disabled = true;
+      if (k === j) b.classList.add(ok ? 'qb-correct' : 'qb-incorrect');
+      else if (k === item.answer && !ok) b.classList.add('qb-reveal');
+    });
+    if (q.t === 'fill') card.querySelector('.qb-text').innerHTML = sentenceWithGap(q, item.opts[j].text);
+    let right;
+    if (q.t === 'spot') right = 'The mistake is in "' + esc(q.parts[item.answer]) + '".';
+    else if (q.t === 'pick') right = 'The answer is ' + String.fromCharCode(65 + item.answer) + '.';
+    else right = 'The answer is ' + esc(plainLabel(item.opts[item.answer].text)) + '.';
+    const fb = card.querySelector('.qb-feedback');
+    fb.classList.add('qb-show', ok ? 'qb-fb-ok' : 'qb-fb-no');
+    fb.innerHTML = '<span class="qb-verdict">' + (ok ? RIGHT[Math.floor(Math.random() * RIGHT.length)] : WRONG + ' ' + right) + '</span>' + esc(q.why);
+    updateScore();
+    if (done === current.length) showSummary();
+  }
+
+  function showSummary() {
+    const best = Math.max(store.get('best', 0), score);
+    store.set('best', best);
+    const attempts = store.get('attempts', 0) + 1;
+    store.set('attempts', attempts);
+    const counts = {};
+    missed.forEach(t => counts[t] = (counts[t] || 0) + 1);
+    const areas = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const n = current.length;
+    let msg;
+    if (score === n) msg = SUM.perfect;
+    else if (score >= Math.ceil(n * 0.8)) msg = SUM.high;
+    else if (score >= Math.ceil(n * 0.6)) msg = SUM.mid;
+    else msg = SUM.low;
+    summaryEl.innerHTML =
+      '<h3>You scored ' + score + ' / ' + n + '</h3><p>' + msg + '</p>' +
+      (areas.length ? '<p class="qb-sum-label">' + esc(SUM.review) + '</p><ul class="qb-areas">' + areas.map(t =>
+        '<li><a href="' + TAGS[t].href + '">' + esc(TAGS[t].label) + '</a><span>' + counts[t] + ' wrong</span></li>').join('') + '</ul>' : '') +
+      '<p class="qb-meta">Attempts on this device: ' + attempts + ' · Best score: ' + best + ' / ' + n + '</p>' +
+      '<button type="button" class="qb-go" id="qbAgain">Try ' + n + ' new questions</button>';
+    summaryEl.hidden = false;
+    document.getElementById('qbAgain').addEventListener('click', () => { newQuiz(); listEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    summaryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function newQuiz() {
+    current = drawQuiz(); score = 0; done = 0; missed = [];
+    render();
+  }
+
+  const bankEl = document.getElementById('qbBank'), drawEl = document.getElementById('qbDraw');
+  if (bankEl) bankEl.textContent = BANK.length;
+  if (drawEl) drawEl.textContent = DRAW;
+  document.getElementById('qbNew').addEventListener('click', () => {
+    newQuiz();
+    listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  newQuiz();
+  } /* qb-end */
+})();
+</script>
+</body>
+</html>
