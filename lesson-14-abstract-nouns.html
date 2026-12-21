@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can You Touch It? Abstract Nouns</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫧</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Schibsted+Grotesk:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #E9EFE4;            /* garden sage */
+    --surface: #FFFFFF;
+    --ink: #22223B;
+    --ink-soft: #565872;
+    --ghost: #6D4AB8;         /* abstract: can't touch */
+    --ghost-soft: #ECE5FA;
+    --solid: #8A5A2B;         /* concrete: can touch */
+    --solid-soft: #F3E7DA;
+    --tail: #0E7C86;          /* suffixes */
+    --tail-soft: #D7EFF1;
+    --right: #1F7A45;   --right-soft: #DDF1E4;
+    --wrong: #B3261E;   --wrong-soft: #F8DEDC;
+    --rule: rgba(34,34,59,0.14);
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151A16; --surface: #1F2620; --ink: #EEF1EA; --ink-soft: #B3BBB0;
+      --ghost: #BCA6F5; --ghost-soft: #2B2342;
+      --solid: #E2B486; --solid-soft: #3A2A1B;
+      --tail: #6BD3DC; --tail-soft: #133236;
+      --right: #6FD49A; --right-soft: #17321F;
+      --wrong: #F08A82; --wrong-soft: #3A1E1C;
+      --rule: rgba(238,241,234,0.15);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #151A16; --surface: #1F2620; --ink: #EEF1EA; --ink-soft: #B3BBB0;
+    --ghost: #BCA6F5; --ghost-soft: #2B2342;
+    --solid: #E2B486; --solid-soft: #3A2A1B;
+    --tail: #6BD3DC; --tail-soft: #133236;
+    --right: #6FD49A; --right-soft: #17321F;
+    --wrong: #F08A82; --wrong-soft: #3A1E1C;
+    --rule: rgba(238,241,234,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16.5px; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 28px 18px 64px; }
+  section { margin-bottom: 52px; }
+  h1, h2 { font-family: var(--font-display); font-weight: 400; }
+  h2 { font-size: 32px; line-height: 1.1; margin: 0 0 8px; }
+  h3 { font-weight: 700; font-size: 18px; margin: 0 0 8px; }
+  p { line-height: 1.6; }
+  .sub { color: var(--ink-soft); margin: 0 0 20px; max-width: 60ch; }
+  :focus-visible { outline: 3px solid var(--ghost); outline-offset: 2px; }
+  .gh { color: var(--ghost); font-weight: 700; }
+  .so { color: var(--solid); font-weight: 700; }
+  .tl { color: var(--tail); font-weight: 700; }
+  .bad { color: var(--wrong); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .good { color: var(--right); font-weight: 700; }
+  .why { color: var(--ink-soft); font-size: 15px; }
+
+  .back-link { display: inline-block; margin: 0 0 22px; padding: 9px 16px; min-height: 40px; font-weight: 700; font-size: 14px; color: var(--ink); text-decoration: none; background: var(--surface); border-radius: 22px; border: 2px solid var(--ghost); }
+  .book-ref { display: inline-block; margin-left: 8px; font-size: 13px; color: var(--ink-soft); }
+
+  .card { background: var(--surface); border-radius: 18px; padding: 18px; border: 1px solid var(--rule); }
+  .card.ghostly { border: 2px dashed var(--ghost); background: linear-gradient(var(--surface), var(--surface)); }
+  .card.solid { border: 2px solid var(--solid); }
+  .card.bad-c { border-left: 6px solid var(--wrong); }
+
+  /* ---------- Hero ---------- */
+  header.hero { margin-bottom: 52px; }
+  .hero h1 { font-size: clamp(42px, 11vw, 70px); line-height: 1; margin: 0 0 14px; }
+  .hero h1 i { color: var(--ghost); }
+  .lead { font-size: 17.5px; max-width: 60ch; margin: 0 0 22px; }
+  .tray { background: var(--surface); border-radius: 22px; padding: 18px 16px; border: 1px solid var(--rule); }
+  .t-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .05em; }
+  .orb { margin: 14px auto 12px; width: min(260px, 80%); min-height: 120px; border-radius: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px; background: var(--bg); border: 2px solid var(--rule); transition: background .3s, border-color .3s, opacity .3s; }
+  .orb .w { font-family: var(--font-display); font-size: clamp(28px, 8vw, 38px); line-height: 1.1; }
+  .orb .c { font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
+  .orb.isghost { background: var(--ghost-soft); border: 2px dashed var(--ghost); }
+  .orb.isghost .w { color: var(--ghost); }
+  .orb.issolid { background: var(--solid-soft); border-color: var(--solid); }
+  .orb.issolid .w { color: var(--solid); }
+  .orb.isnew { background: var(--tail-soft); border-color: var(--tail); }
+  .orb.isnew .w { color: var(--tail); }
+  .t-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .tbtn { font: inherit; font-weight: 700; font-size: 16px; min-height: 52px; padding: 8px 10px; border-radius: 26px; cursor: pointer; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); }
+  .tbtn:disabled { opacity: .45; cursor: default; }
+  .tbtn.ok { background: #1F7A45; border-color: #1F7A45; color: #fff; opacity: 1; }
+  .t-msg { margin: 12px 2px 6px; min-height: 76px; font-size: 15.5px; }
+  .t-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .t-count { font-size: 13px; color: var(--ink-soft); }
+  .next { font: inherit; font-weight: 700; font-size: 14.5px; min-height: 44px; padding: 10px 18px; border-radius: 22px; border: none; background: var(--ink); color: var(--bg); cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .orb { transition: none; } }
+
+  /* ---------- Rule ---------- */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+  .kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
+  .kinds div { background: var(--ghost-soft); border-radius: 12px; padding: 8px 10px; font-size: 14.5px; }
+  .kinds b { display: block; color: var(--ghost); }
+
+  /* ---------- Tables, chips ---------- */
+  .stack { display: grid; gap: 16px; }
+  .tbl { overflow-x: auto; margin-top: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15.5px; min-width: 440px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-size: 13.5px; color: var(--ink-soft); font-weight: 700; }
+  td:first-child { font-weight: 700; color: var(--tail); white-space: nowrap; }
+  td b { color: var(--tail); }
+  .chips { list-style: none; margin: 8px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips li { padding: 5px 11px; border-radius: 16px; background: var(--ghost-soft); font-size: 15px; }
+  .chips.t li { background: var(--tail-soft); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card p { margin: 6px 0; }
+
+  /* ---------- Pin This Up ---------- */
+  .summary ul { margin: 0 0 14px; padding-left: 18px; line-height: 1.7; }
+  .chant { font-family: var(--font-display); font-size: 22px; line-height: 1.3; margin: 0; color: var(--ghost); font-style: italic; }
+  footer { text-align: center; color: var(--ink-soft); font-size: 13px; margin-top: 30px; }
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson; qb- prefix avoids clashes) ================= */
+  .qb { --qb-cols: 2; }
+  .qb-bar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; margin: 0 0 18px; border-radius: var(--qb-radius);
+    background: var(--qb-bar); color: var(--qb-bar-ink);
+  }
+  .qb-label { font-size: 12.5px; opacity: 0.8; }
+  .qb-score { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 28px; line-height: 1.05; }
+  .qb-progress { font-size: 12.5px; opacity: 0.85; margin-top: 2px; }
+  .qb-new {
+    font: inherit; font-weight: 700; font-size: 14px; padding: 10px 16px; min-height: 44px;
+    border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer;
+  }
+  .qb-list, .qb-summary { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 96px); }
+  .qb-card {
+    background: var(--qb-card); border: var(--qb-card-border); box-shadow: var(--qb-card-shadow);
+    border-radius: var(--qb-radius); padding: 16px 16px 14px; margin: 0 0 14px; color: var(--qb-ink);
+  }
+  .qb-speak {
+    float: right; margin: -4px 0 6px 10px; font: inherit; font-size: 13.5px; font-weight: 700;
+    padding: 7px 12px; min-height: 38px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--qb-accent); background: var(--qb-accent-soft); color: var(--qb-ink);
+  }
+  .qb-num { font-size: 12.5px; color: var(--qb-soft); margin: 0 0 4px; }
+  .qb-ask { font-size: 13.5px; font-weight: 700; color: var(--qb-accent); margin: 0 0 6px; }
+  .qb-text { font-size: var(--qb-text-size, 16.5px); line-height: 1.6; margin: 0 0 14px; }
+  .qb-blank {
+    display: inline-block; min-width: 60px; padding: 0 3px; text-align: center;
+    border-bottom: 2.5px dashed var(--qb-soft); color: var(--qb-soft);
+  }
+  .qb-blank.qb-filled { border-bottom-style: solid; border-bottom-color: var(--qb-accent); color: var(--qb-accent); font-weight: 700; }
+  .qb-blank.qb-none { font-style: italic; font-weight: 400; }
+  .qb-opts { display: flex; flex-direction: column; gap: 9px; }
+  .qb-opts.qb-row { display: grid; grid-template-columns: repeat(var(--qb-cols), minmax(0, 1fr)); }
+  .qb-opt {
+    font: inherit; font-size: var(--qb-opt-size, 15.5px); line-height: 1.45; text-align: left; color: var(--qb-ink);
+    padding: 11px 14px; min-height: var(--qb-tap, 46px); border-radius: var(--qb-radius-opt);
+    border: 2px solid var(--qb-rule); background: var(--qb-page); cursor: pointer;
+  }
+  .qb-row .qb-opt { text-align: center; font-weight: 600; padding-left: 6px; padding-right: 6px; }
+  .qb-opt:not(:disabled):hover { border-color: var(--qb-accent); }
+  .qb-opt:disabled, .qb-part:disabled { cursor: default; }
+  .qb-letter { font-family: var(--qb-font); font-weight: var(--qb-font-weight); margin-right: 10px; color: var(--qb-accent); }
+  .qb-note { font-size: 12.5px; font-weight: 400; color: var(--qb-soft); }
+  .qb-punct { font-size: 22px; line-height: 0; font-weight: 700; }
+  .qb-spot { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 0 0 4px; }
+  .qb-part {
+    font: inherit; font-size: var(--qb-opt-size, 16px); line-height: 1.35; text-align: left; color: var(--qb-ink); cursor: pointer;
+    background: var(--qb-accent-soft); border: none; border-bottom: 3px dashed var(--qb-accent);
+    border-radius: 4px 4px 0 0; padding: 7px 9px; min-height: 40px;
+  }
+  .qb-opt.qb-correct, .qb-opt.qb-reveal { background: var(--qb-right-soft); border-color: var(--qb-right); }
+  .qb-opt.qb-incorrect { background: var(--qb-wrong-soft); border-color: var(--qb-wrong); }
+  .qb-part.qb-correct, .qb-part.qb-reveal { background: var(--qb-right-soft); border-bottom: 3px solid var(--qb-right); }
+  .qb-part.qb-incorrect { background: var(--qb-wrong-soft); border-bottom: 3px solid var(--qb-wrong); }
+  .qb-feedback { display: none; margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--qb-rule); font-size: 14px; line-height: 1.55; }
+  .qb-feedback.qb-show { display: block; }
+  .qb-verdict { display: block; font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 18px; margin-bottom: 2px; }
+  .qb-fb-ok .qb-verdict { color: var(--qb-right); }
+  .qb-fb-no .qb-verdict { color: var(--qb-wrong); }
+  .qb-summary {
+    background: var(--qb-card); color: var(--qb-ink); border: 3px solid var(--qb-accent);
+    border-radius: var(--qb-radius); padding: 18px 20px; margin-top: 8px;
+  }
+  .qb-summary h3 { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 30px; line-height: 1.1; margin: 0 0 6px; color: var(--qb-accent); }
+  .qb-summary p { margin: 0 0 10px; line-height: 1.55; }
+  .qb-sum-label { font-weight: 700; margin-top: 14px !important; }
+  .qb-areas { list-style: none; margin: 0 0 12px; padding: 0; }
+  .qb-areas li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--qb-rule); }
+  .qb-areas a { color: var(--qb-ink); font-weight: 600; }
+  .qb-areas span { color: var(--qb-wrong); font-weight: 700; white-space: nowrap; }
+  .qb-meta { font-size: 13px; color: var(--qb-soft); }
+  .qb-go {
+    font: inherit; font-weight: 700; font-size: 16px; width: 100%; min-height: 50px; margin-top: 4px; cursor: pointer;
+    border: none; border-radius: var(--qb-radius); background: var(--qb-accent); color: var(--qb-on-accent);
+  }
+
+  /* Theme the quiz engine through these tokens only. */
+  :root {
+    --qb-page: var(--bg);
+    --qb-card: var(--surface);
+    --qb-ink: var(--ink);
+    --qb-soft: var(--ink-soft);
+    --qb-accent: var(--ghost);
+    --qb-accent-soft: var(--ghost-soft);
+    --qb-on-accent: #FFFFFF;
+    --qb-right: var(--right);
+    --qb-right-soft: var(--right-soft);
+    --qb-wrong: var(--wrong);
+    --qb-wrong-soft: var(--wrong-soft);
+    --qb-rule: var(--rule);
+    --qb-bar: var(--tail);
+    --qb-bar-ink: #FFFFFF;
+    --qb-font: var(--font-display);
+    --qb-font-weight: 400;
+    --qb-radius: 18px;
+    --qb-radius-opt: 14px;
+    --qb-card-border: 1px solid var(--rule);
+    --qb-card-shadow: none;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --qb-on-accent: #1C1430; --qb-bar: #0B5E66; } }
+  :root[data-theme="dark"] { --qb-on-accent: #1C1430; --qb-bar: #0B5E66; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index.html#upper">← Back to the shelf</a><span class="book-ref">Lesson 14 · Book 1G</span>
+
+  <!-- 1. HERO -->
+  <header class="hero">
+    <h1>Can You <i>Touch</i> It?</h1>
+    <p class="lead">Reach out and grab a <b class="so">bracelet</b>. Easy. Now try to grab the <b class="gh">friendship</b> it stands for. Your hand closes on nothing, like trying to hold a bubble. Nouns you can't see or touch are <b class="gh">abstract nouns</b>: ideas, feelings, qualities and states. Many of them are made by adding a <b class="tl">tail</b> (a suffix) to another word: friend + <span class="tl">ship</span>, kind + <span class="tl">ness</span>, free + <span class="tl">dom</span>.</p>
+    <div class="tray" aria-live="polite">
+      <div class="t-top"><span id="tKind">The touch test</span><span id="tCount"></span></div>
+      <div class="orb" id="orb"><span class="w" id="tWord"></span><span class="c" id="tCtx"></span></div>
+      <div class="t-opts" id="tOpts"></div>
+      <p class="t-msg" id="tMsg"></p>
+      <div class="t-foot"><span class="t-count">Mixed rounds: touch tests and tails.</span><button class="next" type="button" id="tNext">Next →</button></div>
+    </div>
+  </header>
+
+  <!-- 2. THE RULE -->
+  <section id="rule">
+    <h2>The touch test</h2>
+    <p class="sub">Abstract nouns refer to things that cannot be seen or touched.</p>
+    <div class="two">
+      <div class="card solid"><h3>✋ Can touch it → <span class="so">concrete</span></h3>
+        <p>People, places and things you can see, hold or point to.</p>
+        <ul class="chips" style="--x:0"><li style="background:var(--solid-soft)">bracelet</li><li style="background:var(--solid-soft)">car</li><li style="background:var(--solid-soft)">hospital</li><li style="background:var(--solid-soft)">children</li></ul>
+      </div>
+      <div class="card ghostly"><h3>🫧 Can't touch it → <span class="gh">abstract</span></h3>
+        <p>Your hand would close on nothing.</p>
+        <ul class="chips"><li>friendship</li><li>separation</li><li>courage</li><li>childhood</li></ul>
+      </div>
+    </div>
+    <div class="kinds">
+      <div><b>an idea</b>freedom, information</div>
+      <div><b>an emotion</b>happiness, terror, worry</div>
+      <div><b>a process</b>creation, expansion</div>
+      <div><b>a quality</b>kindness, courage, elegance</div>
+      <div><b>a state or condition</b>boredom, childhood, hardship</div>
+    </div>
+    <p class="why" style="margin-top:12px">Careful: <i>children</i> can be seen, but <i>childhood</i> can't. Test the word itself, not what it reminds you of.</p>
+  </section>
+
+  <!-- 3. TRAPS -->
+  <section id="traps">
+    <h2>Three bubbles that pop</h2>
+    <p class="sub">These are the mistakes that lose marks in grammar cloze and editing.</p>
+    <div class="stack">
+      <div class="card bad-c"><h3>Trap 1: An adjective or verb where a noun is needed</h3>
+        <p><span class="bad">Mum's eyes were filled with proud.</span> → <span class="good">Mum's eyes were filled with pride.</span></p>
+        <p><span class="bad">He was praised for his brave.</span> → <span class="good">He was praised for his bravery.</span></p>
+        <p class="why">Look at the word just before the gap. After <i>the, a, his, her, their, my, great, with, of, no</i>, the gap needs a <b>noun</b>, not a describing word (proud, brave) or an action word (enjoy).</p>
+      </div>
+      <div class="card bad-c"><h3>Trap 2: The wrong tail</h3>
+        <p><span class="bad">enjoyness</span> → <span class="good">enjoyment</span> · <span class="bad">freeness</span> → <span class="good">freedom</span> · <span class="bad">attendence</span> → <span class="good">attendance</span></p>
+        <p class="why">Each word takes its own suffix. Learn the words in the table below with their tails.</p>
+      </div>
+      <div class="card bad-c" id="spell"><h3>Trap 3: The spelling changes when the tail goes on</h3>
+        <p><b>y → i:</b> happy → happ<span class="tl">iness</span>, lazy → laz<span class="tl">iness</span> <span class="bad">happyness</span></p>
+        <p><b>-de → -sion:</b> decide → deci<span class="tl">sion</span>, conclude → conclu<span class="tl">sion</span>, divide → divi<span class="tl">sion</span>, collide → colli<span class="tl">sion</span> <span class="bad">conclution</span></p>
+        <p><b>-d → -sion:</b> expand → expan<span class="tl">sion</span></p>
+        <p><b>drop the e:</b> create → creat<span class="tl">ion</span>, calculate → calculat<span class="tl">ion</span>, wise → wis<span class="tl">dom</span>, guide → guid<span class="tl">ance</span> <span class="bad">calculasion</span></p>
+        <p><b>keep the e:</b> brave → brave<span class="tl">ry</span> <span class="bad">bravry</span></p>
+        <p><b>double the last letter:</b> rob → rob<span class="tl">bery</span></p>
+        <p><b>keep every letter:</b> embarrass → embarrass<span class="tl">ment</span>. In British spelling, fulfil → fulfil<span class="tl">ment</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CASES -->
+  <section id="cases">
+    <h2>The tail shop</h2>
+    <p class="sub">We often form abstract nouns by adding a suffix to a word. These are from your book.</p>
+    <div class="stack">
+      <div class="card"><div class="tbl"><table>
+        <tr><th>Suffix</th><th>Examples</th></tr>
+        <tr><td>-tion</td><td>crea<b>tion</b>, ac<b>tion</b>, calcula<b>tion</b>, direc<b>tion</b>, informa<b>tion</b></td></tr>
+        <tr><td>-sion</td><td>expan<b>sion</b>, conclu<b>sion</b>, divi<b>sion</b>, colli<b>sion</b>, impres<b>sion</b></td></tr>
+        <tr><td>-dom</td><td>wis<b>dom</b>, free<b>dom</b>, bore<b>dom</b>, star<b>dom</b></td></tr>
+        <tr><td>-ment</td><td>enjoy<b>ment</b>, fulfil<b>ment</b>, embarrass<b>ment</b></td></tr>
+        <tr><td>-ism</td><td>tour<b>ism</b>, critic<b>ism</b>, manner<b>ism</b>, exorc<b>ism</b></td></tr>
+        <tr><td>-ness</td><td>happi<b>ness</b>, kind<b>ness</b>, soft<b>ness</b>, attractive<b>ness</b></td></tr>
+        <tr><td>-ship</td><td>friend<b>ship</b>, dictator<b>ship</b>, hard<b>ship</b>, owner<b>ship</b>, member<b>ship</b></td></tr>
+        <tr><td>-hood</td><td>adult<b>hood</b>, brother<b>hood</b>, parent<b>hood</b>, child<b>hood</b></td></tr>
+        <tr><td>-ance</td><td>attend<b>ance</b>, endur<b>ance</b>, guid<b>ance</b>, arrog<b>ance</b>, appear<b>ance</b></td></tr>
+        <tr><td>-ence</td><td>refer<b>ence</b>, emerg<b>ence</b>, independ<b>ence</b>, condol<b>ence</b></td></tr>
+        <tr><td>-ery</td><td>robb<b>ery</b>, brav<b>ery</b>, slav<b>ery</b></td></tr>
+      </table></div>
+      <p class="why"><b>-ance or -ence?</b> There's no easy rule, so learn them: attend<b>ance</b>, endur<b>ance</b>, guid<b>ance</b>, appear<b>ance</b> · refer<b>ence</b>, emerg<b>ence</b>, independ<b>ence</b>.</p>
+      </div>
+      <div class="card ghostly" id="own"><h3>Words on their own</h3>
+        <p>Some abstract nouns don't use one of these tails. They're words on their own, and often the describing word is <i>longer</i>.</p>
+        <div class="tbl"><table>
+          <tr><th>Abstract noun</th><th>Describing word</th></tr>
+          <tr><td>loyalty</td><td>loyal</td></tr>
+          <tr><td>terror</td><td>terrified, terrible</td></tr>
+          <tr><td>horror</td><td>horrified, horrible</td></tr>
+          <tr><td>sympathy</td><td>sympathetic</td></tr>
+          <tr><td>worry</td><td>worried</td></tr>
+          <tr><td>courage</td><td>courageous</td></tr>
+          <tr><td>insanity</td><td>insane</td></tr>
+          <tr><td>elegance</td><td>elegant</td></tr>
+          <tr><td>pride</td><td>proud</td></tr>
+          <tr><td>honesty</td><td>honest</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SPECIAL CASES -->
+  <section id="specials">
+    <h2>Shape-shifters</h2>
+    <p class="sub">The quiz checks these too.</p>
+    <div class="grid-2">
+      <div class="card" id="verb"><h3>Noun or verb? The same word can be both</h3>
+        <p>Some abstract nouns can be used as <b>verbs</b>. Look at the job the word is doing.</p>
+        <p>I <b>worry</b> for his health. (verb: what I do)<br>I was sick with <b class="gh">worry</b>. (abstract noun)</p>
+        <p>You should not <b>speed</b>. (verb)<br>He drove with great <b class="gh">speed</b>. (abstract noun)</p>
+        <p class="why">After <i>my, his, her, their, the, great, with, no</i> → noun. After <i>I, we, they, should, must, don't</i> → verb. Also: fear, love, hope.</p>
+      </div>
+      <div class="card" id="form"><h3>Word-form gaps (like Practice 7)</h3>
+        <p>The word in bold or in brackets gives you the root. Your job is to turn it into a noun that fits.</p>
+        <p>As a <b>child</b>, I spent my <span class="good">childhood</span> years at the beach.</p>
+        <p>Koen did not fail to <b>impress</b> the judges. He left a great <span class="good">impression</span>.</p>
+        <p>You must be a <b>member</b>. Apply for <span class="good">membership</span>.</p>
+        <p>He may <b>appear</b> kind, but don't be deceived by his <span class="good">appearance</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRACTICE -->
+  <section id="practice">
+    <h2>Catch the bubbles</h2>
+    <p class="sub">Each attempt draws <span id="qbDraw">20</span> questions from a bank of <span id="qbBank">118</span>, so every try is different. The questions get trickier as you go. Finish them all to see which parts to review.</p>
+    <div class="qb" id="qb">
+      <div class="qb-bar">
+        <div><div class="qb-label">Your score</div><div class="qb-score" id="qbScore">0 / 20</div><div class="qb-progress" id="qbProgress">0 of 20 answered</div></div>
+        <button class="qb-new" id="qbNew" type="button">New quiz</button>
+      </div>
+      <div class="qb-list" id="qbList"></div>
+      <div class="qb-summary" id="qbSummary" hidden></div>
+    </div>
+  </section>
+
+  <!-- 7. PIN THIS UP -->
+  <section class="summary">
+    <h2>Pin This Up</h2>
+    <div class="card ghostly">
+      <ul>
+        <li><b class="gh">Abstract noun:</b> can't be seen or touched: an idea, emotion, process, quality, state or condition.</li>
+        <li><b class="tl">Tails:</b> -tion, -sion, -dom, -ment, -ism, -ness, -ship, -hood, -ance, -ence, -ery.</li>
+        <li><b>Spelling:</b> happiness (y → i), decision, wisdom (drop e), bravery (keep e), robbery (double b), embarrassment.</li>
+        <li><b>On their own:</b> loyalty, courage, sympathy, terror, horror, worry, pride, elegance, insanity.</li>
+        <li><b>Gap after the / his / great / with?</b> It needs a noun: filled with <i>pride</i>, not <i>proud</i>.</li>
+      </ul>
+      <p class="chant">If your hand can't hold it, it's abstract, my friend:<br>add the right tail, and check the spelling at the end!</p>
+    </div>
+  </section>
+
+  <footer>My Grammar Shelf · Lesson 14 · Book 1G</footer>
+</div>
+
+<script>
+(function () {
+  /* ---------- Hero: touch test and tails ---------- */
+  const ROUNDS = [
+    { k: 'touch', w: 'bracelet', c: 'Anita made a bracelet for Marie.', a: 'solid', m: 'You can hold a bracelet. It is a concrete noun.' },
+    { k: 'touch', w: 'friendship', c: '…as a token of their friendship.', a: 'ghost', m: 'Friendship is a feeling between people. Abstract!' },
+    { k: 'tail', w: 'kind', c: 'Add a tail to make an abstract noun.', o: ['kindness', 'kindship', 'kinddom'], m: 'Kind + -ness: kindness.' },
+    { k: 'touch', w: 'separation', c: 'The girls are sad about the separation.', a: 'ghost', m: 'A separation is a state. You can\'t touch it.' },
+    { k: 'tail', w: 'free', c: 'Add a tail to make an abstract noun.', o: ['freedom', 'freeness', 'freement'], m: 'Free + -dom: freedom.' },
+    { k: 'touch', w: 'hospital', c: 'Mother is in the hospital.', a: 'solid', m: 'You can see and walk into a hospital. Concrete.' },
+    { k: 'tail', w: 'happy', c: 'Add a tail. Watch the spelling!', o: ['happiness', 'happyness', 'happydom'], m: 'The y changes to i: happiness.' },
+    { k: 'touch', w: 'courage', c: 'The firefighter showed great courage.', a: 'ghost', m: 'Courage is a quality. Abstract, and a word on its own.' },
+    { k: 'tail', w: 'child', c: 'As a child, I spent my ___ years at the beach.', o: ['childhood', 'childship', 'childness'], m: 'Child + -hood: childhood.' },
+    { k: 'tail', w: 'attend', c: 'Add a tail to make an abstract noun.', o: ['attendance', 'attendence', 'attendment'], m: 'Attend takes -ance: attendance.' },
+    { k: 'touch', w: 'childhood', c: 'She had a happy childhood.', a: 'ghost', m: 'Children can be seen, but childhood is a time of life: abstract.' },
+    { k: 'tail', w: 'decide', c: 'Add a tail. Watch the spelling!', o: ['decision', 'decidetion', 'decidement'], m: 'Decide changes to decision.' }
+  ];
+  let ri = 0;
+  const orb = document.getElementById('orb'), wEl = document.getElementById('tWord'), cEl = document.getElementById('tCtx'), oEl = document.getElementById('tOpts'), mEl = document.getElementById('tMsg'), kEl = document.getElementById('tKind'), nEl = document.getElementById('tCount');
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function show() {
+    const R = ROUNDS[ri];
+    orb.className = 'orb'; wEl.textContent = R.w; cEl.textContent = R.c; oEl.innerHTML = '';
+    nEl.textContent = (ri + 1) + ' of ' + ROUNDS.length;
+    if (R.k === 'touch') {
+      kEl.textContent = 'The touch test';
+      mEl.textContent = 'Could you hold it in your hand?';
+      [['✋ Can touch: concrete', 'solid'], ['🫧 Can\'t touch: abstract', 'ghost']].forEach(([label, v]) => add(label, v === R.a, null));
+    } else {
+      kEl.textContent = 'Add a tail';
+      mEl.textContent = 'Which tail turns it into an abstract noun?';
+      shuffle(R.o).forEach(o => add(o, o === R.o[0], o));
+    }
+  }
+  function add(label, ok, word) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tbtn'; b.textContent = label;
+    b.addEventListener('click', () => {
+      const R = ROUNDS[ri];
+      if (ok) {
+        b.classList.add('ok'); oEl.querySelectorAll('button').forEach(x => x.disabled = true);
+        if (R.k === 'touch') orb.classList.add(R.a === 'ghost' ? 'isghost' : 'issolid');
+        else { wEl.textContent = word; orb.classList.add('isnew'); }
+        mEl.innerHTML = '<b>Yes.</b> ' + R.m;
+      } else {
+        b.disabled = true;
+        mEl.innerHTML = R.k === 'touch' ? '<b>Try again.</b> Picture reaching out for it. Would your hand close on something, or on nothing?' : '<b>Not that tail.</b> Check the tail shop table below.';
+      }
+    });
+    oEl.appendChild(b);
+  }
+  document.getElementById('tNext').addEventListener('click', () => { ri = (ri + 1) % ROUNDS.length; show(); });
+  show();
+
+  { /* qb-start: quiz engine in its own scope, so its names can't clash with the lesson's */
+  /* ================= QUIZ: question bank (118 questions) ================= */
+  const LESSON_KEY = "shelf-l14";
+  const QB_TEXT = {"ask": {"check": "Is this correct?", "pick": "Pick the correct answer.", "fill": "Which choice fills the gap?", "spot": "Tap the part with the mistake."}, "yn": ["Needs fixing", "Correct"], "summary": {"review": "Parts to review"}};
+  const TAGS = {
+    what: { label: "The touch test: abstract or concrete?", href: '#rule' },
+    trap: { label: "Trap 1: a noun is needed (pride, not proud)", href: '#traps' },
+    suffix: { label: "Trap 2 and the tail shop: the right suffix", href: '#cases' },
+    spell: { label: "Trap 3: spelling changes (happiness, decision)", href: '#spell' },
+    own: { label: "Words on their own (loyalty, courage, sympathy)", href: '#own' },
+    form: { label: "Word-form gaps (childhood, impression)", href: '#form' },
+    verb: { label: "Noun or verb? (worry, speed)", href: '#verb' },
+  };
+  const BANK = [
+    {"id": "w01", "t": "pick", "d": 1, "tag": "what", "ask": "Which of these is an abstract noun?", "o": ["friendship", "bracelet", "car", "window"], "why": "You can't see or touch friendship. The others are things you can touch."},
+    {"id": "w02", "t": "pick", "d": 1, "tag": "what", "ask": "Which of these is an abstract noun?", "o": ["courage", "helmet", "fireman", "ladder"], "why": "Courage is a quality: you can't touch it."},
+    {"id": "w03", "t": "pick", "d": 1, "tag": "what", "ask": "Which word in this sentence is an abstract noun? “The girls are sad about the separation.”", "o": ["separation", "girls", "sad", "are"], "why": "Separation is a state you can't see or touch."},
+    {"id": "w04", "t": "pick", "d": 2, "tag": "what", "ask": "Which word in this sentence is an abstract noun? “Anita made a bracelet for Marie as a token of their friendship.”", "o": ["friendship", "bracelet", "token", "Marie"], "why": "A bracelet and a token can be held; friendship can't."},
+    {"id": "w05", "t": "pick", "d": 2, "tag": "what", "ask": "Which of these is NOT an abstract noun?", "o": ["trophy", "victory", "pride", "effort"], "why": "A trophy can be seen and touched. Victory, pride and effort can't."},
+    {"id": "w06", "t": "check", "d": 1, "tag": "what", "q": "“Happiness” is an abstract noun because it is a feeling you cannot touch.", "a": 1, "why": "Abstract nouns name ideas, emotions, qualities and states."},
+    {"id": "w07", "t": "check", "d": 2, "tag": "what", "q": "“Hospital” is an abstract noun.", "a": 0, "why": "A hospital is a building you can see and touch, so it is not abstract."},
+    {"id": "w08", "t": "fill", "d": 2, "tag": "what", "q": "In “His honesty impressed the teacher”, the abstract noun is ___.", "o": ["honesty", "teacher", "impressed"], "why": "Honesty is a quality; the teacher is a person you can see."},
+    {"id": "w09", "t": "fill", "d": 3, "tag": "what", "q": "In “The attendance at the concert was poor because of the rain”, the abstract noun is ___.", "o": ["attendance", "concert", "rain"], "why": "Rain and a concert can be seen or heard; attendance is an idea (how many came)."},
+    {"id": "w10", "t": "check", "d": 3, "tag": "what", "q": "“Terror” and “sympathy” are both abstract nouns.", "a": 1, "why": "Both are feelings you cannot see or touch."},
+    {"id": "w11", "t": "pick", "d": 3, "tag": "what", "ask": "Which list contains ONLY abstract nouns?", "o": ["freedom, loyalty, boredom", "freedom, prison, boredom", "loyalty, soldier, flag"], "why": "Prison, soldier and flag can be seen and touched."},
+    {"id": "w12", "t": "check", "d": 2, "tag": "what", "q": "“Childhood” is a concrete noun because children can be seen.", "a": 0, "why": "Children can be seen, but childhood is a time or state of life: abstract."},
+    {"id": "x01", "t": "fill", "d": 1, "tag": "suffix", "q": "kind → ___", "o": ["kindness", "kindship", "kindment"], "why": "Kind + -ness: kindness."},
+    {"id": "x02", "t": "fill", "d": 1, "tag": "suffix", "q": "friend → ___", "o": ["friendship", "friendness", "friendhood"], "why": "Friend + -ship: friendship."},
+    {"id": "x03", "t": "fill", "d": 1, "tag": "suffix", "q": "free → ___", "o": ["freedom", "freeness", "freement"], "why": "Free + -dom: freedom."},
+    {"id": "x04", "t": "fill", "d": 1, "tag": "suffix", "q": "enjoy → ___", "o": ["enjoyment", "enjoyness", "enjoyance"], "why": "Enjoy + -ment: enjoyment."},
+    {"id": "x05", "t": "fill", "d": 1, "tag": "suffix", "q": "adult → ___", "o": ["adulthood", "adultship", "adultness"], "why": "Adult + -hood: adulthood."},
+    {"id": "x06", "t": "fill", "d": 2, "tag": "suffix", "q": "tour → ___", "o": ["tourism", "tourment", "tourdom"], "why": "Tour + -ism: tourism."},
+    {"id": "x07", "t": "fill", "d": 2, "tag": "suffix", "q": "own → ___", "o": ["ownership", "ownhood", "ownness"], "why": "Own (owner) + -ship: ownership."},
+    {"id": "x08", "t": "fill", "d": 2, "tag": "suffix", "q": "attend → ___", "o": ["attendance", "attendence", "attendment"], "why": "Attend takes -ance: attendance."},
+    {"id": "x09", "t": "fill", "d": 2, "tag": "suffix", "q": "refer → ___", "o": ["reference", "referance", "referment"], "why": "Refer takes -ence: reference."},
+    {"id": "x10", "t": "fill", "d": 2, "tag": "suffix", "q": "act → ___", "o": ["action", "actment", "actness"], "why": "Act + -ion: action."},
+    {"id": "x11", "t": "fill", "d": 2, "tag": "suffix", "q": "brother → ___", "o": ["brotherhood", "brotherdom", "brotherment"], "why": "Brother + -hood: brotherhood."},
+    {"id": "x12", "t": "fill", "d": 3, "tag": "suffix", "q": "bore → ___", "o": ["boredom", "boreness", "borement"], "why": "Bore + -dom: boredom."},
+    {"id": "x13", "t": "fill", "d": 3, "tag": "suffix", "q": "star → ___", "o": ["stardom", "starment", "starness"], "why": "Fame as a star: star + -dom: stardom."},
+    {"id": "x14", "t": "fill", "d": 3, "tag": "suffix", "q": "emerge → ___", "o": ["emergence", "emergance", "emergement"], "why": "Emerge takes -ence: emergence."},
+    {"id": "x15", "t": "fill", "d": 3, "tag": "suffix", "q": "hard → ___", "o": ["hardship", "hardhood", "hardment"], "why": "A difficult situation: hard + -ship: hardship."},
+    {"id": "x16", "t": "pick", "d": 2, "tag": "suffix", "ask": "Which suffix turns “parent” into an abstract noun?", "o": ["-hood (parenthood)", "-ness (parentness)", "-ment (parentment)"], "why": "Parent + -hood: parenthood."},
+    {"id": "x17", "t": "pick", "d": 3, "tag": "suffix", "ask": "Which word is spelt correctly?", "o": ["guidance", "guidence", "guidement"], "why": "Guide drops its e and takes -ance: guidance."},
+    {"id": "x18", "t": "check", "d": 2, "tag": "suffix", "q": "“Criticism” is formed by adding -ism to “critic”.", "a": 1, "why": "Critic + -ism: criticism."},
+    {"id": "s01", "t": "fill", "d": 1, "tag": "spell", "q": "happy → ___", "o": ["happiness", "happyness", "happness"], "why": "The y changes to i before -ness: happiness."},
+    {"id": "s02", "t": "fill", "d": 1, "tag": "spell", "q": "decide → ___", "o": ["decision", "decidetion", "decidesion"], "why": "Decide changes to decision."},
+    {"id": "s03", "t": "fill", "d": 2, "tag": "spell", "q": "brave → ___", "o": ["bravery", "bravey", "bravry"], "why": "Brave + -ry: bravery."},
+    {"id": "s04", "t": "fill", "d": 2, "tag": "spell", "q": "rob → ___", "o": ["robbery", "robery", "robbry"], "why": "Rob doubles its b before -ery: robbery."},
+    {"id": "s05", "t": "fill", "d": 2, "tag": "spell", "q": "wise → ___", "o": ["wisdom", "wisedom", "wisdome"], "why": "Wise drops its e: wisdom."},
+    {"id": "s06", "t": "fill", "d": 2, "tag": "spell", "q": "conclude → ___", "o": ["conclusion", "concludetion", "conclution"], "why": "Conclude changes to conclusion."},
+    {"id": "s07", "t": "fill", "d": 2, "tag": "spell", "q": "divide → ___", "o": ["division", "dividetion", "divition"], "why": "Divide changes to division."},
+    {"id": "s08", "t": "fill", "d": 2, "tag": "spell", "q": "collide → ___", "o": ["collision", "collidetion", "collition"], "why": "Collide changes to collision."},
+    {"id": "s09", "t": "fill", "d": 3, "tag": "spell", "q": "expand → ___", "o": ["expansion", "expandtion", "expantion"], "why": "Expand changes to expansion."},
+    {"id": "s10", "t": "fill", "d": 3, "tag": "spell", "q": "embarrass → ___", "o": ["embarrassment", "embarassment", "embarrasment"], "why": "Keep every letter of embarrass (double r, double s), then add -ment."},
+    {"id": "s11", "t": "fill", "d": 3, "tag": "spell", "q": "In British spelling, fulfil → ___", "o": ["fulfilment", "fulfillment", "fullfilment"], "why": "In British spelling: fulfil + -ment = fulfilment."},
+    {"id": "s12", "t": "fill", "d": 3, "tag": "spell", "q": "create → ___", "o": ["creation", "createtion", "creasion"], "why": "Create drops its e before -ion: creation."},
+    {"id": "s13", "t": "fill", "d": 2, "tag": "spell", "q": "calculate → ___", "o": ["calculation", "calculatetion", "calculasion"], "why": "Calculate drops its e before -ion: calculation."},
+    {"id": "s14", "t": "check", "d": 2, "tag": "spell", "q": "The baby's happyness was clear from her giggles.", "a": 0, "why": "Happy changes y to i: happiness."},
+    {"id": "s15", "t": "spot", "d": 3, "tag": "spell", "parts": ["The firefighter", "was praised", "for his bravry", "during the fire."], "a": 2, "why": "Brave keeps its e before -ry: bravery."},
+    {"id": "s16", "t": "check", "d": 3, "tag": "spell", "q": "The robbery took place at midnight.", "a": 1, "why": "Rob doubles its b: robbery."},
+    {"id": "o01", "t": "fill", "d": 1, "tag": "own", "q": "The dog showed great ___ to its owner. (loyal)", "o": ["loyalty", "loyalment", "loyalhood"], "why": "Loyal → loyalty."},
+    {"id": "o02", "t": "fill", "d": 1, "tag": "own", "q": "The firefighter showed great ___ when he ran into the burning flat. (courageous)", "o": ["courage", "courageousness", "couragement"], "why": "The abstract noun is the short word: courage."},
+    {"id": "o03", "t": "fill", "d": 2, "tag": "own", "q": "We felt ___ for the family who lost their home. (sympathetic)", "o": ["sympathy", "sympatheticness", "sympathetion"], "why": "Sympathetic → sympathy."},
+    {"id": "o04", "t": "fill", "d": 2, "tag": "own", "q": "The ballerina danced with great ___. (elegant)", "o": ["elegance", "elegantness", "elegantment"], "why": "Elegant → elegance."},
+    {"id": "o05", "t": "fill", "d": 2, "tag": "own", "q": "The villagers ran in ___ when the volcano erupted. (terrified)", "o": ["terror", "terrifiedness", "terriment"], "why": "The feeling of great fear is terror."},
+    {"id": "o06", "t": "fill", "d": 3, "tag": "own", "q": "Swimming across the reservoir at night? That's pure ___! (insane)", "o": ["insanity", "insaneness", "insanement"], "why": "Insane → insanity."},
+    {"id": "o07", "t": "fill", "d": 3, "tag": "own", "q": "She watched in ___ as the car skidded off the road. (horrified)", "o": ["horror", "horrifiedness", "horriment"], "why": "The feeling of shock and fear is horror."},
+    {"id": "o08", "t": "pick", "d": 2, "tag": "own", "ask": "Which of these abstract nouns is a word on its own, not made with a suffix?", "o": ["worry", "kindness", "freedom", "enjoyment"], "why": "Worry has no suffix. The others add -ness, -dom and -ment."},
+    {"id": "o09", "t": "check", "d": 1, "tag": "own", "q": "“Loyalty”, “terror” and “courage” are abstract nouns.", "a": 1, "why": "They name a quality and feelings you cannot touch."},
+    {"id": "o10", "t": "fill", "d": 3, "tag": "own", "q": "Mum's ___ grew when Ali did not come home on time. (worried)", "o": ["worry", "worried", "worrily"], "why": "After “Mum's” we need the noun: worry."},
+    {"id": "f01", "t": "fill", "d": 1, "tag": "form", "q": "As a child, I spent my ___ years building sandcastles at the beach.", "o": ["childhood", "childship", "childness"], "why": "Child + -hood: childhood."},
+    {"id": "f02", "t": "fill", "d": 1, "tag": "form", "q": "Koen impressed the judges. He left a great ___ on the audience too.", "o": ["impression", "impressment", "impressness"], "why": "Impress + -ion: impression."},
+    {"id": "f03", "t": "fill", "d": 1, "tag": "form", "q": "Did Alice inform you that you can get all the ___ you need from the brochures?", "o": ["information", "informment", "informness"], "why": "Inform + -ation: information."},
+    {"id": "f04", "t": "fill", "d": 2, "tag": "form", "q": "You have to be a member to use the club. You may apply for ___ with this form.", "o": ["membership", "memberhood", "memberness"], "why": "Member + -ship: membership."},
+    {"id": "f05", "t": "fill", "d": 2, "tag": "form", "q": "He may appear to be kind, but do not be deceived by his ___.", "o": ["appearance", "appearence", "appearment"], "why": "Appear takes -ance: appearance."},
+    {"id": "f06", "t": "fill", "d": 2, "tag": "form", "q": "The ___ of our class was perfect on Sports Day. (attend)", "o": ["attendance", "attendence", "attending"], "why": "We need a noun after “the”: attendance."},
+    {"id": "f07", "t": "fill", "d": 2, "tag": "form", "q": "Grandpa's ___ helped me make the right choice. (wise)", "o": ["wisdom", "wise", "wisely"], "why": "After “Grandpa's” we need a noun: wisdom."},
+    {"id": "f08", "t": "fill", "d": 2, "tag": "form", "q": "The ___ of the two lorries blocked the expressway. (collide)", "o": ["collision", "collide", "collided"], "why": "After “the” we need a noun: collision."},
+    {"id": "f09", "t": "fill", "d": 3, "tag": "form", "q": "The marathon runners showed great ___. (endure)", "o": ["endurance", "endurence", "endure"], "why": "After “great” we need a noun: endurance."},
+    {"id": "f10", "t": "fill", "d": 3, "tag": "form", "q": "Singapore celebrates its ___ on 9 August. (independent)", "o": ["independence", "independance", "independent"], "why": "After “its” we need a noun: independence."},
+    {"id": "f11", "t": "fill", "d": 3, "tag": "form", "q": "The teacher praised Nurul for her ___ in helping the new pupil. (kind)", "o": ["kindness", "kind", "kindly"], "why": "After “her” we need a noun: kindness."},
+    {"id": "f12", "t": "fill", "d": 3, "tag": "form", "q": "His ___ made him unpopular with his classmates. (arrogant)", "o": ["arrogance", "arrogant", "arrogence"], "why": "After “His” we need a noun: arrogance."},
+    {"id": "f13", "t": "fill", "d": 2, "tag": "form", "q": "We sent our ___ to the family of the late Mr Tan. (condole)", "o": ["condolences", "condoles", "condolements"], "why": "The abstract noun used when someone dies is condolence(s)."},
+    {"id": "f14", "t": "fill", "d": 2, "tag": "form", "q": "Our trip was full of fun and ___. (enjoy)", "o": ["enjoyment", "enjoy", "enjoyable"], "why": "After “fun and” we need another noun: enjoyment."},
+    {"id": "f15", "t": "fill", "d": 3, "tag": "form", "q": "The ___ of the new MRT line will take three years. (expand)", "o": ["expansion", "expand", "expanded"], "why": "After “The” we need a noun: expansion."},
+    {"id": "f16", "t": "fill", "d": 3, "tag": "form", "q": "The movie star enjoyed her ___. (star)", "o": ["stardom", "stars", "starry"], "why": "Fame as a star is stardom."},
+    {"id": "t01", "t": "check", "d": 1, "tag": "trap", "q": "Mum's eyes were filled with proud.", "a": 0, "why": "After “filled with” we need a noun: pride."},
+    {"id": "t02", "t": "check", "d": 1, "tag": "trap", "q": "The kindness of strangers touched us.", "a": 1, "why": "“The ___ of” needs a noun, and kindness is the noun."},
+    {"id": "t03", "t": "spot", "d": 2, "tag": "trap", "parts": ["The judges", "praised the soldier", "for his brave", "on the battlefield."], "a": 2, "why": "After “his” we need a noun: bravery."},
+    {"id": "t04", "t": "spot", "d": 2, "tag": "trap", "parts": ["Wei Ling", "could not hide", "her happy", "when she won."], "a": 2, "why": "After “her” we need a noun: happiness."},
+    {"id": "t05", "t": "check", "d": 2, "tag": "trap", "q": "We were impressed by the elegant of the dancers.", "a": 0, "why": "After “the” we need a noun: the elegance of the dancers."},
+    {"id": "t06", "t": "pick", "d": 2, "tag": "trap", "ask": "Pick the correct sentence.", "o": ["Her honesty earned her a prize.", "Her honest earned her a prize.", "Her honestly earned her a prize."], "why": "After “Her” we need a noun: honesty."},
+    {"id": "t07", "t": "check", "d": 3, "tag": "trap", "q": "The boredom of the long journey made the children restless.", "a": 1, "why": "Boredom is the noun after “The”."},
+    {"id": "t08", "t": "spot", "d": 3, "tag": "trap", "parts": ["The free", "to choose our CCA", "made us", "very happy."], "a": 0, "why": "We need a noun as the subject: The freedom."},
+    {"id": "t09", "t": "check", "d": 3, "tag": "trap", "q": "I was sick with worried when he didn't come home.", "a": 0, "why": "After “sick with” we need the noun: worry."},
+    {"id": "t10", "t": "pick", "d": 3, "tag": "trap", "ask": "Pick the correct sentence.", "o": ["We admired the courage of the lifeguard.", "We admired the courageous of the lifeguard.", "We admired the courageously of the lifeguard."], "why": "After “the” we need a noun: courage."},
+    {"id": "t11", "t": "check", "d": 2, "tag": "trap", "q": "The loyal of the dog moved everyone.", "a": 0, "why": "After “The” we need a noun: the loyalty of the dog."},
+    {"id": "t12", "t": "check", "d": 3, "tag": "trap", "q": "Their friendship grew stronger after the camp.", "a": 1, "why": "Friendship is the noun after “Their”."},
+    {"id": "v01", "t": "fill", "d": 1, "tag": "verb", "q": "“I worry for his health.” Here, “worry” is a ___.", "o": ["verb", "noun"], "why": "It is the action that “I” do, so it's a verb."},
+    {"id": "v02", "t": "fill", "d": 1, "tag": "verb", "q": "“I was sick with worry.” Here, “worry” is a ___.", "o": ["noun", "verb"], "why": "After “with”, worry names a feeling: an abstract noun."},
+    {"id": "v03", "t": "fill", "d": 1, "tag": "verb", "q": "“You should not speed on the roads.” Here, “speed” is a ___.", "o": ["verb", "noun"], "why": "It's the action after “should not”: a verb."},
+    {"id": "v04", "t": "fill", "d": 2, "tag": "verb", "q": "“He drove with great speed.” Here, “speed” is a ___.", "o": ["noun", "verb"], "why": "After “great”, speed names a quality: an abstract noun."},
+    {"id": "v05", "t": "fill", "d": 2, "tag": "verb", "q": "“She showed no fear.” Here, “fear” is a ___.", "o": ["noun", "verb"], "why": "After “no”, fear names a feeling: an abstract noun."},
+    {"id": "v06", "t": "fill", "d": 2, "tag": "verb", "q": "“The children fear the dark.” Here, “fear” is a ___.", "o": ["verb", "noun"], "why": "It's what the children do: a verb."},
+    {"id": "v07", "t": "fill", "d": 3, "tag": "verb", "q": "“We love our grandparents.” Here, “love” is a ___.", "o": ["verb", "noun"], "why": "It's what “we” do: a verb."},
+    {"id": "v08", "t": "fill", "d": 3, "tag": "verb", "q": "“Their love for each other was clear.” Here, “love” is a ___.", "o": ["noun", "verb"], "why": "After “Their”, love names a feeling: an abstract noun."},
+    {"id": "v09", "t": "pick", "d": 2, "tag": "verb", "ask": "In which sentence is “worry” an abstract noun?", "o": ["Her worry kept her awake.", "Don't worry about the test.", "They worry too much."], "why": "After “Her”, worry names a feeling. In the others it's an action."},
+    {"id": "v10", "t": "pick", "d": 3, "tag": "verb", "ask": "In which sentence is “speed” a verb?", "o": ["Cars must not speed near schools.", "The speed of the train surprised us.", "He ran at top speed."], "why": "After “must not”, speed is an action: a verb."},
+    {"id": "v11", "t": "check", "d": 2, "tag": "verb", "q": "In “My hope is to win”, “hope” is an abstract noun.", "a": 1, "why": "After “My”, hope names a feeling: an abstract noun."},
+    {"id": "v12", "t": "check", "d": 3, "tag": "verb", "q": "In “I hope you win”, “hope” is an abstract noun.", "a": 0, "why": "Here hope is what “I” do, so it's a verb."},
+    {"id": "w13", "t": "check", "d": 1, "tag": "what", "q": "“Love” is an abstract noun.", "a": 1, "why": "Love is an emotion you cannot see or touch."},
+    {"id": "w14", "t": "check", "d": 1, "tag": "what", "q": "“Bracelet” is an abstract noun.", "a": 0, "why": "A bracelet can be seen and touched, so it is not abstract."},
+    {"id": "w15", "t": "pick", "d": 1, "tag": "what", "ask": "Which of these is an abstract noun?", "o": ["boredom", "sofa", "television", "remote control"], "why": "You can't touch boredom; the others are objects."},
+    {"id": "x19", "t": "fill", "d": 1, "tag": "suffix", "q": "soft → ___", "o": ["softness", "softship", "softdom"], "why": "Soft + -ness: softness."},
+    {"id": "x20", "t": "fill", "d": 1, "tag": "suffix", "q": "direct → ___", "o": ["direction", "directment", "directhood"], "why": "Direct + -ion: direction."},
+    {"id": "x21", "t": "check", "d": 1, "tag": "suffix", "q": "“Freedom” is formed by adding -dom to “free”.", "a": 1, "why": "Free + -dom: freedom."},
+    {"id": "x22", "t": "check", "d": 2, "tag": "suffix", "q": "“Enjoyness” is the abstract noun formed from “enjoy”.", "a": 0, "why": "Enjoy takes -ment: enjoyment."},
+    {"id": "x23", "t": "spot", "d": 2, "tag": "suffix", "parts": ["The children", "had great", "enjoyness", "at the zoo."], "a": 2, "why": "Enjoy takes -ment: enjoyment."},
+    {"id": "x24", "t": "spot", "d": 3, "tag": "suffix", "parts": ["After the war,", "the people", "celebrated", "their freeness."], "a": 3, "why": "Free takes -dom: freedom."},
+    {"id": "s17", "t": "fill", "d": 1, "tag": "spell", "q": "lazy → ___", "o": ["laziness", "lazyness", "lazness"], "why": "The y changes to i before -ness: laziness."},
+    {"id": "s18", "t": "check", "d": 1, "tag": "spell", "q": "Mum's kindness made me smile.", "a": 1, "why": "Kind + -ness: kindness, no spelling change."},
+    {"id": "s19", "t": "check", "d": 2, "tag": "spell", "q": "The calculasion was wrong.", "a": 0, "why": "Calculate drops its e and adds -ion: calculation."},
+    {"id": "s20", "t": "spot", "d": 2, "tag": "spell", "parts": ["The teacher", "asked us", "to write a", "conclution."], "a": 3, "why": "Conclude changes to conclusion."},
+    {"id": "f17", "t": "fill", "d": 1, "tag": "form", "q": "The ___ of the class was hard to bear during the long talk. (bored)", "o": ["boredom", "bored", "boring"], "why": "After “The” we need a noun: boredom."},
+    {"id": "f18", "t": "check", "d": 2, "tag": "form", "q": "We need more information about the excursion.", "a": 1, "why": "Inform + -ation: information, used as a noun after “more”."},
+    {"id": "f19", "t": "check", "d": 3, "tag": "form", "q": "Your independent is important to us.", "a": 0, "why": "After “Your” we need the noun: independence."},
+    {"id": "f20", "t": "spot", "d": 3, "tag": "form", "parts": ["Ali applied", "for member", "at the", "community club."], "a": 1, "why": "You apply for the right to belong, an abstract noun: membership."},
+    {"id": "o11", "t": "check", "d": 2, "tag": "own", "q": "Her elegance impressed the judges.", "a": 1, "why": "Elegance is the abstract noun from elegant."},
+    {"id": "o12", "t": "check", "d": 3, "tag": "own", "q": "The soldier received a medal for his courageous.", "a": 0, "why": "After “his” we need the noun: courage."},
+    {"id": "o13", "t": "spot", "d": 2, "tag": "own", "parts": ["We felt", "great sympathetic", "for the family", "who lost their home."], "a": 1, "why": "After “great” we need the noun: sympathy."},
+    {"id": "t13", "t": "check", "d": 1, "tag": "trap", "q": "His lazy made him late for school.", "a": 0, "why": "After “His” we need a noun: laziness."},
+    {"id": "v13", "t": "check", "d": 1, "tag": "verb", "q": "In “I worry about my exams”, “worry” is a verb.", "a": 1, "why": "It's what “I” do, so it's a verb."},
+  ];
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson) =================
+     Needs, defined above it: LESSON_KEY, TAGS, BANK.
+     Optional: QB_BANDS = [easy, medium, tricky] questions per attempt (default 7/7/6 = 20);
+     QB_TEXT = { ask: {...}, yn: [...], right: [...], wrong: '...', speak: true, summary: {...} }.
+     Each attempt draws BAND_SIZES questions (easy, medium, tricky). The draw builds many
+     candidate quizzes and keeps the best: every tag present, 3+ of each type, balanced
+     check answers, unseen questions first. Options are shuffled; ids seen are remembered. */
+  const BAND_SIZES = (typeof QB_BANDS !== 'undefined') ? QB_BANDS : [7, 7, 6];
+  const DRAW = BAND_SIZES.reduce((a, b) => a + b, 0);
+  const TYPE_TARGET = Math.max(1, Math.min(3, Math.floor(DRAW / new Set(BANK.map(q => q.t)).size)));   // e.g. 20 Qs → 3 of each type, 10 Qs with 4 types → 2
+  const QBT = (typeof QB_TEXT !== 'undefined') ? QB_TEXT : {};
+  const ASK = Object.assign({
+    check: 'Is this sentence correct?',
+    pick:  'Pick the correct sentence.',
+    fill:  'Which choice fills the gap correctly?',
+    spot:  'Tap the part with the mistake.'
+  }, QBT.ask || {});
+  const YN = QBT.yn || ['Needs fixing', 'Correct'];
+  const RIGHT = QBT.right || ['Correct!'];
+  const WRONG = QBT.wrong || 'Not quite.';
+  const SUM = Object.assign({
+    perfect: 'A perfect run! Try another set to make sure it sticks.',
+    high: 'Strong work. Have a quick look at the areas below, then try a fresh set.',
+    mid: 'Good progress. Re-read the parts below before your next attempt.',
+    low: 'Worth another look at the lesson. Start with the areas below, then try a fresh set.',
+    review: 'Areas to review'
+  }, QBT.summary || {});
+  const CAN_SPEAK = !!QBT.speak && typeof window !== 'undefined' && !!window.speechSynthesis &&
+    typeof window.speechSynthesis.speak === 'function' && typeof SpeechSynthesisUtterance !== 'undefined';
+  function speak(text) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* no speech on this device */ }
+  }
+
+  const store = {
+    get(k, fallback) { try { const v = localStorage.getItem(LESSON_KEY + ':' + k); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+    set(k, v) { try { localStorage.setItem(LESSON_KEY + ':' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable: quiz still works */ } }
+  };
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function buildCandidate(seen) {
+    const chosen = [], tagN = {}, typeN = {};
+    let fixN = 0, okN = 0;
+    for (let band = 1; band <= 3; band++) {
+      const picks = [];
+      for (let k = 0; k < BAND_SIZES[band - 1]; k++) {
+        let best = null, bestScore = -Infinity;
+        BANK.forEach(q => {
+          if (q.d !== band || picks.includes(q)) return;
+          let s = Math.random() * 3;
+          if (!seen.has(q.id)) s += 6;
+          if (!tagN[q.tag]) s += 12;
+          s -= (typeN[q.t] || 0) * 1.2;
+          if ((typeN[q.t] || 0) < TYPE_TARGET) s += 3;   // nudge every type up to its target
+          if (q.t === 'check') { const lean = q.a === 0 ? fixN - okN : okN - fixN; if (lean >= 1) s -= 4; }
+          if (s > bestScore) { bestScore = s; best = q; }
+        });
+        if (!best) break;
+        picks.push(best);
+        tagN[best.tag] = (tagN[best.tag] || 0) + 1;
+        typeN[best.t] = (typeN[best.t] || 0) + 1;
+        if (best.t === 'check') { if (best.a === 0) fixN++; else okN++; }
+      }
+      chosen.push(...shuffle(picks));
+    }
+    return chosen;
+  }
+
+  function rateCandidate(c, seen) {
+    const tags = new Set(c.map(q => q.tag)).size;
+    const types = {};
+    c.forEach(q => types[q.t] = (types[q.t] || 0) + 1);
+    const used = [...new Set(BANK.map(q => q.t))];
+    const minType = Math.min(...used.map(t => types[t] || 0));
+    const checks = c.filter(q => q.t === 'check');
+    const lean = Math.abs(checks.filter(q => q.a === 0).length * 2 - checks.length);
+    return (tags === Object.keys(TAGS).length ? 10000 : tags * 500)
+         + (c.length === DRAW ? 5000 : 0)
+         + Math.min(minType, TYPE_TARGET) * 300
+         + (lean <= 2 ? 200 : 0)
+         + c.filter(q => !seen.has(q.id)).length * 10;
+  }
+
+  function drawQuiz() {
+    let seen = new Set(store.get('seen', []));
+    if (BANK.length - seen.size < DRAW) seen = new Set(store.get('last', []));   // new cycle, but skip the last attempt
+    let chosen = null, bestRate = -1;
+    for (let tries = 0; tries < 200; tries++) {
+      const c = buildCandidate(seen), r = rateCandidate(c, seen);
+      if (r > bestRate) { bestRate = r; chosen = c; }
+    }
+    chosen.forEach(q => seen.add(q.id));
+    store.set('seen', [...seen]);
+    store.set('last', chosen.map(q => q.id));
+    return chosen.map(q => {
+      if (q.t === 'pick' || q.t === 'fill') {
+        const opts = shuffle(q.o.map((text, i) => ({ text, ok: i === 0 })));
+        return { q, opts, answer: opts.findIndex(o => o.ok) };
+      }
+      if (q.t === 'check') return { q, opts: YN.map(text => ({ text })), answer: q.a };
+      return { q, opts: null, answer: q.a };
+    });
+  }
+
+  const listEl = document.getElementById('qbList');
+  const scoreEl = document.getElementById('qbScore');
+  const progressEl = document.getElementById('qbProgress');
+  const summaryEl = document.getElementById('qbSummary');
+  let current = [], score = 0, done = 0, missed = [];
+
+  function updateScore() {
+    scoreEl.textContent = score + ' / ' + current.length;
+    progressEl.textContent = done + ' of ' + current.length + ' answered';
+  }
+
+  /* Small or empty options are hard to see on a button, so label them. */
+  function optLabel(text) {
+    const t = text.trim();
+    if (t === '') return '<span class="qb-note">(nothing)</span>';
+    if (t === ',') return '<span class="qb-punct">,</span> <span class="qb-note">(a comma)</span>';
+    if (t === '.') return '<span class="qb-punct">.</span> <span class="qb-note">(a full stop)</span>';
+    if (t === '?') return '<span class="qb-punct">?</span> <span class="qb-note">(a question mark)</span>';
+    if (t === '!') return '<span class="qb-punct">!</span> <span class="qb-note">(an exclamation mark)</span>';
+    return esc(text);
+  }
+  function plainLabel(text) {
+    const t = text.trim();
+    return t === '' ? 'nothing' : t === ',' ? 'a comma' : t === '.' ? 'a full stop'
+      : t === '?' ? 'a question mark' : t === '!' ? 'an exclamation mark' : '"' + t + '"';
+  }
+  function sentenceWithGap(q, text) {
+    let filler = '<span class="qb-blank">___</span>';
+    if (text !== undefined) {
+      filler = text.trim() === ''
+        ? '<span class="qb-blank qb-filled qb-none">(nothing)</span>'
+        : '<span class="qb-blank qb-filled">' + esc(text) + '</span>';
+    }
+    return esc(q.q).replace('___', filler);
+  }
+
+  function render() {
+    listEl.innerHTML = '';
+    summaryEl.hidden = true;
+    current.forEach((item, i) => {
+      const q = item.q;
+      const card = document.createElement('div');
+      card.className = 'qb-card';
+      card.dataset.type = q.t;
+      let body;
+      if (q.t === 'spot') {
+        body = '<div class="qb-spot">' + q.parts.map((p, k) =>
+          '<button type="button" class="qb-part" data-k="' + k + '">' + esc(p) + '</button>').join('') + '</div>';
+      } else if (q.t === 'fill') {
+        const cols = item.opts.length;
+        body = '<p class="qb-text">' + sentenceWithGap(q) + '</p><div class="qb-opts qb-row" style="--qb-cols:' + cols + '"></div>';
+      } else if (q.t === 'check') {
+        body = '<p class="qb-text">' + esc(q.q) + '</p><div class="qb-opts qb-row"></div>';
+      } else {
+        body = (q.q ? '<p class="qb-text">' + esc(q.q) + '</p>' : '') + '<div class="qb-opts"></div>';
+      }
+      card.innerHTML =
+        (CAN_SPEAK ? '<button type="button" class="qb-speak" aria-label="Read this question aloud">🔊 Read it to me</button>' : '') +
+        '<p class="qb-num">Question ' + (i + 1) + ' of ' + current.length + '</p>' +
+        '<p class="qb-ask">' + esc(q.ask || ASK[q.t]) + '</p>' + body +
+        '<div class="qb-feedback" role="status"></div>';
+      if (CAN_SPEAK) {
+        const bits = [q.ask || ASK[q.t]];
+        if (q.t === 'spot') bits.push(q.parts.join(' '));
+        else if (q.q) bits.push(q.q.replace('___', 'blank'));
+        const sayOpt = t => { const x = t.trim(); return x === '' ? 'nothing' : x === '.' ? 'full stop' : x === ',' ? 'comma' : x === '?' ? 'question mark' : x === '!' ? 'exclamation mark' : x; };
+        if (q.t === 'pick' || q.t === 'fill') item.opts.forEach((o, j) => bits.push((q.t === 'pick' ? String.fromCharCode(65 + j) + ': ' : '') + sayOpt(o.text)));
+        if (q.t === 'check') bits.push(YN.join(', or '));
+        const spoken = bits.map(t => t.trim().replace(/[.\s]+$/, '')).filter(Boolean)
+          .map(t => /[?!]$/.test(t) ? t : t + '.').join(' ');
+        card.querySelector('.qb-speak').addEventListener('click', () => speak(spoken));
+      }
+      if (q.t === 'spot') {
+        card.querySelectorAll('.qb-part').forEach(b => b.addEventListener('click', () => answer(i, +b.dataset.k, card)));
+      } else {
+        const opts = card.querySelector('.qb-opts');
+        item.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'qb-opt';
+          b.innerHTML = (q.t === 'pick' ? '<span class="qb-letter">' + String.fromCharCode(65 + j) + '</span>' : '') + optLabel(o.text);
+          b.addEventListener('click', () => answer(i, j, card));
+          opts.appendChild(b);
+        });
+      }
+      listEl.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function answer(i, j, card) {
+    const item = current[i];
+    if (item.done) return;
+    item.done = true; done++;
+    const q = item.q, ok = j === item.answer;
+    if (ok) score++; else missed.push(q.tag);
+    card.querySelectorAll(q.t === 'spot' ? '.qb-part' : '.qb-opt').forEach((b, k) => {
+      b.disabled = true;
+      if (k === j) b.classList.add(ok ? 'qb-correct' : 'qb-incorrect');
+      else if (k === item.answer && !ok) b.classList.add('qb-reveal');
+    });
+    if (q.t === 'fill') card.querySelector('.qb-text').innerHTML = sentenceWithGap(q, item.opts[j].text);
+    let right;
+    if (q.t === 'spot') right = 'The mistake is in "' + esc(q.parts[item.answer]) + '".';
+    else if (q.t === 'pick') right = 'The answer is ' + String.fromCharCode(65 + item.answer) + '.';
+    else right = 'The answer is ' + esc(plainLabel(item.opts[item.answer].text)) + '.';
+    const fb = card.querySelector('.qb-feedback');
+    fb.classList.add('qb-show', ok ? 'qb-fb-ok' : 'qb-fb-no');
+    fb.innerHTML = '<span class="qb-verdict">' + (ok ? RIGHT[Math.floor(Math.random() * RIGHT.length)] : WRONG + ' ' + right) + '</span>' + esc(q.why);
+    updateScore();
+    if (done === current.length) showSummary();
+  }
+
+  function showSummary() {
+    const best = Math.max(store.get('best', 0), score);
+    store.set('best', best);
+    const attempts = store.get('attempts', 0) + 1;
+    store.set('attempts', attempts);
+    const counts = {};
+    missed.forEach(t => counts[t] = (counts[t] || 0) + 1);
+    const areas = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const n = current.length;
+    let msg;
+    if (score === n) msg = SUM.perfect;
+    else if (score >= Math.ceil(n * 0.8)) msg = SUM.high;
+    else if (score >= Math.ceil(n * 0.6)) msg = SUM.mid;
+    else msg = SUM.low;
+    summaryEl.innerHTML =
+      '<h3>You scored ' + score + ' / ' + n + '</h3><p>' + msg + '</p>' +
+      (areas.length ? '<p class="qb-sum-label">' + esc(SUM.review) + '</p><ul class="qb-areas">' + areas.map(t =>
+        '<li><a href="' + TAGS[t].href + '">' + esc(TAGS[t].label) + '</a><span>' + counts[t] + ' wrong</span></li>').join('') + '</ul>' : '') +
+      '<p class="qb-meta">Attempts on this device: ' + attempts + ' · Best score: ' + best + ' / ' + n + '</p>' +
+      '<button type="button" class="qb-go" id="qbAgain">Try ' + n + ' new questions</button>';
+    summaryEl.hidden = false;
+    document.getElementById('qbAgain').addEventListener('click', () => { newQuiz(); listEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    summaryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function newQuiz() {
+    current = drawQuiz(); score = 0; done = 0; missed = [];
+    render();
+  }
+
+  const bankEl = document.getElementById('qbBank'), drawEl = document.getElementById('qbDraw');
+  if (bankEl) bankEl.textContent = BANK.length;
+  if (drawEl) drawEl.textContent = DRAW;
+  document.getElementById('qbNew').addEventListener('click', () => {
+    newQuiz();
+    listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  newQuiz();
+  } /* qb-end */
+})();
+</script>
+</body>
+</html>

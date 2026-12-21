@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Locker Hooks: Possessive Nouns and the Apostrophe</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎒</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Karla:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ECEEF5;            /* school corridor */
+    --surface: #FFFFFF;
+    --ink: #1F2430;
+    --ink-soft: #586074;
+    --locker: #2B59C3;        /* owner word: locker blue */
+    --locker-soft: #DCE5F8;
+    --hook: #D9480F;          /* the apostrophe: orange hook */
+    --hook-soft: #FDE3D5;
+    --gap: #2B7A3E;           /* contractions: missing letters */
+    --gap-soft: #DDF0E2;
+    --metal: #8C94A6;
+    --right: #1F7A45;   --right-soft: #DDF1E4;
+    --wrong: #B3261E;   --wrong-soft: #F8DEDC;
+    --rule: rgba(31,36,48,0.14);
+    --font-display: 'Bricolage Grotesque', 'Arial Black', sans-serif;
+    --font-body: 'Karla', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141823; --surface: #1F2533; --ink: #EEF0F6; --ink-soft: #B0B7C6;
+      --locker: #86A8F5; --locker-soft: #1C2A4A;
+      --hook: #FF8F5A; --hook-soft: #3D2216;
+      --gap: #72D38C; --gap-soft: #183322; --metal: #5E6679;
+      --right: #6FD49A; --right-soft: #17321F;
+      --wrong: #F08A82; --wrong-soft: #3A1E1C;
+      --rule: rgba(238,240,246,0.15);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141823; --surface: #1F2533; --ink: #EEF0F6; --ink-soft: #B0B7C6;
+    --locker: #86A8F5; --locker-soft: #1C2A4A;
+    --hook: #FF8F5A; --hook-soft: #3D2216;
+    --gap: #72D38C; --gap-soft: #183322; --metal: #5E6679;
+    --right: #6FD49A; --right-soft: #17321F;
+    --wrong: #F08A82; --wrong-soft: #3A1E1C;
+    --rule: rgba(238,240,246,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 28px 18px 64px; }
+  section { margin-bottom: 52px; }
+  h1, h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; }
+  h2 { font-size: 30px; line-height: 1.1; margin: 0 0 8px; }
+  h3 { font-family: var(--font-display); font-weight: 700; font-size: 19px; margin: 0 0 8px; }
+  p { line-height: 1.58; }
+  .sub { color: var(--ink-soft); margin: 0 0 20px; max-width: 60ch; }
+  :focus-visible { outline: 3px solid var(--hook); outline-offset: 2px; }
+  .ow { color: var(--locker); font-weight: 700; }
+  .hk { color: var(--hook); font-weight: 800; }
+  .gp { color: var(--gap); font-weight: 700; }
+  .bad { color: var(--wrong); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .good { color: var(--right); font-weight: 700; }
+  .why { color: var(--ink-soft); font-size: 15.5px; }
+
+  .back-link { display: inline-block; margin: 0 0 22px; padding: 9px 16px; min-height: 40px; font-weight: 700; font-size: 14px; color: var(--ink); text-decoration: none; background: var(--surface); border: 2px solid var(--locker); border-radius: 8px; }
+  .book-ref { display: inline-block; margin-left: 8px; font-size: 13px; color: var(--ink-soft); }
+
+  /* Locker door: the lesson's card shape */
+  .door { position: relative; background: var(--surface); border: 2px solid var(--rule); border-top: 10px solid var(--locker); border-radius: 6px; padding: 18px 18px 16px; }
+  .door::after { content: ""; position: absolute; top: 12px; right: 14px; width: 26px; height: 4px; border-radius: 2px; background: var(--metal); box-shadow: 0 7px 0 var(--metal), 0 14px 0 var(--metal); opacity: .6; }
+  .door.hookc { border-top-color: var(--hook); }
+  .door.gapc { border-top-color: var(--gap); }
+  .door.bad-c { border-top-color: var(--wrong); }
+
+  /* ---------- Hero ---------- */
+  header.hero { margin-bottom: 52px; }
+  .hero h1 { font-size: clamp(40px, 11vw, 66px); line-height: .98; margin: 0 0 14px; }
+  .hero h1 .ap { color: var(--hook); }
+  .lead { font-size: 17.5px; max-width: 60ch; margin: 0 0 22px; }
+  .lockers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+  .lk { height: 46px; border-radius: 4px; background: var(--locker); opacity: .9; position: relative; }
+  .lk:nth-child(2) { opacity: .75; } .lk:nth-child(3) { opacity: .6; }
+  .lk::after { content: ""; position: absolute; left: 10px; right: 10px; top: 10px; height: 3px; background: rgba(255,255,255,.55); box-shadow: 0 6px 0 rgba(255,255,255,.55), 0 12px 0 rgba(255,255,255,.55); }
+  .game { background: var(--surface); border-radius: 12px; padding: 16px; border: 2px solid var(--rule); }
+  .g-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .05em; }
+  .g-ctx { margin: 10px 0 12px; font-size: 17px; }
+  .g-ctx b { color: var(--locker); }
+  .g-opts { display: grid; gap: 10px; }
+  .gbtn { font: inherit; font-weight: 700; font-size: 19px; min-height: 54px; padding: 8px 12px; text-align: left; border-radius: 10px; cursor: pointer; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); }
+  .gbtn:disabled { opacity: .45; cursor: default; }
+  .gbtn.ok { background: #1F7A45; border-color: #1F7A45; color: #fff; opacity: 1; }
+  .g-msg { margin: 12px 2px 6px; min-height: 76px; font-size: 16px; }
+  .g-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .g-count { font-size: 13px; color: var(--ink-soft); }
+  .next { font: inherit; font-weight: 700; font-size: 15px; min-height: 44px; padding: 10px 18px; border-radius: 22px; border: none; background: var(--ink); color: var(--bg); cursor: pointer; }
+
+  /* ---------- Rule ---------- */
+  .steps { display: grid; gap: 12px; }
+  .steps .door p { margin: 6px 0; }
+  .tbl { overflow-x: auto; margin-top: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; min-width: 430px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-size: 13.5px; color: var(--ink-soft); font-weight: 700; }
+  .ex { font-size: 18px; }
+
+  /* ---------- Traps, cases, specials ---------- */
+  .stack { display: grid; gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+  .door p { margin: 6px 0; }
+  .chips { list-style: none; margin: 8px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips li { padding: 5px 10px; border-radius: 6px; background: var(--gap-soft); font-size: 15.5px; }
+  .chips b { color: var(--hook); }
+
+  /* ---------- Pin This Up ---------- */
+  .summary .door { border-top-width: 14px; }
+  .summary ul { margin: 0 0 14px; padding-left: 18px; line-height: 1.7; }
+  .chant { font-family: var(--font-display); font-weight: 800; font-size: 20px; line-height: 1.3; margin: 0; color: var(--hook); }
+  footer { text-align: center; color: var(--ink-soft); font-size: 13px; margin-top: 30px; }
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson; qb- prefix avoids clashes) ================= */
+  .qb { --qb-cols: 2; }
+  .qb-bar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; margin: 0 0 18px; border-radius: var(--qb-radius);
+    background: var(--qb-bar); color: var(--qb-bar-ink);
+  }
+  .qb-label { font-size: 12.5px; opacity: 0.8; }
+  .qb-score { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 28px; line-height: 1.05; }
+  .qb-progress { font-size: 12.5px; opacity: 0.85; margin-top: 2px; }
+  .qb-new {
+    font: inherit; font-weight: 700; font-size: 14px; padding: 10px 16px; min-height: 44px;
+    border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer;
+  }
+  .qb-list, .qb-summary { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 96px); }
+  .qb-card {
+    background: var(--qb-card); border: var(--qb-card-border); box-shadow: var(--qb-card-shadow);
+    border-radius: var(--qb-radius); padding: 16px 16px 14px; margin: 0 0 14px; color: var(--qb-ink);
+  }
+  .qb-speak {
+    float: right; margin: -4px 0 6px 10px; font: inherit; font-size: 13.5px; font-weight: 700;
+    padding: 7px 12px; min-height: 38px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--qb-accent); background: var(--qb-accent-soft); color: var(--qb-ink);
+  }
+  .qb-num { font-size: 12.5px; color: var(--qb-soft); margin: 0 0 4px; }
+  .qb-ask { font-size: 13.5px; font-weight: 700; color: var(--qb-accent); margin: 0 0 6px; }
+  .qb-text { font-size: var(--qb-text-size, 16.5px); line-height: 1.6; margin: 0 0 14px; }
+  .qb-blank {
+    display: inline-block; min-width: 60px; padding: 0 3px; text-align: center;
+    border-bottom: 2.5px dashed var(--qb-soft); color: var(--qb-soft);
+  }
+  .qb-blank.qb-filled { border-bottom-style: solid; border-bottom-color: var(--qb-accent); color: var(--qb-accent); font-weight: 700; }
+  .qb-blank.qb-none { font-style: italic; font-weight: 400; }
+  .qb-opts { display: flex; flex-direction: column; gap: 9px; }
+  .qb-opts.qb-row { display: grid; grid-template-columns: repeat(var(--qb-cols), minmax(0, 1fr)); }
+  .qb-opt {
+    font: inherit; font-size: var(--qb-opt-size, 15.5px); line-height: 1.45; text-align: left; color: var(--qb-ink);
+    padding: 11px 14px; min-height: var(--qb-tap, 46px); border-radius: var(--qb-radius-opt);
+    border: 2px solid var(--qb-rule); background: var(--qb-page); cursor: pointer;
+  }
+  .qb-row .qb-opt { text-align: center; font-weight: 600; padding-left: 6px; padding-right: 6px; }
+  .qb-opt:not(:disabled):hover { border-color: var(--qb-accent); }
+  .qb-opt:disabled, .qb-part:disabled { cursor: default; }
+  .qb-letter { font-family: var(--qb-font); font-weight: var(--qb-font-weight); margin-right: 10px; color: var(--qb-accent); }
+  .qb-note { font-size: 12.5px; font-weight: 400; color: var(--qb-soft); }
+  .qb-punct { font-size: 22px; line-height: 0; font-weight: 700; }
+  .qb-spot { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 0 0 4px; }
+  .qb-part {
+    font: inherit; font-size: var(--qb-opt-size, 16px); line-height: 1.35; text-align: left; color: var(--qb-ink); cursor: pointer;
+    background: var(--qb-accent-soft); border: none; border-bottom: 3px dashed var(--qb-accent);
+    border-radius: 4px 4px 0 0; padding: 7px 9px; min-height: 40px;
+  }
+  .qb-opt.qb-correct, .qb-opt.qb-reveal { background: var(--qb-right-soft); border-color: var(--qb-right); }
+  .qb-opt.qb-incorrect { background: var(--qb-wrong-soft); border-color: var(--qb-wrong); }
+  .qb-part.qb-correct, .qb-part.qb-reveal { background: var(--qb-right-soft); border-bottom: 3px solid var(--qb-right); }
+  .qb-part.qb-incorrect { background: var(--qb-wrong-soft); border-bottom: 3px solid var(--qb-wrong); }
+  .qb-feedback { display: none; margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--qb-rule); font-size: 14px; line-height: 1.55; }
+  .qb-feedback.qb-show { display: block; }
+  .qb-verdict { display: block; font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 18px; margin-bottom: 2px; }
+  .qb-fb-ok .qb-verdict { color: var(--qb-right); }
+  .qb-fb-no .qb-verdict { color: var(--qb-wrong); }
+  .qb-summary {
+    background: var(--qb-card); color: var(--qb-ink); border: 3px solid var(--qb-accent);
+    border-radius: var(--qb-radius); padding: 18px 20px; margin-top: 8px;
+  }
+  .qb-summary h3 { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 30px; line-height: 1.1; margin: 0 0 6px; color: var(--qb-accent); }
+  .qb-summary p { margin: 0 0 10px; line-height: 1.55; }
+  .qb-sum-label { font-weight: 700; margin-top: 14px !important; }
+  .qb-areas { list-style: none; margin: 0 0 12px; padding: 0; }
+  .qb-areas li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--qb-rule); }
+  .qb-areas a { color: var(--qb-ink); font-weight: 600; }
+  .qb-areas span { color: var(--qb-wrong); font-weight: 700; white-space: nowrap; }
+  .qb-meta { font-size: 13px; color: var(--qb-soft); }
+  .qb-go {
+    font: inherit; font-weight: 700; font-size: 16px; width: 100%; min-height: 50px; margin-top: 4px; cursor: pointer;
+    border: none; border-radius: var(--qb-radius); background: var(--qb-accent); color: var(--qb-on-accent);
+  }
+
+  /* Theme the quiz engine through these tokens only. */
+  :root {
+    --qb-page: var(--bg);
+    --qb-card: var(--surface);
+    --qb-ink: var(--ink);
+    --qb-soft: var(--ink-soft);
+    --qb-accent: var(--locker);
+    --qb-accent-soft: var(--locker-soft);
+    --qb-on-accent: #FFFFFF;
+    --qb-right: var(--right);
+    --qb-right-soft: var(--right-soft);
+    --qb-wrong: var(--wrong);
+    --qb-wrong-soft: var(--wrong-soft);
+    --qb-rule: var(--rule);
+    --qb-bar: var(--locker);
+    --qb-bar-ink: #FFFFFF;
+    --qb-font: var(--font-display);
+    --qb-font-weight: 800;
+    --qb-radius: 8px;
+    --qb-radius-opt: 8px;
+    --qb-card-border: 2px solid var(--rule);
+    --qb-card-shadow: none;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --qb-on-accent: #111A30; --qb-bar: #23407F; } }
+  :root[data-theme="dark"] { --qb-on-accent: #111A30; --qb-bar: #23407F; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index.html#upper">← Back to the shelf</a><span class="book-ref">Lesson 13 · Book 1F + 16F</span>
+
+  <!-- 1. HERO -->
+  <header class="hero">
+    <h1>The Locker Hooks<span class="ap">'</span></h1>
+    <p class="lead">Walk down the corridor and every locker has a hook. The apostrophe is that hook. To show who owns something, write the <b class="ow">owner's name</b> on the locker first, exactly as it is, and then hang the <b class="hk">hook</b>. One boy: <span class="ow">boy</span><span class="hk">'s</span> locker. Lots of boys: <span class="ow">boys</span><span class="hk">'</span> locker room. The hook also does a second job: it marks a gap where letters have been left out, as in <span class="gp">don't</span> and <span class="gp">we're</span>.</p>
+    <div class="lockers" aria-hidden="true"><div class="lk"></div><div class="lk"></div><div class="lk"></div></div>
+    <div class="game" aria-live="polite">
+      <div class="g-top"><span id="gKind">Who owns it?</span><span id="gCount"></span></div>
+      <p class="g-ctx" id="gCtx"></p>
+      <div class="g-opts" id="gOpts"></div>
+      <p class="g-msg" id="gMsg"></p>
+      <div class="g-foot"><span class="g-count">Tap the right label.</span><button class="next" type="button" id="gNext">Next locker →</button></div>
+    </div>
+  </header>
+
+  <!-- 2. THE RULE -->
+  <section id="rule">
+    <h2>The hook check</h2>
+    <p class="sub">The possessive form of a noun shows that someone owns something. Do these steps in order.</p>
+    <div class="steps">
+      <div class="door"><h3>1. Find the owner, and write it exactly</h3>
+        <p>Is there <b>one</b> owner or <b>more than one</b>? Write that word in full first, singular or plural, before you touch the apostrophe.</p>
+        <p class="ex"><span class="ow">girl</span> · <span class="ow">boys</span> · <span class="ow">children</span> · <span class="ow">countries</span></p>
+      </div>
+      <div class="door hookc"><h3>2. Hang the hook</h3>
+        <div class="tbl"><table>
+          <tr><th>Owner word</th><th>Hook</th><th>Examples from your book</th></tr>
+          <tr><td>Singular noun</td><td class="hk">'s</td><td>the girl<span class="hk">'s</span> earrings · Mr Lim<span class="hk">'s</span> house · the kitten<span class="hk">'s</span> food</td></tr>
+          <tr><td>Plural ending in -s</td><td class="hk">'</td><td>the boys<span class="hk">'</span> kites · the countries<span class="hk">'</span> soccer teams · my sisters<span class="hk">'</span> books</td></tr>
+          <tr><td>Plural <b>not</b> ending in -s</td><td class="hk">'s</td><td>the children<span class="hk">'s</span> bags · the sheep<span class="hk">'s</span> fur · the people<span class="hk">'s</span> room · the women<span class="hk">'s</span> jewellery</td></tr>
+        </table></div>
+        <p class="why">Shortcut: add <span class="hk">'s</span> to every owner word, unless it's a plural that already ends in -s. Then just add <span class="hk">'</span>.</p>
+      </div>
+      <div class="door hookc" id="names"><h3>3. Names ending in -s: either is fine</h3>
+        <p>A singular noun ending in -s is usually a name. Keep the whole name, then add <span class="hk">'s</span> <b>or</b> just <span class="hk">'</span>. Both are correct.</p>
+        <p class="ex">Carlos<span class="hk">'s</span> books <i>or</i> Carlos<span class="hk">'</span> books · Thomas<span class="hk">'s</span> shoes <i>or</i> Thomas<span class="hk">'</span> shoes</p>
+        <p class="why">Never cut the name: <span class="bad">Carlo's</span> belongs to someone called Carlo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TRAPS -->
+  <section id="traps">
+    <h2>Three hooks in the wrong place</h2>
+    <p class="sub">These are the apostrophe mistakes that show up most in editing.</p>
+    <div class="stack">
+      <div class="door bad-c"><h3>Trap 1: A hook on a plain plural</h3>
+        <p><span class="bad">Apple's for sale</span> → <span class="good">Apples for sale</span> · <span class="bad">The boy's played football.</span> → <span class="good">The boys played football.</span></p>
+        <p class="why">Ask: does this word own something right after it? If not, it's just a plural, and plurals don't get hooks.</p>
+      </div>
+      <div class="door bad-c"><h3>Trap 2: its or it's?</h3>
+        <p><span class="good">It's</span> = <i>it is</i> or <i>it has</i>. <span class="good">its</span> = belonging to it (no apostrophe, like <i>his</i> and <i>hers</i>).</p>
+        <p><span class="good">It's</span> been fun having a puppy for a pet! Look! <span class="good">It's</span> drinking water from <span class="good">its</span> bowl.</p>
+        <p class="why">Test: say "it is" or "it has" in its place. If the sentence still works, write it's. If not, write its.</p>
+      </div>
+      <div class="door bad-c"><h3>Trap 3: The hook after the wrong letter</h3>
+        <p><span class="bad">childrens'</span> → <span class="good">children's</span> · <span class="bad">womens'</span> → <span class="good">women's</span> · <span class="bad">students's</span> → <span class="good">students'</span> · <span class="bad">babie's</span> → <span class="good">babies'</span></p>
+        <p class="why">This happens when you skip step 1. Write the owner word exactly (children, students, babies), then hang the hook straight after it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CASES -->
+  <section id="cases">
+    <h2>Three jobs for the hook</h2>
+    <p class="sub">Your book lists three places an apostrophe is used.</p>
+    <div class="stack">
+      <div class="door"><h3>Job 1: In possessive nouns</h3>
+        <p>The actor<span class="hk">'s</span> car was driven off by his chauffeur. (one actor)</p>
+        <p>The ladies<span class="hk">'</span> handbags are missing. (several ladies)</p>
+      </div>
+      <div class="door" id="shop"><h3>Job 2: To show possession without saying the second noun</h3>
+        <p>Sometimes the place is so obvious that we leave the word <i>shop</i>, <i>clinic</i> or <i>house</i> out. The hook stays.</p>
+        <p>Lily is at the hairdresser<span class="hk">'s</span> (shop). · Mum has gone to the grocer<span class="hk">'s</span> (shop).</p>
+        <p>Grandpa goes to the barber<span class="hk">'s</span> every month. · I was at the dentist<span class="hk">'s</span>. · She's staying at her grandmother<span class="hk">'s</span> (house).</p>
+      </div>
+      <div class="door gapc" id="contr"><h3>Job 3: In contractions</h3>
+        <p>When two words are squeezed into one, the hook marks where the letters were taken out.</p>
+        <ul class="chips"><li>do not → don<b>'</b>t</li><li>cannot → can<b>'</b>t</li><li>did not → didn<b>'</b>t</li><li>will not → won<b>'</b>t</li><li>it will → it<b>'</b>ll</li><li>we will → we<b>'</b>ll</li><li>we are → we<b>'</b>re</li><li>they are → they<b>'</b>re</li><li>they have → they<b>'</b>ve</li><li>what is → what<b>'</b>s</li><li>where is → where<b>'</b>s</li><li>she is → she<b>'</b>s</li><li>I am → I<b>'</b>m</li><li>let us → let<b>'</b>s</li><li>it is / it has → it<b>'</b>s</li></ul>
+        <p class="why">Without the hook, some become different words: <i>well</i> (we'll), <i>were</i> (we're), <i>its</i> (it's), <i>lets</i> (let's).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SPECIAL CASES -->
+  <section id="specials">
+    <h2>Special lockers</h2>
+    <p class="sub">The quiz checks these too.</p>
+    <div class="grid-2">
+      <div class="door" id="of"><h3>Non-living things use "of"</h3>
+        <p>We don't usually use an apostrophe for non-living things. Use <b>of</b> instead.</p>
+        <p><span class="good">on top of the table</span> <span class="bad">on the table's top</span></p>
+        <p><span class="good">the smell of durians</span> <span class="bad">the durian's smell</span></p>
+        <p><span class="good">the end of the road</span> · <span class="good">the bottom of the bag</span></p>
+      </div>
+      <div class="door"><h3>Families and time</h3>
+        <p><b>A whole family</b> is a plural ending in -s: the Tans → the Tans<span class="hk">'</span> new flat.</p>
+        <p><b>Amounts of time</b> can own too: in two weeks<span class="hk">'</span> time (plural, ends in -s).</p>
+      </div>
+      <div class="door"><h3>Same owner, plural thing</h3>
+        <p>The owner decides the hook, not the thing owned. Grandma<span class="hk">'s</span> cupboards: one grandma, so 's, and <i>cupboards</i> gets no hook because it owns nothing.</p>
+        <p>The twins<span class="hk">'</span> parents: two twins own the parents; <i>parents</i> is a plain plural.</p>
+      </div>
+      <div class="door"><h3>Check the clue words</h3>
+        <p>"(I have one sister.)" or "his" or "it" tells you there's <b>one</b> owner. "All", "two" or "the twenty nurses" tells you there are <b>several</b>.</p>
+        <p>One sister: my sister<span class="hk">'s</span> bicycle. Two sisters: my sisters<span class="hk">'</span> bicycles.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRACTICE -->
+  <section id="practice">
+    <h2>Hang the hooks</h2>
+    <p class="sub">Each attempt draws <span id="qbDraw">20</span> questions from a bank of <span id="qbBank">122</span>, so every try is different. The questions get trickier as you go. Finish them all to see which lockers to check again.</p>
+    <div class="qb" id="qb">
+      <div class="qb-bar">
+        <div><div class="qb-label">Your score</div><div class="qb-score" id="qbScore">0 / 20</div><div class="qb-progress" id="qbProgress">0 of 20 answered</div></div>
+        <button class="qb-new" id="qbNew" type="button">New quiz</button>
+      </div>
+      <div class="qb-list" id="qbList"></div>
+      <div class="qb-summary" id="qbSummary" hidden></div>
+    </div>
+  </section>
+
+  <!-- 7. PIN THIS UP -->
+  <section class="summary">
+    <h2>Pin This Up</h2>
+    <div class="door hookc">
+      <ul>
+        <li><b>Step 1:</b> write the owner word exactly (girl, boys, children). <b>Step 2:</b> add <span class="hk">'s</span>, unless it's a plural ending in -s: then just <span class="hk">'</span>.</li>
+        <li><b>Names ending in -s:</b> Carlos's or Carlos'. Both are correct.</li>
+        <li><b>No hook</b> on plain plurals (apples for sale) or on <i>its</i> meaning "belonging to it". <b>It's</b> = it is / it has.</li>
+        <li><b>Non-living things:</b> use "of" (the top of the table).</li>
+        <li><b>Leave out the place:</b> the hairdresser's, the barber's. <b>Contractions:</b> the hook marks missing letters (don't, we're, we'll).</li>
+      </ul>
+      <p class="chant">Write the owner, then hang the hook:<br>'s for most, but if the plural ends in s, just the hook!</p>
+    </div>
+  </section>
+
+  <footer>My Grammar Shelf · Lesson 13 · Book 1F + 16F</footer>
+</div>
+
+<script>
+(function () {
+  /* ---------- Hero: label the locker ---------- */
+  const LOCKERS = [
+    { k: 'Who owns it?', ctx: 'The earrings belong to <b>one girl</b>.', o: ["the girl's earrings", "the girls' earrings", "the girls earrings"], m: "One girl: write girl, then add 's." },
+    { k: 'Who owns it?', ctx: 'The kites belong to <b>all the boys</b>.', o: ["the boys' kites", "the boy's kites", "the boys's kites"], m: "Boys is a plural that already ends in -s, so just hang the hook: boys'." },
+    { k: 'Who owns it?', ctx: 'The bags belong to <b>the children</b>.', o: ["the children's bags", "the childrens' bags", "the childrens bags"], m: "Children is plural but doesn't end in -s, so add 's." },
+    { k: 'Who owns it?', ctx: 'The books belong to <b>Carlos</b>.', o: ["Carlos's books", "Carlo's books", "Carloses books"], m: "Keep the whole name, Carlos, then add 's (Carlos' is also correct)." },
+    { k: 'Missing letters', ctx: '<b>We are</b> going to be late!', o: ["We're", "Were", "Wer'e"], m: "The hook sits where the a of \"are\" was taken out: we're." },
+    { k: 'Who owns it?', ctx: 'The handbags belong to <b>several ladies</b>.', o: ["the ladies' handbags", "the lady's handbags", "the ladie's handbags"], m: "Make the plural first (ladies). It ends in -s, so just add '." },
+    { k: 'its or it\'s?', ctx: 'The puppy drinks from ___ bowl.', o: ["its", "it's"], m: "The bowl belongs to the puppy. \"It is bowl\" makes no sense, so: its." },
+    { k: 'Who owns it?', ctx: 'The jewellery belongs to <b>the women</b>.', o: ["the women's jewellery", "the womens' jewellery", "the woman's' jewellery"], m: "Women doesn't end in -s, so add 's." },
+    { k: 'Missing letters', ctx: 'He <b>cannot</b> stand having unkempt hair.', o: ["can't", "cant", "ca'nt"], m: "The hook replaces the missing letters: can't." },
+    { k: 'Hook or no hook?', ctx: 'A sign at the market stall:', o: ["Apples: $1 each", "Apple's: $1 each", "Apples': $1 each"], m: "The apples don't own anything. A plain plural gets no hook." }
+  ];
+  let gi = 0;
+  const kEl = document.getElementById('gKind'), cEl = document.getElementById('gCtx'), oEl = document.getElementById('gOpts'), mEl = document.getElementById('gMsg'), nEl = document.getElementById('gCount');
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function show() {
+    const L = LOCKERS[gi];
+    kEl.textContent = L.k; cEl.innerHTML = L.ctx; nEl.textContent = 'Locker ' + (gi + 1) + ' of ' + LOCKERS.length;
+    mEl.textContent = 'Which label is right?'; oEl.innerHTML = '';
+    shuffle(L.o).forEach(o => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'gbtn'; b.textContent = o;
+      b.addEventListener('click', () => {
+        if (o === L.o[0]) { b.classList.add('ok'); oEl.querySelectorAll('button').forEach(x => x.disabled = true); mEl.innerHTML = '<b>Hook hung.</b> ' + L.m; }
+        else { b.disabled = true; mEl.innerHTML = '<b>Not that one.</b> Write the owner word exactly first, then decide on \'s or just \'.'; }
+      });
+      oEl.appendChild(b);
+    });
+  }
+  document.getElementById('gNext').addEventListener('click', () => { gi = (gi + 1) % LOCKERS.length; show(); });
+  show();
+
+  { /* qb-start: quiz engine in its own scope, so its names can't clash with the lesson's */
+  /* ================= QUIZ: question bank (122 questions) ================= */
+  const LESSON_KEY = "shelf-l13";
+  const QB_TEXT = {"ask": {"check": "Is this sentence correct?", "pick": "Pick the correct sentence.", "fill": "Which choice fills the gap?", "spot": "Tap the part with the mistake."}, "yn": ["Needs fixing", "Correct"], "summary": {"review": "Lockers to check again"}};
+  const TAGS = {
+    sing: { label: "One owner: add 's (the girl's)", href: '#rule' },
+    plurs: { label: "Plural ending in -s: just ' (the boys')", href: '#rule' },
+    plurn: { label: "Plural not ending in -s: 's (the children's)", href: '#rule' },
+    names: { label: "Names ending in -s (Carlos's or Carlos')", href: '#names' },
+    plain: { label: "Trap 1: no hook on a plain plural", href: '#traps' },
+    its: { label: "Trap 2: its or it's", href: '#traps' },
+    of: { label: "Non-living things use \u201cof\u201d", href: '#of' },
+    shop: { label: "Leaving out the place (the hairdresser's)", href: '#shop' },
+    contr: { label: "Contractions: the hook marks missing letters", href: '#contr' },
+  };
+  const BANK = [
+    {"id": "s01", "t": "fill", "d": 1, "tag": "sing", "q": "Ryan couldn't walk his dog because the ___ leash was missing.", "o": ["dog's", "dogs'", "dogs"], "why": "One dog owns the leash: dog + 's."},
+    {"id": "s02", "t": "fill", "d": 1, "tag": "sing", "q": "___ classmates gave her flowers on her birthday.", "o": ["Alison's", "Alisons'", "Alisons"], "why": "One owner, Alison: Alison + 's."},
+    {"id": "s03", "t": "fill", "d": 1, "tag": "sing", "q": "We had dinner at ___ house.", "o": ["Mr Lim's", "Mr Lims'", "Mr Lims"], "why": "One owner, Mr Lim: add 's."},
+    {"id": "s04", "t": "fill", "d": 1, "tag": "sing", "q": "The ___ food bowl is empty.", "o": ["kitten's", "kittens'", "kittens"], "why": "One kitten owns the bowl: kitten + 's."},
+    {"id": "s05", "t": "fill", "d": 2, "tag": "sing", "q": "The ___ car was driven off by his chauffeur.", "o": ["actor's", "actors'", "actors"], "why": "“His” tells you there is one actor: actor + 's."},
+    {"id": "s06", "t": "fill", "d": 2, "tag": "sing", "q": "The ___ bouquet was beautiful.", "o": ["bride's", "brides'", "brides"], "why": "There is one bride at a wedding: bride + 's."},
+    {"id": "s07", "t": "check", "d": 1, "tag": "sing", "q": "The girl's earrings sparkled under the lights.", "a": 1, "why": "One girl owns the earrings: girl's."},
+    {"id": "s08", "t": "check", "d": 2, "tag": "sing", "q": "My sisters bicycle has a flat tyre. (I have one sister.)", "a": 0, "why": "One sister owns the bicycle, so it needs 's: my sister's bicycle."},
+    {"id": "s09", "t": "spot", "d": 2, "tag": "sing", "parts": ["The principals", "speech", "made everyone", "laugh."], "a": 0, "why": "One principal owns the speech: the principal's speech."},
+    {"id": "s10", "t": "spot", "d": 3, "tag": "sing", "parts": ["Our form teacher", "marked", "Arjuns", "composition first."], "a": 2, "why": "Arjun owns the composition: Arjun's."},
+    {"id": "s11", "t": "pick", "d": 3, "tag": "sing", "ask": "Pick the correct sentence.", "o": ["My grandmother's kueh is the best in the family.", "My grandmothers kueh is the best in the family.", "My grandmothers' kueh is the best in the family."], "why": "One grandmother: grandmother + 's."},
+    {"id": "s12", "t": "fill", "d": 3, "tag": "sing", "q": "The ___ tail wagged when it saw Mum.", "o": ["puppy's", "puppies'", "puppys'"], "why": "One puppy (“it”): puppy + 's. The y stays."},
+    {"id": "p01", "t": "fill", "d": 1, "tag": "plurs", "q": "Okay. The ___ locker room is that way.", "o": ["boys'", "boy's", "boys"], "why": "The locker room belongs to all the boys: boys already ends in -s, so just add '."},
+    {"id": "p02", "t": "fill", "d": 1, "tag": "plurs", "q": "The flower ___ dresses are so pretty.", "o": ["girls'", "girl's", "girls"], "why": "Several flower girls own the dresses: girls + '."},
+    {"id": "p03", "t": "fill", "d": 1, "tag": "plurs", "q": "The ___ handbags are missing.", "o": ["ladies'", "lady's", "ladies"], "why": "Several ladies: the plural ladies ends in -s, so add '."},
+    {"id": "p04", "t": "fill", "d": 2, "tag": "plurs", "q": "The two ___ soccer teams played in the final.", "o": ["countries'", "country's", "countrie's"], "why": "Two countries: make the plural first (countries), then add '."},
+    {"id": "p05", "t": "fill", "d": 2, "tag": "plurs", "q": "All the ___ kites got tangled in the tree.", "o": ["boys'", "boy's", "boys's"], "why": "All the boys: plural ending in -s, so just add '."},
+    {"id": "p06", "t": "fill", "d": 2, "tag": "plurs", "q": "The ___ staff room is on the third floor.", "o": ["teachers'", "teacher's", "teachers"], "why": "The room belongs to all the teachers: teachers + '."},
+    {"id": "p07", "t": "check", "d": 1, "tag": "plurs", "q": "My two sisters' books are on the shelf.", "a": 1, "why": "Two sisters: the plural sisters ends in -s, so add ' after it."},
+    {"id": "p08", "t": "check", "d": 2, "tag": "plurs", "q": "The students's projects were displayed in the hall.", "a": 0, "why": "Students already ends in -s, so just add ': the students' projects."},
+    {"id": "p09", "t": "spot", "d": 2, "tag": "plurs", "parts": ["The twins", "birthday party", "is on", "Saturday."], "a": 0, "why": "The party belongs to both twins: the twins' birthday party."},
+    {"id": "p10", "t": "spot", "d": 3, "tag": "plurs", "parts": ["All the", "players's jerseys", "were washed", "after the match."], "a": 1, "why": "Players already ends in -s, so just add ': players' jerseys."},
+    {"id": "p11", "t": "pick", "d": 3, "tag": "plurs", "ask": "Pick the correct sentence.", "o": ["The babies' cots were lined up in the nursery.", "The baby's' cots were lined up in the nursery.", "The babie's cots were lined up in the nursery."], "why": "Make the plural first (babies), then add ' because it ends in -s."},
+    {"id": "p12", "t": "fill", "d": 3, "tag": "plurs", "q": "Terence is migrating to Chicago in two ___ time.", "o": ["weeks'", "week's", "weeks"], "why": "Two weeks is plural and ends in -s, so it takes ' : two weeks' time."},
+    {"id": "p13", "t": "fill", "d": 3, "tag": "plurs", "q": "The ___ cars were parked along the road.", "o": ["visitors'", "visitor's", "visitors"], "why": "Many visitors' cars: plural ending in -s, so add '."},
+    {"id": "p14", "t": "check", "d": 3, "tag": "plurs", "q": "The Tans' new flat is in Punggol. (The whole Tan family lives there.)", "a": 1, "why": "The Tans means the family, a plural ending in -s, so add ': the Tans'."},
+    {"id": "n01", "t": "fill", "d": 1, "tag": "plurn", "q": "The ___ bags were stolen at the airport.", "o": ["women's", "womens'", "womans'"], "why": "Women is plural but doesn't end in -s, so add 's."},
+    {"id": "n02", "t": "fill", "d": 1, "tag": "plurn", "q": "The ___ bags are in the classroom.", "o": ["children's", "childrens'", "childrens"], "why": "Children doesn't end in -s, so add 's."},
+    {"id": "n03", "t": "fill", "d": 1, "tag": "plurn", "q": "The ___ fur was thick and white.", "o": ["sheep's", "sheeps'", "sheeps"], "why": "Sheep doesn't end in -s, so add 's."},
+    {"id": "n04", "t": "fill", "d": 2, "tag": "plurn", "q": "The ___ room was on the left.", "o": ["people's", "peoples'", "peoples"], "why": "People doesn't end in -s, so add 's."},
+    {"id": "n05", "t": "fill", "d": 2, "tag": "plurn", "q": "The ___ toilet is next to the lift.", "o": ["men's", "mens'", "mens"], "why": "Men doesn't end in -s, so add 's."},
+    {"id": "n06", "t": "check", "d": 1, "tag": "plurn", "q": "Look at the women's jewellery. They are exquisite.", "a": 1, "why": "Women doesn't end in -s, so women's is right."},
+    {"id": "n07", "t": "check", "d": 2, "tag": "plurn", "q": "The childrens' playground was closed for repairs.", "a": 0, "why": "Children doesn't end in -s, so it's children's."},
+    {"id": "n08", "t": "spot", "d": 2, "tag": "plurn", "parts": ["The mices'", "nest", "was hidden", "behind the cupboard."], "a": 0, "why": "Mice is already plural and doesn't end in -s: the mice's nest."},
+    {"id": "n09", "t": "spot", "d": 3, "tag": "plurn", "parts": ["The police", "searched", "the womens'", "changing room."], "a": 2, "why": "Women doesn't end in -s, so it's women's."},
+    {"id": "n10", "t": "pick", "d": 3, "tag": "plurn", "ask": "Pick the correct sentence.", "o": ["The geese's honking woke us up.", "The geeses' honking woke us up.", "The geese' honking woke us up."], "why": "Geese doesn't end in -s, so add 's."},
+    {"id": "n11", "t": "fill", "d": 3, "tag": "plurn", "q": "The ___ teeth were cleaned at the dental clinic.", "o": ["children's", "childrens'", "children'"], "why": "Children doesn't end in -s, so add 's."},
+    {"id": "n12", "t": "check", "d": 3, "tag": "plurn", "q": "The people's choice award went to a hawker stall in Tiong Bahru.", "a": 1, "why": "People doesn't end in -s, so people's is right."},
+    {"id": "m01", "t": "fill", "d": 1, "tag": "names", "q": "___ handbags are on sale at the flea market.", "o": ["Phyllis's", "Phyllises", "Phylli's"], "why": "A name ending in -s takes 's or just '. Phyllis's is one of the two correct forms."},
+    {"id": "m02", "t": "fill", "d": 1, "tag": "names", "q": "I borrowed ___ shoes for the race.", "o": ["Thomas'", "Thoma's", "Thomases'"], "why": "A name ending in -s can take just ': Thomas'. (Thomas's is also correct.)"},
+    {"id": "m03", "t": "fill", "d": 2, "tag": "names", "q": "We went to ___ birthday party.", "o": ["Carlos's", "Carlo's", "Carloses"], "why": "The name is Carlos, so keep the whole name and add 's (or just ')."},
+    {"id": "m04", "t": "check", "d": 1, "tag": "names", "q": "Both “Carlos's books” and “Carlos' books” are correct.", "a": 1, "why": "For a name ending in -s, your book accepts 's or just '."},
+    {"id": "m05", "t": "check", "d": 2, "tag": "names", "q": "Charles's bicycle was stolen.", "a": 1, "why": "Charles ends in -s, so Charles's (or Charles') is right."},
+    {"id": "m06", "t": "check", "d": 2, "tag": "names", "q": "Ms Jones book was left on the bus.", "a": 0, "why": "Jones still needs an apostrophe to own the book: Ms Jones's (or Ms Jones') book."},
+    {"id": "m07", "t": "spot", "d": 3, "tag": "names", "parts": ["Agnes", "violin lesson", "starts at", "four o'clock."], "a": 0, "why": "Agnes owns the lesson, so she needs an apostrophe: Agnes's (or Agnes')."},
+    {"id": "m08", "t": "pick", "d": 3, "tag": "names", "ask": "Which TWO names are written correctly? Pick the option that lists them.", "o": ["James's and James'", "James's and Jame's", "Jame's and James'"], "why": "The name is James. Keep it whole, then add 's or just '."},
+    {"id": "m09", "t": "fill", "d": 3, "tag": "names", "q": "Mrs ___ garden is full of orchids.", "o": ["Harris's", "Harri's", "Harrises"], "why": "Keep the whole name, Harris, then add 's."},
+    {"id": "o01", "t": "pick", "d": 1, "tag": "of", "ask": "Pick the correct sentence.", "o": ["Please place the reference books on top of the table.", "Please place the reference books on the table's top."], "why": "We don't usually use an apostrophe for non-living things. Use “of”."},
+    {"id": "o02", "t": "pick", "d": 2, "tag": "of", "ask": "Pick the correct sentence.", "o": ["We were welcomed by the smell of durians.", "We were welcomed by the durian's smell."], "why": "Durians aren't people, so use “of”: the smell of durians."},
+    {"id": "o03", "t": "check", "d": 1, "tag": "of", "q": "Please place the reference books on the table's top.", "a": 0, "why": "For a non-living thing, use “of”: on top of the table."},
+    {"id": "o04", "t": "check", "d": 2, "tag": "of", "q": "The car stopped at the end of the road.", "a": 1, "why": "A road is non-living, so “the end of the road” is right."},
+    {"id": "o05", "t": "check", "d": 2, "tag": "of", "q": "My keys were at the bag's bottom.", "a": 0, "why": "A bag is non-living, so use “of”: at the bottom of the bag."},
+    {"id": "o06", "t": "fill", "d": 2, "tag": "of", "q": "The kitten was sleeping in the ___.", "o": ["middle of the road", "road's middle"], "why": "A road is non-living, so use “of”."},
+    {"id": "o07", "t": "spot", "d": 3, "tag": "of", "parts": ["As soon as", "we stepped in,", "the durian's smell", "filled the air."], "a": 2, "why": "Durians aren't people: the smell of durians."},
+    {"id": "o08", "t": "fill", "d": 3, "tag": "of", "q": "Grandpa sat at the ___.", "o": ["foot of the bed", "bed's foot"], "why": "A bed is non-living, so use “of”."},
+    {"id": "o09", "t": "check", "d": 3, "tag": "of", "q": "Mr Lim's house is at the end of the lane.", "a": 1, "why": "Mr Lim is a person (Mr Lim's); the lane is non-living (the end of the lane)."},
+    {"id": "h01", "t": "fill", "d": 1, "tag": "shop", "q": "Lily is at the ___ to get her hair cut.", "o": ["hairdresser's", "hairdressers'", "hairdressers"], "why": "The hairdresser's means the hairdresser's shop: one owner + 's."},
+    {"id": "h02", "t": "fill", "d": 1, "tag": "shop", "q": "Mum has gone to the ___ to buy some groceries.", "o": ["grocer's", "grocers'", "grocers"], "why": "The grocer's (shop): one grocer + 's."},
+    {"id": "h03", "t": "fill", "d": 2, "tag": "shop", "q": "Grandpa goes to the ___ once every month.", "o": ["barber's", "barbers'", "barbers"], "why": "The barber's (shop): one barber + 's, with “shop” left out."},
+    {"id": "h04", "t": "check", "d": 2, "tag": "shop", "q": "I left my umbrella at the dentist's yesterday.", "a": 1, "why": "The dentist's means the dentist's clinic. One dentist + 's."},
+    {"id": "h05", "t": "check", "d": 2, "tag": "shop", "q": "We bought fresh bread at the bakers this morning.", "a": 0, "why": "It means the baker's shop, so it needs an apostrophe: the baker's."},
+    {"id": "h06", "t": "spot", "d": 3, "tag": "shop", "parts": ["After school,", "Wei Ling went", "to the chemists", "to buy plasters."], "a": 2, "why": "The chemist's (shop) needs an apostrophe."},
+    {"id": "h07", "t": "pick", "d": 3, "tag": "shop", "ask": "Pick the correct sentence.", "o": ["My cousin is staying at her grandmother's for the holidays.", "My cousin is staying at her grandmothers for the holidays.", "My cousin is staying at her grandmothers' for the holidays."], "why": "At her grandmother's (house): one grandmother + 's."},
+    {"id": "h08", "t": "fill", "d": 3, "tag": "shop", "q": "This durian is even better than the one we bought at the ___.", "o": ["fruit seller's", "fruit sellers", "fruit seller"], "why": "The fruit seller's (stall): one seller + 's."},
+    {"id": "c01", "t": "fill", "d": 1, "tag": "contr", "q": "“___ your occupation?” asked my new neighbour.", "o": ["What's", "Whats", "Wha'ts"], "why": "What's = what is. The apostrophe replaces the missing i."},
+    {"id": "c02", "t": "fill", "d": 1, "tag": "contr", "q": "“___ see each other tomorrow to rehearse for the play,” Sam said.", "o": ["We'll", "Well", "We'l"], "why": "We'll = we will. Without the apostrophe, it's a different word: well."},
+    {"id": "c03", "t": "fill", "d": 1, "tag": "contr", "q": "___ going to miss him terribly.", "o": ["We're", "Were", "Wer'e"], "why": "We're = we are. “Were” is a different word."},
+    {"id": "c04", "t": "fill", "d": 1, "tag": "contr", "q": "He ___ stand having unkempt hair.", "o": ["can't", "cant", "ca'nt"], "why": "Can't = cannot. The apostrophe goes where the letters are missing."},
+    {"id": "c05", "t": "fill", "d": 2, "tag": "contr", "q": "___ forget to put the milk back in the fridge.", "o": ["Don't", "Do'nt", "Dont"], "why": "Don't = do not. The apostrophe replaces the o in not."},
+    {"id": "c06", "t": "fill", "d": 2, "tag": "contr", "q": "Put the milk back, otherwise ___ turn sour.", "o": ["it'll", "itll", "i'tll"], "why": "It'll = it will."},
+    {"id": "c07", "t": "fill", "d": 2, "tag": "contr", "q": "We don't know ___ the cinema!", "o": ["where's", "wheres", "where'is"], "why": "Where's = where is."},
+    {"id": "c08", "t": "check", "d": 1, "tag": "contr", "q": "Shes coming to the party later.", "a": 0, "why": "She's = she is. It needs an apostrophe."},
+    {"id": "c09", "t": "check", "d": 2, "tag": "contr", "q": "They've already left for the airport.", "a": 1, "why": "They've = they have."},
+    {"id": "c10", "t": "spot", "d": 2, "tag": "contr", "parts": ["I", "didnt", "finish my", "homework last night."], "a": 1, "why": "Didn't = did not, so it needs an apostrophe."},
+    {"id": "c11", "t": "spot", "d": 3, "tag": "contr", "parts": ["Were", "going to be late,", "so let's", "take a taxi."], "a": 0, "why": "Here it means “we are”, so it needs an apostrophe: We're."},
+    {"id": "c12", "t": "pick", "d": 3, "tag": "contr", "ask": "Pick the correct sentence.", "o": ["We'll meet at the MRT station, won't we?", "Well meet at the MRT station, wont we?", "We'll meet at the MRT station, wont we?"], "why": "We'll = we will; won't = will not. Both need apostrophes."},
+    {"id": "c13", "t": "fill", "d": 3, "tag": "contr", "q": "“You ___ have to shout,” said Mum.", "o": ["don't", "dont", "do'nt"], "why": "Don't = do not."},
+    {"id": "c14", "t": "check", "d": 3, "tag": "contr", "q": "“It's late, and I'm tired,” yawned Marcus.", "a": 1, "why": "It's = it is; I'm = I am."},
+    {"id": "i01", "t": "fill", "d": 1, "tag": "its", "q": "Look! The puppy is drinking water from ___ bowl.", "o": ["its", "it's"], "why": "The bowl belongs to the puppy: its, with no apostrophe."},
+    {"id": "i02", "t": "fill", "d": 1, "tag": "its", "q": "___ been fun having a puppy for a pet!", "o": ["It's", "Its"], "why": "It's = it has (been fun)."},
+    {"id": "i03", "t": "fill", "d": 1, "tag": "its", "q": "___ raining, so bring an umbrella.", "o": ["It's", "Its"], "why": "It's = it is (raining)."},
+    {"id": "i04", "t": "fill", "d": 2, "tag": "its", "q": "The school celebrated ___ 50th anniversary.", "o": ["its", "it's"], "why": "The anniversary belongs to the school: its."},
+    {"id": "i05", "t": "fill", "d": 2, "tag": "its", "q": "“Why do you keep yawning? ___ unsafe for you to drive,” Mother insisted.", "o": ["It's", "Its"], "why": "It's = it is (unsafe)."},
+    {"id": "i06", "t": "check", "d": 1, "tag": "its", "q": "The cat licked it's paw.", "a": 0, "why": "The paw belongs to the cat: its paw. “It's” means it is."},
+    {"id": "i07", "t": "check", "d": 2, "tag": "its", "q": "It's been a long day.", "a": 1, "why": "It's = it has (been)."},
+    {"id": "i08", "t": "check", "d": 2, "tag": "its", "q": "The bird flapped its wings and flew away.", "a": 1, "why": "The wings belong to the bird: its."},
+    {"id": "i09", "t": "spot", "d": 2, "tag": "its", "parts": ["The tree", "lost all", "it's leaves", "during the storm."], "a": 2, "why": "The leaves belong to the tree: its leaves."},
+    {"id": "i10", "t": "spot", "d": 3, "tag": "its", "parts": ["Its", "too hot", "to play football", "this afternoon."], "a": 0, "why": "It means “it is too hot”: It's."},
+    {"id": "i11", "t": "pick", "d": 3, "tag": "its", "ask": "Pick the correct sentence.", "o": ["It's a pity the shop has closed its doors.", "Its a pity the shop has closed it's doors.", "It's a pity the shop has closed it's doors."], "why": "It's = it is; its doors = the doors belonging to the shop."},
+    {"id": "i12", "t": "fill", "d": 3, "tag": "its", "q": "The committee has made ___ decision, and ___ final.", "o": ["its … it's", "it's … its", "it's … it's"], "why": "Its decision (belonging to the committee); it's final (it is)."},
+    {"id": "x01", "t": "check", "d": 1, "tag": "plain", "q": "Apple's for sale: $1 each.", "a": 0, "why": "Apples here is just a plural. Nothing belongs to it, so no apostrophe."},
+    {"id": "x02", "t": "check", "d": 1, "tag": "plain", "q": "My cousins are coming over for dinner.", "a": 1, "why": "Cousins is a plain plural; nothing is owned, so no apostrophe."},
+    {"id": "x03", "t": "fill", "d": 1, "tag": "plain", "q": "We bought three ___ at the market.", "o": ["durians", "durian's", "durians'"], "why": "Just more than one durian: a plain plural, no apostrophe."},
+    {"id": "x04", "t": "fill", "d": 2, "tag": "plain", "q": "The ___ were excited about the excursion.", "o": ["pupils", "pupil's", "pupils'"], "why": "Nothing belongs to the pupils here, so it's a plain plural."},
+    {"id": "x05", "t": "spot", "d": 2, "tag": "plain", "parts": ["The boy's", "played football", "at the void deck", "after school."], "a": 0, "why": "No ownership here: “The boys played football.”"},
+    {"id": "x06", "t": "spot", "d": 3, "tag": "plain", "parts": ["Both", "of my brother's", "are studying", "in Australia."], "a": 1, "why": "“Both of my brothers” is a plain plural: nothing belongs to them."},
+    {"id": "x07", "t": "pick", "d": 3, "tag": "plain", "ask": "Pick the correct sentence.", "o": ["The girls' umbrellas were left in the classrooms.", "The girl's' umbrellas were left in the classroom's.", "The girls umbrellas' were left in the classrooms."], "why": "Girls' umbrellas (owned); classrooms is a plain plural."},
+    {"id": "x08", "t": "check", "d": 2, "tag": "plain", "q": "We have two dog's and a cat.", "a": 0, "why": "Dogs is a plain plural here: we have two dogs."},
+    {"id": "x09", "t": "fill", "d": 3, "tag": "plain", "q": "Grandma's ___ are always full of fruit.", "o": ["cupboards", "cupboard's", "cupboards'"], "why": "Grandma's owns the cupboards, but the cupboards don't own anything: no apostrophe."},
+    {"id": "x10", "t": "check", "d": 3, "tag": "plain", "q": "The twins' parents bought them matching bicycles.", "a": 1, "why": "The parents belong to the twins (twins'); parents and bicycles are plain plurals."},
+    {"id": "s13", "t": "check", "d": 1, "tag": "sing", "q": "The baby's milk bottle fell on the floor.", "a": 1, "why": "One baby owns the bottle: baby + 's."},
+    {"id": "s14", "t": "check", "d": 2, "tag": "sing", "q": "The teachers' table was covered in worksheets. (There is only one teacher in the room.)", "a": 0, "why": "One teacher: the teacher's table."},
+    {"id": "s15", "t": "fill", "d": 2, "tag": "sing", "q": "Did you see the ___ new haircut?", "o": ["captain's", "captains'", "captains"], "why": "One captain: captain + 's."},
+    {"id": "s16", "t": "spot", "d": 3, "tag": "sing", "parts": ["The bus drivers", "kindness", "made the old lady", "smile."], "a": 0, "why": "One bus driver showed kindness: the bus driver's kindness."},
+    {"id": "p15", "t": "check", "d": 2, "tag": "plurs", "q": "The two dogs's owners chatted at the park.", "a": 0, "why": "Dogs already ends in -s, so just add ': the two dogs' owners."},
+    {"id": "p16", "t": "check", "d": 3, "tag": "plurs", "q": "The nurse's uniforms were all washed and ironed. (There are twenty nurses.)", "a": 0, "why": "Twenty nurses: plural ending in -s, so nurses'."},
+    {"id": "n13", "t": "check", "d": 2, "tag": "plurn", "q": "The policemen's caps were neatly lined up.", "a": 1, "why": "Policemen is plural but doesn't end in -s, so add 's."},
+    {"id": "n14", "t": "fill", "d": 2, "tag": "plurn", "q": "The ___ choir sang at the National Day concert.", "o": ["women's", "womens'", "womans'"], "why": "Women doesn't end in -s, so add 's."},
+    {"id": "m10", "t": "check", "d": 3, "tag": "names", "q": "Mr Davis' car is parked outside.", "a": 1, "why": "Davis ends in -s, so just ' is one of the two correct forms."},
+    {"id": "m11", "t": "check", "d": 2, "tag": "names", "q": "Chri's phone rang during the lesson.", "a": 0, "why": "The name is Chris. Keep it whole, then add 's or just ': Chris's (or Chris')."},
+    {"id": "o10", "t": "check", "d": 1, "tag": "of", "q": "The cover of the book was torn.", "a": 1, "why": "A book is non-living, so “the cover of the book” follows the rule."},
+    {"id": "o11", "t": "pick", "d": 3, "tag": "of", "ask": "Pick the correct sentence.", "o": ["We sat at the edge of the pool.", "We sat at the pool's edge's.", "We sat at the pools edge."], "why": "A pool is non-living, so use “of”: the edge of the pool."},
+    {"id": "o12", "t": "check", "d": 3, "tag": "of", "q": "The colour of the walls is pale blue.", "a": 1, "why": "Walls are non-living, so use “of”."},
+    {"id": "h09", "t": "fill", "d": 2, "tag": "shop", "q": "My toothache was so bad that Mum took me to the ___.", "o": ["dentist's", "dentists", "dentists'"], "why": "The dentist's (clinic): one dentist + 's."},
+    {"id": "h10", "t": "check", "d": 1, "tag": "shop", "q": "Lily is at the hairdresser's.", "a": 1, "why": "It means the hairdresser's shop: one hairdresser + 's."},
+    {"id": "h11", "t": "check", "d": 3, "tag": "shop", "q": "We bought kaya from the bakers' near our block. (It's one small bakery run by one baker.)", "a": 0, "why": "One baker: the baker's."},
+    {"id": "x11", "t": "check", "d": 1, "tag": "plain", "q": "The banana's are on sale today.", "a": 0, "why": "Bananas is a plain plural here: the bananas are on sale."},
+    {"id": "x12", "t": "check", "d": 2, "tag": "plain", "q": "My friend's and I watched a movie.", "a": 0, "why": "Friends is a plain plural here; nothing is owned: my friends and I."},
+    {"id": "x13", "t": "fill", "d": 2, "tag": "plain", "q": "There are many ___ in the museum.", "o": ["paintings", "painting's", "paintings'"], "why": "Just more than one painting, so no apostrophe."},
+    {"id": "c15", "t": "check", "d": 2, "tag": "contr", "q": "Theyre late again!", "a": 0, "why": "They're = they are. It needs an apostrophe."},
+    {"id": "i13", "t": "check", "d": 3, "tag": "its", "q": "Its' a beautiful day for a picnic.", "a": 0, "why": "It is a beautiful day: It's. “Its'” is never correct."},
+    {"id": "c16", "t": "check", "d": 3, "tag": "contr", "q": "Lets go to the library after recess.", "a": 0, "why": "Let's = let us. It needs an apostrophe."},
+  ];
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson) =================
+     Needs, defined above it: LESSON_KEY, TAGS, BANK.
+     Optional: QB_BANDS = [easy, medium, tricky] questions per attempt (default 7/7/6 = 20);
+     QB_TEXT = { ask: {...}, yn: [...], right: [...], wrong: '...', speak: true, summary: {...} }.
+     Each attempt draws BAND_SIZES questions (easy, medium, tricky). The draw builds many
+     candidate quizzes and keeps the best: every tag present, 3+ of each type, balanced
+     check answers, unseen questions first. Options are shuffled; ids seen are remembered. */
+  const BAND_SIZES = (typeof QB_BANDS !== 'undefined') ? QB_BANDS : [7, 7, 6];
+  const DRAW = BAND_SIZES.reduce((a, b) => a + b, 0);
+  const TYPE_TARGET = Math.max(1, Math.min(3, Math.floor(DRAW / new Set(BANK.map(q => q.t)).size)));   // e.g. 20 Qs → 3 of each type, 10 Qs with 4 types → 2
+  const QBT = (typeof QB_TEXT !== 'undefined') ? QB_TEXT : {};
+  const ASK = Object.assign({
+    check: 'Is this sentence correct?',
+    pick:  'Pick the correct sentence.',
+    fill:  'Which choice fills the gap correctly?',
+    spot:  'Tap the part with the mistake.'
+  }, QBT.ask || {});
+  const YN = QBT.yn || ['Needs fixing', 'Correct'];
+  const RIGHT = QBT.right || ['Correct!'];
+  const WRONG = QBT.wrong || 'Not quite.';
+  const SUM = Object.assign({
+    perfect: 'A perfect run! Try another set to make sure it sticks.',
+    high: 'Strong work. Have a quick look at the areas below, then try a fresh set.',
+    mid: 'Good progress. Re-read the parts below before your next attempt.',
+    low: 'Worth another look at the lesson. Start with the areas below, then try a fresh set.',
+    review: 'Areas to review'
+  }, QBT.summary || {});
+  const CAN_SPEAK = !!QBT.speak && typeof window !== 'undefined' && !!window.speechSynthesis &&
+    typeof window.speechSynthesis.speak === 'function' && typeof SpeechSynthesisUtterance !== 'undefined';
+  function speak(text) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* no speech on this device */ }
+  }
+
+  const store = {
+    get(k, fallback) { try { const v = localStorage.getItem(LESSON_KEY + ':' + k); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+    set(k, v) { try { localStorage.setItem(LESSON_KEY + ':' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable: quiz still works */ } }
+  };
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function buildCandidate(seen) {
+    const chosen = [], tagN = {}, typeN = {};
+    let fixN = 0, okN = 0;
+    for (let band = 1; band <= 3; band++) {
+      const picks = [];
+      for (let k = 0; k < BAND_SIZES[band - 1]; k++) {
+        let best = null, bestScore = -Infinity;
+        BANK.forEach(q => {
+          if (q.d !== band || picks.includes(q)) return;
+          let s = Math.random() * 3;
+          if (!seen.has(q.id)) s += 6;
+          if (!tagN[q.tag]) s += 12;
+          s -= (typeN[q.t] || 0) * 1.2;
+          if ((typeN[q.t] || 0) < TYPE_TARGET) s += 3;   // nudge every type up to its target
+          if (q.t === 'check') { const lean = q.a === 0 ? fixN - okN : okN - fixN; if (lean >= 1) s -= 4; }
+          if (s > bestScore) { bestScore = s; best = q; }
+        });
+        if (!best) break;
+        picks.push(best);
+        tagN[best.tag] = (tagN[best.tag] || 0) + 1;
+        typeN[best.t] = (typeN[best.t] || 0) + 1;
+        if (best.t === 'check') { if (best.a === 0) fixN++; else okN++; }
+      }
+      chosen.push(...shuffle(picks));
+    }
+    return chosen;
+  }
+
+  function rateCandidate(c, seen) {
+    const tags = new Set(c.map(q => q.tag)).size;
+    const types = {};
+    c.forEach(q => types[q.t] = (types[q.t] || 0) + 1);
+    const used = [...new Set(BANK.map(q => q.t))];
+    const minType = Math.min(...used.map(t => types[t] || 0));
+    const checks = c.filter(q => q.t === 'check');
+    const lean = Math.abs(checks.filter(q => q.a === 0).length * 2 - checks.length);
+    return (tags === Object.keys(TAGS).length ? 10000 : tags * 500)
+         + (c.length === DRAW ? 5000 : 0)
+         + Math.min(minType, TYPE_TARGET) * 300
+         + (lean <= 2 ? 200 : 0)
+         + c.filter(q => !seen.has(q.id)).length * 10;
+  }
+
+  function drawQuiz() {
+    let seen = new Set(store.get('seen', []));
+    if (BANK.length - seen.size < DRAW) seen = new Set(store.get('last', []));   // new cycle, but skip the last attempt
+    let chosen = null, bestRate = -1;
+    for (let tries = 0; tries < 200; tries++) {
+      const c = buildCandidate(seen), r = rateCandidate(c, seen);
+      if (r > bestRate) { bestRate = r; chosen = c; }
+    }
+    chosen.forEach(q => seen.add(q.id));
+    store.set('seen', [...seen]);
+    store.set('last', chosen.map(q => q.id));
+    return chosen.map(q => {
+      if (q.t === 'pick' || q.t === 'fill') {
+        const opts = shuffle(q.o.map((text, i) => ({ text, ok: i === 0 })));
+        return { q, opts, answer: opts.findIndex(o => o.ok) };
+      }
+      if (q.t === 'check') return { q, opts: YN.map(text => ({ text })), answer: q.a };
+      return { q, opts: null, answer: q.a };
+    });
+  }
+
+  const listEl = document.getElementById('qbList');
+  const scoreEl = document.getElementById('qbScore');
+  const progressEl = document.getElementById('qbProgress');
+  const summaryEl = document.getElementById('qbSummary');
+  let current = [], score = 0, done = 0, missed = [];
+
+  function updateScore() {
+    scoreEl.textContent = score + ' / ' + current.length;
+    progressEl.textContent = done + ' of ' + current.length + ' answered';
+  }
+
+  /* Small or empty options are hard to see on a button, so label them. */
+  function optLabel(text) {
+    const t = text.trim();
+    if (t === '') return '<span class="qb-note">(nothing)</span>';
+    if (t === ',') return '<span class="qb-punct">,</span> <span class="qb-note">(a comma)</span>';
+    if (t === '.') return '<span class="qb-punct">.</span> <span class="qb-note">(a full stop)</span>';
+    if (t === '?') return '<span class="qb-punct">?</span> <span class="qb-note">(a question mark)</span>';
+    if (t === '!') return '<span class="qb-punct">!</span> <span class="qb-note">(an exclamation mark)</span>';
+    return esc(text);
+  }
+  function plainLabel(text) {
+    const t = text.trim();
+    return t === '' ? 'nothing' : t === ',' ? 'a comma' : t === '.' ? 'a full stop'
+      : t === '?' ? 'a question mark' : t === '!' ? 'an exclamation mark' : '"' + t + '"';
+  }
+  function sentenceWithGap(q, text) {
+    let filler = '<span class="qb-blank">___</span>';
+    if (text !== undefined) {
+      filler = text.trim() === ''
+        ? '<span class="qb-blank qb-filled qb-none">(nothing)</span>'
+        : '<span class="qb-blank qb-filled">' + esc(text) + '</span>';
+    }
+    return esc(q.q).replace('___', filler);
+  }
+
+  function render() {
+    listEl.innerHTML = '';
+    summaryEl.hidden = true;
+    current.forEach((item, i) => {
+      const q = item.q;
+      const card = document.createElement('div');
+      card.className = 'qb-card';
+      card.dataset.type = q.t;
+      let body;
+      if (q.t === 'spot') {
+        body = '<div class="qb-spot">' + q.parts.map((p, k) =>
+          '<button type="button" class="qb-part" data-k="' + k + '">' + esc(p) + '</button>').join('') + '</div>';
+      } else if (q.t === 'fill') {
+        const cols = item.opts.length;
+        body = '<p class="qb-text">' + sentenceWithGap(q) + '</p><div class="qb-opts qb-row" style="--qb-cols:' + cols + '"></div>';
+      } else if (q.t === 'check') {
+        body = '<p class="qb-text">' + esc(q.q) + '</p><div class="qb-opts qb-row"></div>';
+      } else {
+        body = (q.q ? '<p class="qb-text">' + esc(q.q) + '</p>' : '') + '<div class="qb-opts"></div>';
+      }
+      card.innerHTML =
+        (CAN_SPEAK ? '<button type="button" class="qb-speak" aria-label="Read this question aloud">🔊 Read it to me</button>' : '') +
+        '<p class="qb-num">Question ' + (i + 1) + ' of ' + current.length + '</p>' +
+        '<p class="qb-ask">' + esc(q.ask || ASK[q.t]) + '</p>' + body +
+        '<div class="qb-feedback" role="status"></div>';
+      if (CAN_SPEAK) {
+        const bits = [q.ask || ASK[q.t]];
+        if (q.t === 'spot') bits.push(q.parts.join(' '));
+        else if (q.q) bits.push(q.q.replace('___', 'blank'));
+        const sayOpt = t => { const x = t.trim(); return x === '' ? 'nothing' : x === '.' ? 'full stop' : x === ',' ? 'comma' : x === '?' ? 'question mark' : x === '!' ? 'exclamation mark' : x; };
+        if (q.t === 'pick' || q.t === 'fill') item.opts.forEach((o, j) => bits.push((q.t === 'pick' ? String.fromCharCode(65 + j) + ': ' : '') + sayOpt(o.text)));
+        if (q.t === 'check') bits.push(YN.join(', or '));
+        const spoken = bits.map(t => t.trim().replace(/[.\s]+$/, '')).filter(Boolean)
+          .map(t => /[?!]$/.test(t) ? t : t + '.').join(' ');
+        card.querySelector('.qb-speak').addEventListener('click', () => speak(spoken));
+      }
+      if (q.t === 'spot') {
+        card.querySelectorAll('.qb-part').forEach(b => b.addEventListener('click', () => answer(i, +b.dataset.k, card)));
+      } else {
+        const opts = card.querySelector('.qb-opts');
+        item.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'qb-opt';
+          b.innerHTML = (q.t === 'pick' ? '<span class="qb-letter">' + String.fromCharCode(65 + j) + '</span>' : '') + optLabel(o.text);
+          b.addEventListener('click', () => answer(i, j, card));
+          opts.appendChild(b);
+        });
+      }
+      listEl.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function answer(i, j, card) {
+    const item = current[i];
+    if (item.done) return;
+    item.done = true; done++;
+    const q = item.q, ok = j === item.answer;
+    if (ok) score++; else missed.push(q.tag);
+    card.querySelectorAll(q.t === 'spot' ? '.qb-part' : '.qb-opt').forEach((b, k) => {
+      b.disabled = true;
+      if (k === j) b.classList.add(ok ? 'qb-correct' : 'qb-incorrect');
+      else if (k === item.answer && !ok) b.classList.add('qb-reveal');
+    });
+    if (q.t === 'fill') card.querySelector('.qb-text').innerHTML = sentenceWithGap(q, item.opts[j].text);
+    let right;
+    if (q.t === 'spot') right = 'The mistake is in "' + esc(q.parts[item.answer]) + '".';
+    else if (q.t === 'pick') right = 'The answer is ' + String.fromCharCode(65 + item.answer) + '.';
+    else right = 'The answer is ' + esc(plainLabel(item.opts[item.answer].text)) + '.';
+    const fb = card.querySelector('.qb-feedback');
+    fb.classList.add('qb-show', ok ? 'qb-fb-ok' : 'qb-fb-no');
+    fb.innerHTML = '<span class="qb-verdict">' + (ok ? RIGHT[Math.floor(Math.random() * RIGHT.length)] : WRONG + ' ' + right) + '</span>' + esc(q.why);
+    updateScore();
+    if (done === current.length) showSummary();
+  }
+
+  function showSummary() {
+    const best = Math.max(store.get('best', 0), score);
+    store.set('best', best);
+    const attempts = store.get('attempts', 0) + 1;
+    store.set('attempts', attempts);
+    const counts = {};
+    missed.forEach(t => counts[t] = (counts[t] || 0) + 1);
+    const areas = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const n = current.length;
+    let msg;
+    if (score === n) msg = SUM.perfect;
+    else if (score >= Math.ceil(n * 0.8)) msg = SUM.high;
+    else if (score >= Math.ceil(n * 0.6)) msg = SUM.mid;
+    else msg = SUM.low;
+    summaryEl.innerHTML =
+      '<h3>You scored ' + score + ' / ' + n + '</h3><p>' + msg + '</p>' +
+      (areas.length ? '<p class="qb-sum-label">' + esc(SUM.review) + '</p><ul class="qb-areas">' + areas.map(t =>
+        '<li><a href="' + TAGS[t].href + '">' + esc(TAGS[t].label) + '</a><span>' + counts[t] + ' wrong</span></li>').join('') + '</ul>' : '') +
+      '<p class="qb-meta">Attempts on this device: ' + attempts + ' · Best score: ' + best + ' / ' + n + '</p>' +
+      '<button type="button" class="qb-go" id="qbAgain">Try ' + n + ' new questions</button>';
+    summaryEl.hidden = false;
+    document.getElementById('qbAgain').addEventListener('click', () => { newQuiz(); listEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    summaryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function newQuiz() {
+    current = drawQuiz(); score = 0; done = 0; missed = [];
+    render();
+  }
+
+  const bankEl = document.getElementById('qbBank'), drawEl = document.getElementById('qbDraw');
+  if (bankEl) bankEl.textContent = BANK.length;
+  if (drawEl) drawEl.textContent = DRAW;
+  document.getElementById('qbNew').addEventListener('click', () => {
+    newQuiz();
+    listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  newQuiz();
+  } /* qb-end */
+})();
+</script>
+</body>
+</html>

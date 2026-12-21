@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Unbounded:wght@800&family=Atkinson+Hyperlegible:wght@400;700&family=Spectral:wght@700&family=Bangers&family=Lilita+One&family=Big+Shoulders+Display:wght@800&family=Fraunces:opsz,wght@9..144,800&family=Alfa+Slab+One&family=Caveat+Brush&family=Baloo+2:wght@800&family=Zilla+Slab:wght@700&family=Fredoka:wght@700&family=Sniglet:wght@800&family=Grandstander:wght@800&family=Chewy&family=Shrikhand&family=Bubblegum+Sans&family=Coiny&family=Gluten:wght@800&family=Paytone+One&family=Titan+One&family=Luckiest+Guy&family=Rowdies:wght@700&family=Righteous&family=Rammetto+One&family=Mochiy+Pop+One&family=Bungee&family=Bowlby+One&family=Chakra+Petch:wght@700&family=Audiowide&family=Dela+Gothic+One&family=Bagel+Fat+One&family=Archivo+Black&family=Londrina+Solid:wght@900&family=Passion+One&family=Shantell+Sans:wght@800&family=Rye&family=Holtwood+One+SC&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Barlow+Condensed:wght@800&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Serif+Display:ital@0;1&family=Unbounded:wght@800&family=Atkinson+Hyperlegible:wght@400;700&family=Spectral:wght@700&family=Bangers&family=Lilita+One&family=Big+Shoulders+Display:wght@800&family=Fraunces:opsz,wght@9..144,800&family=Alfa+Slab+One&family=Caveat+Brush&family=Baloo+2:wght@800&family=Zilla+Slab:wght@700&family=Fredoka:wght@700&family=Sniglet:wght@800&family=Grandstander:wght@800&family=Chewy&family=Shrikhand&family=Bubblegum+Sans&family=Coiny&family=Gluten:wght@800&family=Paytone+One&family=Titan+One&family=Luckiest+Guy&family=Rowdies:wght@700&family=Righteous&family=Rammetto+One&family=Mochiy+Pop+One&family=Bungee&family=Bowlby+One&family=Chakra+Petch:wght@700&family=Audiowide&family=Dela+Gothic+One&family=Bagel+Fat+One&family=Archivo+Black&family=Londrina+Solid:wght@900&family=Passion+One&family=Shantell+Sans:wght@800&family=Rye&family=Holtwood+One+SC&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #E4EAE1;
@@ -318,6 +318,22 @@
   }
   .book.bM02 .t { font-family: 'Holtwood One SC', Georgia, serif; font-weight: 400; font-size: 16px; letter-spacing: 0.01em; color: #22408F; }
   .book.bM02 .t span { color: #B93A0C; }
+
+  /* Lesson 12: Changi check-in counter, sign yellow on navy */
+  .book.b12 { width: 86%; background: #14213D; color: #F1EFEA; border-left: 12px solid #F2B705; border-right: 12px solid #1B7F5A; }
+  .book.b12 .t { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 24px; text-transform: uppercase; letter-spacing: .01em; color: #FFFFFF; }
+  .book.b12 .t span { color: #F2B705; }
+  .book.b12 .d, .book.b12 .q, .book.b12 .num { color: #DCE1EA; }
+
+  /* Lesson 13: locker hooks, locker blue with an orange hook */
+  .book.b13 { width: 91%; background: #ECEEF5; color: #1F2430; border-top: 8px solid #2B59C3; border-left: 12px solid #2B59C3; border-right: 12px solid #D9480F; }
+  .book.b13 .t { font-family: 'Bricolage Grotesque', 'Arial Black', sans-serif; font-weight: 800; font-size: 23px; letter-spacing: -0.02em; color: #2B59C3; }
+  .book.b13 .t span { color: #D9480F; }
+
+  /* Lesson 14: can you touch it?, ghost violet on garden sage */
+  .book.b14 { width: 84%; background: #E9EFE4; color: #22223B; border: 2px dashed #6D4AB8; border-left: 12px solid #6D4AB8; border-right: 12px solid #0E7C86; }
+  .book.b14 .t { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 25px; color: #22223B; }
+  .book.b14 .t span { color: #6D4AB8; font-style: italic; }
 
   /* The next book still to be written */
   .slot {
@@ -678,6 +694,39 @@
        To add one: copy a <li> block, give it a new bNN class, and add matching styles above. -->
   <ol class="stack" reversed>
     <li><div class="slot">Next book coming soon</div></li>
+
+    <li>
+      <a class="book b14" href="lesson-14-abstract-nouns.html">
+        <span class="num">14</span>
+        <span class="text">
+          <span class="t">Can You <span>Touch</span> It?</span>
+          <span class="d">Book 1G: abstract nouns and their suffixes</span>
+        </span>
+        <span class="q">118 Qs</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="book b13" href="lesson-13-possessive-nouns-apostrophe.html">
+        <span class="num">13</span>
+        <span class="text">
+          <span class="t">The Locker Hooks<span>'</span></span>
+          <span class="d">Book 1F + 16F: possessive nouns and the apostrophe</span>
+        </span>
+        <span class="q">122 Qs</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="book b12" href="lesson-12-collective-gender-nouns.html">
+        <span class="num">12</span>
+        <span class="text">
+          <span class="t">The <span>Check-In</span> Counter</span>
+          <span class="d">Book 1D + 1E: collective nouns and gender nouns</span>
+        </span>
+        <span class="q">125 Qs</span>
+      </a>
+    </li>
 
     <li>
       <a class="book b11" href="lesson-11-common-proper-plural-nouns.html">

@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Check-In Counter: Collective and Gender Nouns</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧳</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Overpass:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F1EFEA;            /* terminal stone */
+    --surface: #FFFFFF;
+    --ink: #14213D;           /* signage navy */
+    --ink-soft: #55607A;
+    --sign: #F2B705;          /* airport sign yellow */
+    --sign-ink: #14213D;
+    --group: #1B7F5A;         /* group booking: green */
+    --group-soft: #DCF1E7;
+    --m: #0F6E7A;             /* masculine tag: teal */
+    --m-soft: #D9EEF0;
+    --f: #8E2C64;             /* feminine tag: plum */
+    --f-soft: #F5DFEB;
+    --cg: #5B3FA8;            /* common gender: violet */
+    --cg-soft: #E8E2F7;
+    --nt: #5B6573;            /* neuter: cargo slate */
+    --nt-soft: #E4E7EB;
+    --right: #1F7A45;   --right-soft: #DDF1E4;
+    --wrong: #B3261E;   --wrong-soft: #F8DEDC;
+    --rule: rgba(20,33,61,0.14);
+    --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --font-body: 'Overpass', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10151F; --surface: #1B2230; --ink: #EEF1F6; --ink-soft: #AEB7C7;
+      --sign: #F2B705; --sign-ink: #14213D;
+      --group: #5FD3A2; --group-soft: #143528;
+      --m: #5CC8D6; --m-soft: #12333A;
+      --f: #F08CC2; --f-soft: #3A1830;
+      --cg: #B7A2F2; --cg-soft: #2A2245;
+      --nt: #B4BDCA; --nt-soft: #2A313D;
+      --right: #6FD49A; --right-soft: #17321F;
+      --wrong: #F08A82; --wrong-soft: #3A1E1C;
+      --rule: rgba(238,241,246,0.15);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10151F; --surface: #1B2230; --ink: #EEF1F6; --ink-soft: #AEB7C7;
+    --sign: #F2B705; --sign-ink: #14213D;
+    --group: #5FD3A2; --group-soft: #143528;
+    --m: #5CC8D6; --m-soft: #12333A;
+    --f: #F08CC2; --f-soft: #3A1830;
+    --cg: #B7A2F2; --cg-soft: #2A2245;
+    --nt: #B4BDCA; --nt-soft: #2A313D;
+    --right: #6FD49A; --right-soft: #17321F;
+    --wrong: #F08A82; --wrong-soft: #3A1E1C;
+    --rule: rgba(238,241,246,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16.5px; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 28px 18px 64px; }
+  section { margin-bottom: 52px; }
+  h1, h2 { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; }
+  h2 { font-size: 32px; line-height: 1.05; margin: 0 0 8px; }
+  h3 { font-weight: 700; font-size: 18px; margin: 0 0 8px; }
+  p { line-height: 1.58; }
+  .sub { color: var(--ink-soft); margin: 0 0 20px; max-width: 60ch; }
+  :focus-visible { outline: 3px solid var(--group); outline-offset: 2px; }
+  .gr { color: var(--group); font-weight: 700; }
+  .bad { color: var(--wrong); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .good { color: var(--right); font-weight: 700; }
+  .why { color: var(--ink-soft); font-size: 15px; }
+
+  .back-link { display: inline-block; margin: 0 0 22px; padding: 9px 16px; min-height: 40px; font-weight: 700; font-size: 14px; color: var(--sign-ink); text-decoration: none; background: var(--sign); border-radius: 4px; }
+  .book-ref { display: inline-block; margin-left: 8px; font-size: 13px; color: var(--ink-soft); }
+
+  /* Sign: a gate-sign heading bar */
+  .gate { display: inline-flex; align-items: center; gap: 8px; background: var(--sign); color: var(--sign-ink); font-family: var(--font-display); font-weight: 800; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; margin-bottom: 10px; }
+  .card { background: var(--surface); border-radius: 10px; padding: 16px 18px; border: 1px solid var(--rule); }
+
+  /* Tags */
+  .tg { display: inline-block; font-family: var(--font-display); font-weight: 800; font-size: 14px; letter-spacing: .04em; padding: 2px 9px; border-radius: 4px; border: 2px solid; }
+  .tg.m { color: var(--m); border-color: var(--m); background: var(--m-soft); }
+  .tg.f { color: var(--f); border-color: var(--f); background: var(--f-soft); }
+  .tg.cg { color: var(--cg); border-color: var(--cg); background: var(--cg-soft); }
+  .tg.nt { color: var(--nt); border-color: var(--nt); background: var(--nt-soft); }
+  .tg.g { color: var(--group); border-color: var(--group); background: var(--group-soft); }
+
+  /* ---------- Hero ---------- */
+  header.hero { margin-bottom: 52px; }
+  .hero h1 { font-size: clamp(44px, 12vw, 76px); line-height: .92; margin: 0 0 14px; }
+  .hero h1 .y { background: var(--sign); color: var(--sign-ink); padding: 0 8px; white-space: nowrap; }
+  .lead { font-size: 17px; max-width: 60ch; margin: 0 0 22px; }
+  .pass { display: grid; grid-template-columns: 1fr auto; background: var(--surface); border-radius: 14px; overflow: hidden; border: 1px solid var(--rule); box-shadow: 0 8px 0 var(--rule); }
+  .pass-main { padding: 16px 18px 14px; }
+  .pass-stub { width: 92px; border-left: 3px dashed var(--rule); background: var(--sign); color: var(--sign-ink); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 10px 6px; font-family: var(--font-display); font-weight: 800; }
+  .pass-stub .gt { font-size: 13px; letter-spacing: .08em; }
+  .pass-stub .gn { font-size: 34px; line-height: 1; }
+  .pass-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--ink-soft); letter-spacing: .06em; text-transform: uppercase; }
+  .pass-ctx { margin: 10px 0 4px; font-size: 15px; color: var(--ink-soft); }
+  .pass-word { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 8vw, 40px); line-height: 1.05; text-transform: uppercase; }
+  .pass-word .blank { display: inline-block; min-width: 3.2em; border-bottom: 4px solid var(--ink); }
+  .pass-word.ok .blank { border-color: var(--group); color: var(--group); }
+  .hbtns { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 14px; }
+  .hbtn { font: inherit; font-weight: 700; font-size: 15.5px; min-height: 52px; padding: 8px 10px; border-radius: 10px; cursor: pointer; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); }
+  .hbtn:disabled { opacity: .45; cursor: default; }
+  .hbtn.ok { background: #1F7A45; border-color: #1F7A45; color: #fff; opacity: 1; }
+  .hmsg { margin: 12px 2px 6px; min-height: 74px; font-size: 15.5px; }
+  .hfoot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .hcount { font-size: 13px; color: var(--ink-soft); }
+  .next { font: inherit; font-weight: 700; font-size: 14.5px; min-height: 44px; padding: 10px 18px; border-radius: 22px; border: none; background: var(--ink); color: var(--bg); cursor: pointer; }
+  @media (max-width: 420px) { .pass-stub { width: 70px; } .pass-stub .gn { font-size: 26px; } }
+
+  /* ---------- Rule ---------- */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+  .two ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.7; font-size: 15.5px; }
+  .tagrow { display: grid; gap: 8px; margin-top: 8px; }
+  .tagrow > div { display: grid; grid-template-columns: 128px 1fr; gap: 10px; align-items: start; font-size: 15px; }
+  @media (max-width: 420px) { .tagrow > div { grid-template-columns: 1fr; gap: 4px; } }
+
+  /* ---------- Traps ---------- */
+  .trap { border-left: 6px solid var(--wrong); margin-bottom: 16px; }
+  .trap p { margin: 6px 0; }
+
+  /* ---------- Cases ---------- */
+  .stack { display: grid; gap: 16px; }
+  .tbl { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-family: var(--font-display); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; font-size: 14px; color: var(--ink-soft); }
+  td b { color: var(--group); }
+  .gtable td:first-child { color: var(--m); font-weight: 700; }
+  .gtable td:nth-child(2) { color: var(--f); font-weight: 700; }
+  .gtable td:nth-child(3) { color: var(--cg); font-weight: 700; }
+  .ess b { color: var(--f); }
+  .chips { list-style: none; margin: 8px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips li { padding: 4px 10px; border-radius: 6px; background: var(--group-soft); font-size: 15px; }
+  .chips.cg li { background: var(--cg-soft); }
+  .chips.nt li { background: var(--nt-soft); }
+  .note { font-size: 14.5px; color: var(--ink-soft); margin: 10px 0 0; }
+
+  /* ---------- Specials ---------- */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+  .special p { margin: 6px 0; font-size: 15.5px; }
+
+  /* ---------- Pin This Up ---------- */
+  .summary .card { border: 3px solid var(--ink); }
+  .summary ul { margin: 0 0 14px; padding-left: 18px; line-height: 1.7; }
+  .chant { font-family: var(--font-display); font-weight: 800; font-size: 21px; line-height: 1.25; margin: 0; text-transform: uppercase; color: var(--group); }
+  footer { text-align: center; color: var(--ink-soft); font-size: 13px; margin-top: 30px; }
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson; qb- prefix avoids clashes) ================= */
+  .qb { --qb-cols: 2; }
+  .qb-bar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; margin: 0 0 18px; border-radius: var(--qb-radius);
+    background: var(--qb-bar); color: var(--qb-bar-ink);
+  }
+  .qb-label { font-size: 12.5px; opacity: 0.8; }
+  .qb-score { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 28px; line-height: 1.05; }
+  .qb-progress { font-size: 12.5px; opacity: 0.85; margin-top: 2px; }
+  .qb-new {
+    font: inherit; font-weight: 700; font-size: 14px; padding: 10px 16px; min-height: 44px;
+    border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer;
+  }
+  .qb-list, .qb-summary { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 96px); }
+  .qb-card {
+    background: var(--qb-card); border: var(--qb-card-border); box-shadow: var(--qb-card-shadow);
+    border-radius: var(--qb-radius); padding: 16px 16px 14px; margin: 0 0 14px; color: var(--qb-ink);
+  }
+  .qb-speak {
+    float: right; margin: -4px 0 6px 10px; font: inherit; font-size: 13.5px; font-weight: 700;
+    padding: 7px 12px; min-height: 38px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--qb-accent); background: var(--qb-accent-soft); color: var(--qb-ink);
+  }
+  .qb-num { font-size: 12.5px; color: var(--qb-soft); margin: 0 0 4px; }
+  .qb-ask { font-size: 13.5px; font-weight: 700; color: var(--qb-accent); margin: 0 0 6px; }
+  .qb-text { font-size: var(--qb-text-size, 16.5px); line-height: 1.6; margin: 0 0 14px; }
+  .qb-blank {
+    display: inline-block; min-width: 60px; padding: 0 3px; text-align: center;
+    border-bottom: 2.5px dashed var(--qb-soft); color: var(--qb-soft);
+  }
+  .qb-blank.qb-filled { border-bottom-style: solid; border-bottom-color: var(--qb-accent); color: var(--qb-accent); font-weight: 700; }
+  .qb-blank.qb-none { font-style: italic; font-weight: 400; }
+  .qb-opts { display: flex; flex-direction: column; gap: 9px; }
+  .qb-opts.qb-row { display: grid; grid-template-columns: repeat(var(--qb-cols), minmax(0, 1fr)); }
+  .qb-opt {
+    font: inherit; font-size: var(--qb-opt-size, 15.5px); line-height: 1.45; text-align: left; color: var(--qb-ink);
+    padding: 11px 14px; min-height: var(--qb-tap, 46px); border-radius: var(--qb-radius-opt);
+    border: 2px solid var(--qb-rule); background: var(--qb-page); cursor: pointer;
+  }
+  .qb-row .qb-opt { text-align: center; font-weight: 600; padding-left: 6px; padding-right: 6px; }
+  .qb-opt:not(:disabled):hover { border-color: var(--qb-accent); }
+  .qb-opt:disabled, .qb-part:disabled { cursor: default; }
+  .qb-letter { font-family: var(--qb-font); font-weight: var(--qb-font-weight); margin-right: 10px; color: var(--qb-accent); }
+  .qb-note { font-size: 12.5px; font-weight: 400; color: var(--qb-soft); }
+  .qb-punct { font-size: 22px; line-height: 0; font-weight: 700; }
+  .qb-spot { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 0 0 4px; }
+  .qb-part {
+    font: inherit; font-size: var(--qb-opt-size, 16px); line-height: 1.35; text-align: left; color: var(--qb-ink); cursor: pointer;
+    background: var(--qb-accent-soft); border: none; border-bottom: 3px dashed var(--qb-accent);
+    border-radius: 4px 4px 0 0; padding: 7px 9px; min-height: 40px;
+  }
+  .qb-opt.qb-correct, .qb-opt.qb-reveal { background: var(--qb-right-soft); border-color: var(--qb-right); }
+  .qb-opt.qb-incorrect { background: var(--qb-wrong-soft); border-color: var(--qb-wrong); }
+  .qb-part.qb-correct, .qb-part.qb-reveal { background: var(--qb-right-soft); border-bottom: 3px solid var(--qb-right); }
+  .qb-part.qb-incorrect { background: var(--qb-wrong-soft); border-bottom: 3px solid var(--qb-wrong); }
+  .qb-feedback { display: none; margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--qb-rule); font-size: 14px; line-height: 1.55; }
+  .qb-feedback.qb-show { display: block; }
+  .qb-verdict { display: block; font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 18px; margin-bottom: 2px; }
+  .qb-fb-ok .qb-verdict { color: var(--qb-right); }
+  .qb-fb-no .qb-verdict { color: var(--qb-wrong); }
+  .qb-summary {
+    background: var(--qb-card); color: var(--qb-ink); border: 3px solid var(--qb-accent);
+    border-radius: var(--qb-radius); padding: 18px 20px; margin-top: 8px;
+  }
+  .qb-summary h3 { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 30px; line-height: 1.1; margin: 0 0 6px; color: var(--qb-accent); }
+  .qb-summary p { margin: 0 0 10px; line-height: 1.55; }
+  .qb-sum-label { font-weight: 700; margin-top: 14px !important; }
+  .qb-areas { list-style: none; margin: 0 0 12px; padding: 0; }
+  .qb-areas li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--qb-rule); }
+  .qb-areas a { color: var(--qb-ink); font-weight: 600; }
+  .qb-areas span { color: var(--qb-wrong); font-weight: 700; white-space: nowrap; }
+  .qb-meta { font-size: 13px; color: var(--qb-soft); }
+  .qb-go {
+    font: inherit; font-weight: 700; font-size: 16px; width: 100%; min-height: 50px; margin-top: 4px; cursor: pointer;
+    border: none; border-radius: var(--qb-radius); background: var(--qb-accent); color: var(--qb-on-accent);
+  }
+
+  /* Theme the quiz engine through these tokens only. */
+  :root {
+    --qb-page: var(--bg);
+    --qb-card: var(--surface);
+    --qb-ink: var(--ink);
+    --qb-soft: var(--ink-soft);
+    --qb-accent: var(--group);
+    --qb-accent-soft: var(--group-soft);
+    --qb-on-accent: #FFFFFF;
+    --qb-right: var(--right);
+    --qb-right-soft: var(--right-soft);
+    --qb-wrong: var(--wrong);
+    --qb-wrong-soft: var(--wrong-soft);
+    --qb-rule: var(--rule);
+    --qb-bar: var(--sign);
+    --qb-bar-ink: var(--sign-ink);
+    --qb-font: var(--font-display);
+    --qb-font-weight: 800;
+    --qb-radius: 10px;
+    --qb-radius-opt: 8px;
+    --qb-card-border: 1px solid var(--rule);
+    --qb-card-shadow: none;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --qb-on-accent: #0B2A1D; } }
+  :root[data-theme="dark"] { --qb-on-accent: #0B2A1D; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index.html#upper">← Back to the shelf</a><span class="book-ref">Lesson 12 · Book 1D + 1E</span>
+
+  <!-- 1. HERO -->
+  <header class="hero">
+    <h1>The <span class="y">Check-In</span><br>Counter</h1>
+    <p class="lead">Picture the check-in counter at Changi Airport. A whole <b class="gr">crew of sailors</b> walks up, and the officer types in just <b>one group booking</b> for all of them. That booking name is a <b class="gr">collective noun</b>: one word for a whole group, which counts as <b>one unit</b>. Single passengers get a <b>tag</b> instead: <span class="tg m">M</span> for male, <span class="tg f">F</span> for female, <span class="tg cg">M/F</span> when it could be either, and <span class="tg nt">CARGO</span> for things that aren't alive. Those tags are the four kinds of <b>gender nouns</b>.</p>
+
+    <div class="pass" aria-label="Boarding pass game">
+      <div class="pass-main" aria-live="polite">
+        <div class="pass-row"><span id="passKind">Group booking</span><span>Changi T3</span></div>
+        <p class="pass-ctx" id="passCtx"></p>
+        <div class="pass-word" id="passWord"></div>
+        <div class="hbtns" id="hbtns"></div>
+        <p class="hmsg" id="hmsg"></p>
+        <div class="hfoot"><span class="hcount" id="hcount"></span><button class="next" type="button" id="hnext">Next passenger →</button></div>
+      </div>
+      <div class="pass-stub"><span class="gt">GATE</span><span class="gn" id="gateNo">D1</span></div>
+    </div>
+  </header>
+
+  <!-- 2. THE RULE -->
+  <section id="rule">
+    <h2>Two questions at the counter</h2>
+    <p class="sub">Every noun in this lesson answers one of these questions.</p>
+    <div class="two">
+      <div class="card"><span class="gate">Desk 1 · Group booking</span>
+        <h3>Is it one word for a whole group?</h3>
+        <ul>
+          <li>A <b class="gr">collective noun</b> names a <b>group</b> of people, animals or things: a <b class="gr">crew</b> of sailors, a <b class="gr">library</b> of books.</li>
+          <li>The group is usually treated as <b>one unit</b>, so the verb is <b>singular</b>: The crew <b>is</b> boarding.</li>
+          <li>The plural after "of" (sailors, books) names the members. It does not decide the verb.</li>
+        </ul>
+      </div>
+      <div class="card"><span class="gate">Desk 2 · Passenger tag</span>
+        <h3>Which tag does this noun get?</h3>
+        <div class="tagrow">
+          <div><span class="tg m">M · masculine</span><span>male people or animals: man, monk, drake</span></div>
+          <div><span class="tg f">F · feminine</span><span>female people or animals: woman, nun, duck</span></div>
+          <div><span class="tg cg">M/F · common gender</span><span>could be either: baby, student, artist</span></div>
+          <div><span class="tg nt">CARGO · neuter</span><span>non-living, neither male nor female: computer, cave, chair</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TRAPS -->
+  <section id="traps">
+    <h2>Four check-in mistakes</h2>
+    <p class="sub">Each one would send a passenger to the wrong gate.</p>
+    <div class="card trap">
+      <h3>Trap 1: Letting the members choose the verb</h3>
+      <p><span class="bad">A flock of birds are resting on the roof.</span> → <span class="good">A flock of birds is resting on the roof.</span></p>
+      <p class="why">"Birds" is right next to the verb, so it's tempting to say "are". But the subject is <i>flock</i>, one group booking. Cover up "of birds" and read what's left: "A flock… is resting."</p>
+    </div>
+    <div class="card trap">
+      <h3>Trap 2: The wrong group word</h3>
+      <p><span class="bad">a shoal of doves</span> → <span class="good">a flight of doves</span> · <span class="bad">a regiment of penguins</span> → <span class="good">a waddle of penguins</span> · <span class="bad">a bundle of thread</span> → <span class="good">a reel of thread</span></p>
+      <p class="why">Each group word belongs with particular members. Learn them in pairs, as in the tables below.</p>
+    </div>
+    <div class="card trap">
+      <h3>Trap 3: Misspelling the -ess word</h3>
+      <p><span class="bad">tigeress</span> → <span class="good">tigress</span> · <span class="bad">waiteress</span> → <span class="good">waitress</span> · <span class="bad">enchanteress</span> → <span class="good">enchantress</span> · <span class="bad">princeess</span> → <span class="good">princess</span></p>
+      <p class="why">Many -er and -or words squeeze out their e or o before -ess. Check the <a href="#ess">-ess table</a>.</p>
+    </div>
+    <div class="card trap">
+      <h3>Trap 4: Mixing up the pairs</h3>
+      <p><span class="bad">The gander and her ducklings</span> → <span class="good">The duck and her ducklings</span></p>
+      <p><span class="bad">Mr Tan is a widow.</span> → <span class="good">Mr Tan is a widower.</span></p>
+      <p class="why">Drake goes with duck, and gander goes with goose. A widow is a woman; a widower is a man.</p>
+    </div>
+  </section>
+
+  <!-- 4. CASES -->
+  <section id="cases">
+    <h2>The booking list</h2>
+    <p class="sub">These are from your book. Learn each group word together with its members.</p>
+    <div class="stack">
+      <div class="card" id="groups"><span class="gate">Group bookings · people and animals</span>
+        <div class="tbl"><table>
+          <tr><td>an <b>army</b> of caterpillars</td><td>a <b>band</b> of musicians / robbers</td></tr>
+          <tr><td>a <b>brood</b> of chickens</td><td>a <b>bunch</b> of crooks</td></tr>
+          <tr><td>a <b>caravan</b> of camels</td><td>a <b>choir</b> of singers</td></tr>
+          <tr><td>a <b>crew</b> of sailors</td><td>a <b>dynasty</b> of kings</td></tr>
+          <tr><td>a <b>flight</b> of doves</td><td>a <b>host</b> of angels</td></tr>
+          <tr><td>a <b>parade</b> of elephants</td><td>a <b>parliament</b> of owls</td></tr>
+          <tr><td>a <b>party</b> of friends</td><td>a <b>patrol</b> of policemen</td></tr>
+          <tr><td>a <b>regiment</b> of soldiers</td><td>a <b>shoal</b> of fish</td></tr>
+          <tr><td>a <b>waddle</b> of penguins</td><td>a <b>wisdom</b> of grandparents</td></tr>
+        </table></div>
+        <p class="note"><b>Everyday ones you'll also meet:</b> a <b class="gr">flock</b> of birds or sheep, a <b class="gr">swarm</b> of bees, a <b class="gr">pack</b> of wolves, a <b class="gr">fleet</b> of ships, a <b class="gr">team</b> of players, and groups like a <b class="gr">class</b>, a <b class="gr">crowd</b> and an <b class="gr">audience</b>.</p>
+        <p class="note">Your book's list also has a few old-fashioned phrases about groups of people. They're rarely used today, so they're left out here.</p>
+      </div>
+      <div class="card"><span class="gate">Group bookings · things</span>
+        <div class="tbl"><table>
+          <tr><td>an <b>album</b> of photographs / stamps</td><td>an <b>anthology</b> of poems</td></tr>
+          <tr><td>an <b>archipelago</b> of islands</td><td>a <b>bank</b> of monitors</td></tr>
+          <tr><td>a <b>bundle</b> of hay / firewood / sticks</td><td>a <b>chain</b> of mountains</td></tr>
+          <tr><td>a <b>cloud</b> of dust</td><td>a <b>compendium</b> of games</td></tr>
+          <tr><td>a <b>constellation</b> of stars</td><td>a <b>garland</b> of flowers</td></tr>
+          <tr><td>a <b>heap</b> of rubbish / ruins / stones</td><td>a <b>layer</b> of soil / dirt</td></tr>
+          <tr><td>a <b>library</b> of books</td><td>a <b>line</b> of cars</td></tr>
+          <tr><td>a <b>quiver</b> of arrows</td><td>a <b>reel</b> of thread / film</td></tr>
+          <tr><td>a <b>rope</b> of onions</td><td>a <b>set</b> of china / clubs / tools</td></tr>
+          <tr><td>a <b>shower</b> of rain</td><td>a <b>troop</b> of mushrooms</td></tr>
+          <tr><td>a <b>tuft</b> of grass / hair</td><td></td></tr>
+        </table></div>
+      </div>
+
+      <div class="card" id="gender"><span class="gate">Passenger tags · different words</span>
+        <div class="tbl"><table class="gtable">
+          <tr><th>M · masculine</th><th>F · feminine</th></tr>
+          <tr><td>man</td><td>woman</td></tr>
+          <tr><td>boy · son · nephew</td><td>girl · daughter · niece</td></tr>
+          <tr><td>monk</td><td>nun</td></tr>
+          <tr><td>master</td><td>mistress</td></tr>
+          <tr><td>widower</td><td>widow</td></tr>
+          <tr><td>bridegroom</td><td>bride</td></tr>
+          <tr><td>duke</td><td>duchess</td></tr>
+          <tr><td>policeman</td><td>policewoman</td></tr>
+          <tr><td>landlord</td><td>landlady</td></tr>
+          <tr><td>drake</td><td>duck</td></tr>
+          <tr><td>gander</td><td>goose</td></tr>
+        </table></div>
+      </div>
+
+      <div class="card ess" id="ess"><span class="gate">Passenger tags · add -ess</span>
+        <p>Many feminine nouns are made by adding <b style="white-space:nowrap">-ess</b> to the masculine noun. Watch the spelling.</p>
+        <div class="tbl"><table>
+          <tr><th>Just add -ess</th><th>Squeeze out the e or o</th></tr>
+          <tr><td>baron → baron<b>ess</b></td><td>tiger → tigr<b>ess</b></td></tr>
+          <tr><td>mayor → mayor<b>ess</b></td><td>actor → actr<b>ess</b></td></tr>
+          <tr><td>steward → steward<b>ess</b></td><td>waiter → waitr<b>ess</b></td></tr>
+          <tr><td>lion → lion<b>ess</b></td><td>instructor → instructr<b>ess</b></td></tr>
+          <tr><td>heir → heir<b>ess</b></td><td>enchanter → enchantr<b>ess</b></td></tr>
+          <tr><td>governor → govern<b>ess</b> (drops -or)</td><td>sorcerer → sorcer<b>ess</b> (drops -er)</td></tr>
+          <tr><td>prince → princ<b>ess</b> (drops e)</td><td></td></tr>
+        </table></div>
+      </div>
+
+      <div class="card" id="alt"><span class="gate">Gender-free alternatives</span>
+        <p>Some people feel that gender-specific words are unfair. To avoid them, we can use an <b>alternative</b> that fits anyone.</p>
+        <div class="tbl"><table class="gtable">
+          <tr><th>Masculine</th><th>Feminine</th><th>Alternative</th></tr>
+          <tr><td>policeman</td><td>policewoman</td><td>police officer</td></tr>
+          <tr><td>chairman</td><td>chairwoman</td><td>chairperson</td></tr>
+          <tr><td>spokesman</td><td>spokeswoman</td><td>spokesperson</td></tr>
+          <tr><td>salesman</td><td>saleswoman</td><td>salesperson</td></tr>
+        </table></div>
+        <p class="note">Use the alternative when you don't know, or don't need to say, whether the person is a man or a woman.</p>
+      </div>
+
+      <div class="two">
+        <div class="card"><span class="tg cg">M/F · common gender</span>
+          <p>Nouns that can be <b>either</b> male or female.</p>
+          <ul class="chips cg"><li>baby</li><li>student</li><li>artist</li><li>singer</li><li>reporter</li><li>teacher</li><li>doctor</li><li>cousin</li><li>friend</li></ul>
+        </div>
+        <div class="card"><span class="tg nt">CARGO · neuter</span>
+          <p><b>Non-living</b> things: neither male nor female.</p>
+          <ul class="chips nt"><li>computer</li><li>cave</li><li>chair</li><li>hospital</li><li>table</li><li>building</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SPECIAL CASES -->
+  <section id="specials">
+    <h2>Special handling</h2>
+    <p class="sub">The quiz checks these too.</p>
+    <div class="grid-2">
+      <div class="card special">
+        <h3>Two groups? Then the verb is plural.</h3>
+        <p>One booking takes a singular verb. More than one booking takes a plural verb.</p>
+        <p><span class="good">A flock of pigeons <b>is</b> on the roof.</span></p>
+        <p><span class="good">Two flocks of pigeons <b>are</b> fighting over the bread.</span></p>
+        <p><span class="good">Three bundles of newspapers <b>were</b> left out.</span></p>
+      </div>
+      <div class="card special">
+        <h3>Use the clues in the sentence</h3>
+        <p>Words like <i>her, his, Mr</i> and <i>Mrs</i> tell you the gender, so pick the matching noun.</p>
+        <p><span class="good">The hotel heiress</span> inherited money from <b>her</b> grandfather.</p>
+        <p><span class="good">My landlord</span>, <b>Mr</b> Burton, asked for the rent.</p>
+        <p>But don't guess from who usually does a job. "Teacher" is common gender, even if most teachers in your school are women.</p>
+      </div>
+      <div class="card special">
+        <h3>A plain plural is not a collective noun</h3>
+        <p><i>Musicians</i> just means more than one musician. The collective noun is the <b>group word</b>: a <b class="gr">band</b> of musicians.</p>
+        <p>In "a library of books", the collective noun is <b class="gr">library</b>, not books.</p>
+      </div>
+      <div class="card special">
+        <h3>Drake or gander? Widow or widower?</h3>
+        <p>These two pairs cause the most mix-ups:</p>
+        <p><b>drake</b> (male) + <b>duck</b> (female) · <b>gander</b> (male) + <b>goose</b> (female)</p>
+        <p><b>widower</b>: a man whose wife has died · <b>widow</b>: a woman whose husband has died</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRACTICE -->
+  <section id="practice">
+    <h2>Boarding now</h2>
+    <p class="sub">Each attempt draws <span id="qbDraw">20</span> questions from a bank of <span id="qbBank">125</span>, so every try is different. The questions get trickier as you go. Finish them all to see which desks to revisit.</p>
+    <div class="qb" id="qb">
+      <div class="qb-bar">
+        <div><div class="qb-label">Your score</div><div class="qb-score" id="qbScore">0 / 20</div><div class="qb-progress" id="qbProgress">0 of 20 answered</div></div>
+        <button class="qb-new" id="qbNew" type="button">New quiz</button>
+      </div>
+      <div class="qb-list" id="qbList"></div>
+      <div class="qb-summary" id="qbSummary" hidden></div>
+    </div>
+  </section>
+
+  <!-- 7. PIN THIS UP -->
+  <section class="summary">
+    <h2>Pin This Up</h2>
+    <div class="card">
+      <ul>
+        <li><b class="gr">Collective noun:</b> one word for a group (a crew of sailors). It is <b>one unit</b>, so the verb is singular: a flock of birds <b>is</b>. Two flocks <b>are</b>.</li>
+        <li><b>Learn the pairs:</b> parliament of owls, waddle of penguins, troop of mushrooms, compendium of games, quiver of arrows.</li>
+        <li><span class="tg m">M</span> man, monk, drake, gander, widower · <span class="tg f">F</span> woman, nun, duck, goose, widow.</li>
+        <li><b>-ess:</b> princess, baroness, heiress · squeeze out e/o: tigress, actress, waitress, enchantress.</li>
+        <li><span class="tg cg">M/F</span> baby, student, artist · <span class="tg nt">CARGO</span> computer, cave, chair · <b>Gender-free:</b> police officer, chairperson.</li>
+      </ul>
+      <p class="chant">A group checks in as one: it's "is", not "are"!<br>Tag each passenger: he, she, either… or cargo in the hold.</p>
+    </div>
+  </section>
+
+  <footer>My Grammar Shelf · Lesson 12 · Book 1D + 1E</footer>
+</div>
+
+<script>
+(function () {
+  /* ---------- Hero: boarding passes ---------- */
+  const TAGS4 = [['M · masculine', 'm'], ['F · feminine', 'f'], ['M/F · common gender', 'cg'], ['CARGO · neuter', 'nt']];
+  const PASSES = [
+    { k: 'group', ctx: 'A group of sailors arrives together.', pre: 'a', post: 'of sailors', o: ['crew', 'quiver', 'library'], m: 'A crew of sailors: one booking for the whole group.' },
+    { k: 'tag', ctx: 'Passenger:', w: 'duchess', a: 'f', m: 'A duchess is female, the partner of a duke.' },
+    { k: 'group', ctx: 'Owls flying in for the night safari.', pre: 'a', post: 'of owls', o: ['parliament', 'shoal', 'garland'], m: 'A parliament of owls, straight from your book\'s list.' },
+    { k: 'tag', ctx: 'Passenger:', w: 'student', a: 'cg', m: 'A student can be a boy or a girl, so it\'s common gender.' },
+    { k: 'tag', ctx: 'Checked in at the oversize counter:', w: 'computer', a: 'nt', m: 'Non-living, neither male nor female: neuter. Off to the cargo hold!' },
+    { k: 'group', ctx: 'A box of board games for the trip.', pre: 'a', post: 'of games', o: ['compendium', 'brood', 'flight'], m: 'A collection of games is a compendium.' },
+    { k: 'tag', ctx: 'Passenger:', w: 'drake', a: 'm', m: 'A drake is a male duck.' },
+    { k: 'group', ctx: 'Penguins shuffling to the gate.', pre: 'a', post: 'of penguins', o: ['waddle', 'regiment', 'bundle'], m: 'A waddle of penguins. It even sounds like how they walk!' },
+    { k: 'tag', ctx: 'Passenger:', w: 'widower', a: 'm', m: 'A widower is a man whose wife has died.' },
+    { k: 'tag', ctx: 'Passenger:', w: 'artist', a: 'cg', m: 'An artist can be male or female: common gender.' },
+    { k: 'group', ctx: 'Musicians carrying their instruments.', pre: 'a', post: 'of musicians', o: ['band', 'heap', 'tuft'], m: 'A band of musicians.' },
+    { k: 'tag', ctx: 'Passenger:', w: 'heiress', a: 'f', m: 'The -ess ending marks a female: heir → heiress.' }
+  ];
+  let pi = 0;
+  const kindEl = document.getElementById('passKind'), ctxEl = document.getElementById('passCtx'), wordEl = document.getElementById('passWord');
+  const btns = document.getElementById('hbtns'), msg = document.getElementById('hmsg'), cnt = document.getElementById('hcount'), gate = document.getElementById('gateNo');
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  function show() {
+    const p = PASSES[pi];
+    btns.innerHTML = ''; wordEl.className = 'pass-word';
+    cnt.textContent = 'Passenger ' + (pi + 1) + ' of ' + PASSES.length;
+    gate.textContent = (p.k === 'group' ? 'D' : 'E') + (pi + 1);
+    ctxEl.textContent = p.ctx;
+    if (p.k === 'group') {
+      kindEl.textContent = 'Group booking';
+      wordEl.innerHTML = esc(p.pre) + ' <span class="blank" id="blank">?</span> ' + esc(p.post);
+      msg.textContent = 'Which group word goes on this booking?';
+      shuffle(p.o).forEach(o => add(o, o === p.o[0], o));
+    } else {
+      kindEl.textContent = 'Passenger tag';
+      wordEl.textContent = p.w;
+      msg.textContent = 'Which tag does this passenger get?';
+      TAGS4.forEach(([label, v]) => add(label, v === p.a, null));
+    }
+  }
+  function add(label, ok, fill) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'hbtn'; b.textContent = label;
+    b.addEventListener('click', () => {
+      const p = PASSES[pi];
+      if (ok) {
+        if (fill) { const bl = document.getElementById('blank'); if (bl) bl.textContent = fill; wordEl.classList.add('ok'); }
+        b.classList.add('ok');
+        btns.querySelectorAll('button').forEach(x => x.disabled = true);
+        msg.innerHTML = '<b>Boarding pass printed.</b> ' + esc(p.m);
+      } else {
+        b.disabled = true;
+        msg.innerHTML = '<b>Wrong gate.</b> ' + (p.k === 'group' ? 'That group word belongs with different members. Check the booking list.' : 'Ask: is it male, female, could it be either, or is it not alive at all?');
+      }
+    });
+    btns.appendChild(b);
+  }
+  document.getElementById('hnext').addEventListener('click', () => { pi = (pi + 1) % PASSES.length; show(); });
+  show();
+
+  { /* qb-start: quiz engine in its own scope, so its names can't clash with the lesson's */
+  /* ================= QUIZ: question bank (125 questions) ================= */
+  const LESSON_KEY = "shelf-l12";
+  const QB_TEXT = {"ask": {"check": "Is this correct?", "pick": "Pick the correct answer.", "fill": "Which choice fills the gap?", "spot": "Tap the part with the mistake."}, "yn": ["Needs fixing", "Correct"], "summary": {"review": "Desks to revisit"}};
+  const TAGS = {
+    grp: { label: "Desk 1: what a collective noun is", href: '#rule' },
+    verb: { label: "Trap 1: a group is one unit, so a singular verb", href: '#traps' },
+    people: { label: "Group words for people and animals", href: '#groups' },
+    things: { label: "Group words for things", href: '#cases' },
+    kinds: { label: "Desk 2: masculine, feminine, common gender, neuter", href: '#rule' },
+    pair: { label: "Pairs of different words (drake/duck, widower/widow)", href: '#gender' },
+    ess: { label: "Feminine -ess words and their spelling", href: '#ess' },
+    alt: { label: "Gender-free alternatives (police officer)", href: '#alt' },
+  };
+  const BANK = [
+    {"id": "g01", "t": "pick", "d": 1, "tag": "grp", "ask": "Which word is the collective noun? “Look at the crew of sailors over there!”", "o": ["crew", "sailors", "look", "there"], "why": "“Crew” names the whole group of sailors as one unit."},
+    {"id": "g02", "t": "pick", "d": 1, "tag": "grp", "ask": "Which word is the collective noun? “A swarm of bees chased the hikers.”", "o": ["swarm", "bees", "hikers", "chased"], "why": "“Swarm” is the one word for the whole group of bees."},
+    {"id": "g03", "t": "pick", "d": 1, "tag": "grp", "ask": "Which word is the collective noun? “Grandma gave me an album of stamps.”", "o": ["album", "stamps", "Grandma", "me"], "why": "“Album” names the whole collection of stamps."},
+    {"id": "g04", "t": "pick", "d": 2, "tag": "grp", "ask": "Which of these is a collective noun?", "o": ["choir", "singer", "song", "voice"], "why": "A choir is one group of singers; the others name one person or thing."},
+    {"id": "g05", "t": "pick", "d": 2, "tag": "grp", "ask": "Which of these is a collective noun?", "o": ["fleet", "ship", "captain", "harbour"], "why": "A fleet is one group of ships."},
+    {"id": "g06", "t": "check", "d": 1, "tag": "grp", "q": "“Flock” is a collective noun because it names a group of birds or sheep as one unit.", "a": 1, "why": "A collective noun names a whole group as a single unit, like a flock."},
+    {"id": "g07", "t": "check", "d": 2, "tag": "grp", "q": "“Musicians” is a collective noun because it means more than one musician.", "a": 0, "why": "“Musicians” is just a plural. The collective noun is the group word: a band of musicians."},
+    {"id": "g08", "t": "pick", "d": 3, "tag": "grp", "ask": "Which word is the collective noun? “Our school's team of swimmers trains at the Toa Payoh pool.”", "o": ["team", "swimmers", "school's", "pool"], "why": "“Team” names the swimmers as one group."},
+    {"id": "g09", "t": "check", "d": 3, "tag": "grp", "q": "In “a library of books”, the collective noun is “books”.", "a": 0, "why": "“Books” are the members; “library” is the collective noun for the whole collection."},
+    {"id": "g10", "t": "pick", "d": 2, "tag": "grp", "ask": "Which of these is NOT a collective noun?", "o": ["passenger", "crowd", "audience", "class"], "why": "A passenger is one person. Crowd, audience and class each name a group."},
+    {"id": "p01", "t": "fill", "d": 1, "tag": "people", "q": "A ___ of owls was spotted in the forest last night.", "o": ["parliament", "garland", "quiver"], "why": "The book's collective noun for owls is a parliament."},
+    {"id": "p02", "t": "fill", "d": 1, "tag": "people", "q": "We watched the ___ of musicians perform at the concert hall.", "o": ["band", "bundle", "shower"], "why": "A group of musicians is a band."},
+    {"id": "p03", "t": "fill", "d": 1, "tag": "people", "q": "The ___ of singers practised for the National Day concert.", "o": ["choir", "chain", "reel"], "why": "A group of singers is a choir."},
+    {"id": "p04", "t": "fill", "d": 1, "tag": "people", "q": "A ___ of fish swam past the diver at Sentosa.", "o": ["shoal", "flight", "rope"], "why": "A group of fish is a shoal."},
+    {"id": "p05", "t": "fill", "d": 1, "tag": "people", "q": "A ___ of penguins waddled across the ice.", "o": ["waddle", "library", "tuft"], "why": "Fittingly, a group of penguins is a waddle."},
+    {"id": "p06", "t": "fill", "d": 2, "tag": "people", "q": "A ___ of doves flew over the field.", "o": ["flight", "caravan", "heap"], "why": "A group of doves in the air is a flight."},
+    {"id": "p07", "t": "fill", "d": 2, "tag": "people", "q": "The ___ of camels crossed the desert slowly.", "o": ["caravan", "constellation", "garland"], "why": "Camels travelling together are a caravan."},
+    {"id": "p08", "t": "fill", "d": 2, "tag": "people", "q": "The hen led her ___ of chickens around the farm.", "o": ["brood", "quiver", "set"], "why": "A hen's young chickens are a brood."},
+    {"id": "p09", "t": "fill", "d": 2, "tag": "people", "q": "A ___ of policemen walked through the estate at night.", "o": ["patrol", "bundle", "garland"], "why": "Policemen on duty together are a patrol."},
+    {"id": "p10", "t": "fill", "d": 2, "tag": "people", "q": "A ___ of soldiers marched past the stage.", "o": ["regiment", "library", "tuft"], "why": "A large group of soldiers is a regiment."},
+    {"id": "p11", "t": "fill", "d": 3, "tag": "people", "q": "The ___ of elephants made its way to the river.", "o": ["parade", "parliament", "reel"], "why": "The book's collective noun for elephants is a parade."},
+    {"id": "p12", "t": "fill", "d": 3, "tag": "people", "q": "An ___ of caterpillars munched through the leaves.", "o": ["army", "anthology", "album"], "why": "A large group of caterpillars is an army."},
+    {"id": "p13", "t": "fill", "d": 3, "tag": "people", "q": "A ___ of crooks was finally caught by the police.", "o": ["bunch", "constellation", "garland"], "why": "The book's collective noun for crooks is a bunch."},
+    {"id": "p14", "t": "fill", "d": 2, "tag": "people", "q": "Our ___ of friends went cycling at East Coast Park.", "o": ["party", "quiver", "reel"], "why": "A group of friends going somewhere together is a party."},
+    {"id": "p15", "t": "fill", "d": 3, "tag": "people", "q": "The ancient ___ of kings ruled the land for three hundred years.", "o": ["dynasty", "shoal", "layer"], "why": "A line of kings from one family is a dynasty."},
+    {"id": "p16", "t": "check", "d": 2, "tag": "people", "q": "A parliament of owls lives in that old tree.", "a": 1, "why": "A parliament is the collective noun for owls."},
+    {"id": "p17", "t": "check", "d": 2, "tag": "people", "q": "A shoal of doves flew over the field.", "a": 0, "why": "Shoal is for fish. Doves in the air are a flight."},
+    {"id": "p18", "t": "spot", "d": 3, "tag": "people", "parts": ["The zookeeper", "fed", "a regiment", "of penguins."], "a": 2, "why": "A regiment is for soldiers. Penguins are a waddle."},
+    {"id": "t01", "t": "fill", "d": 1, "tag": "things", "q": "Alina was thrilled to see a big ___ of games at the board game cafe.", "o": ["compendium", "parliament", "brood"], "why": "A collection of games is a compendium."},
+    {"id": "t02", "t": "fill", "d": 1, "tag": "things", "q": "The old city was reduced to a ___ of ruins after the battle.", "o": ["heap", "flight", "choir"], "why": "Ruins piled up together are a heap."},
+    {"id": "t03", "t": "fill", "d": 1, "tag": "things", "q": "After many days of rain, a ___ of mushrooms grew in my garden!", "o": ["troop", "quiver", "dynasty"], "why": "The book's collective noun for mushrooms is a troop."},
+    {"id": "t04", "t": "fill", "d": 1, "tag": "things", "q": "Grandpa keeps an ___ of photographs from his kampong days.", "o": ["album", "army", "anthology"], "why": "Photographs are kept in an album."},
+    {"id": "t05", "t": "fill", "d": 2, "tag": "things", "q": "The archer took an arrow from his ___ of arrows.", "o": ["quiver", "bundle", "shoal"], "why": "A case of arrows is a quiver."},
+    {"id": "t06", "t": "fill", "d": 2, "tag": "things", "q": "On a clear night, we saw a ___ of stars.", "o": ["constellation", "caravan", "patrol"], "why": "A group of stars that forms a pattern is a constellation."},
+    {"id": "t07", "t": "fill", "d": 2, "tag": "things", "q": "Our English teacher read us a poem from an ___ of poems.", "o": ["anthology", "archipelago", "album"], "why": "A collection of poems is an anthology."},
+    {"id": "t08", "t": "fill", "d": 2, "tag": "things", "q": "Indonesia is made up of an ___ of islands.", "o": ["archipelago", "anthology", "army"], "why": "A group of islands is an archipelago."},
+    {"id": "t09", "t": "fill", "d": 2, "tag": "things", "q": "The security guard watched a ___ of monitors.", "o": ["bank", "brood", "flight"], "why": "A row of screens is a bank of monitors."},
+    {"id": "t10", "t": "fill", "d": 2, "tag": "things", "q": "The farmer carried a ___ of firewood into the hut.", "o": ["bundle", "constellation", "choir"], "why": "Sticks or firewood tied together are a bundle."},
+    {"id": "t11", "t": "fill", "d": 3, "tag": "things", "q": "The lorry raised a ___ of dust as it drove off.", "o": ["cloud", "tuft", "reel"], "why": "Dust rising in the air is a cloud of dust."},
+    {"id": "t12", "t": "fill", "d": 3, "tag": "things", "q": "The hikers saw a ___ of mountains in the distance.", "o": ["chain", "garland", "bevy"], "why": "A line of mountains is a chain."},
+    {"id": "t13", "t": "fill", "d": 3, "tag": "things", "q": "Mum bought a new ___ of china for Chinese New Year.", "o": ["set", "troop", "shoal"], "why": "Matching plates and cups are a set of china."},
+    {"id": "t14", "t": "fill", "d": 1, "tag": "things", "q": "The bride wore a ___ of flowers around her neck.", "o": ["garland", "quiver", "patrol"], "why": "Flowers strung in a ring are a garland."},
+    {"id": "t15", "t": "check", "d": 2, "tag": "things", "q": "Grandma tied a rope of onions to the kitchen hook.", "a": 1, "why": "Onions tied together on a string are a rope of onions."},
+    {"id": "t16", "t": "check", "d": 2, "tag": "things", "q": "A sudden quiver of rain soaked the spectators.", "a": 0, "why": "A quiver holds arrows. Rain that falls suddenly is a shower of rain."},
+    {"id": "t17", "t": "spot", "d": 3, "tag": "things", "parts": ["The tailor", "needed", "a new bundle", "of thread."], "a": 2, "why": "Thread comes on a reel: a reel of thread."},
+    {"id": "t18", "t": "fill", "d": 3, "tag": "things", "q": "A ___ of soil covered the old tiles.", "o": ["layer", "flight", "choir"], "why": "Soil spread over a surface is a layer."},
+    {"id": "v01", "t": "fill", "d": 1, "tag": "verb", "q": "A parliament of owls ___ spotted in the forest last night.", "o": ["was", "were"], "why": "The collective noun “parliament” is one unit, so it takes “was”."},
+    {"id": "v02", "t": "fill", "d": 1, "tag": "verb", "q": "The crew of sailors ___ boarding the ship now.", "o": ["is", "are"], "why": "The crew is one unit, so it takes “is”."},
+    {"id": "v03", "t": "fill", "d": 1, "tag": "verb", "q": "A flock of birds ___ resting on the roof.", "o": ["is", "are"], "why": "The verb follows “flock”, one unit, not “birds”."},
+    {"id": "v04", "t": "fill", "d": 2, "tag": "verb", "q": "The library of books ___ open to all pupils.", "o": ["is", "are"], "why": "“Library” is one collection, so the verb is singular."},
+    {"id": "v05", "t": "fill", "d": 2, "tag": "verb", "q": "A swarm of bees ___ chasing the dog.", "o": ["is", "are"], "why": "Cover up “of bees”: a swarm is chasing."},
+    {"id": "v06", "t": "fill", "d": 2, "tag": "verb", "q": "The bundle of sticks ___ too heavy for Arjun to carry.", "o": ["was", "were"], "why": "Cover up “of sticks”: the bundle was too heavy."},
+    {"id": "v07", "t": "fill", "d": 2, "tag": "verb", "q": "A chain of mountains ___ the two countries.", "o": ["separates", "separate"], "why": "The verb follows “chain”, one unit: a chain separates."},
+    {"id": "v08", "t": "fill", "d": 3, "tag": "verb", "q": "This set of tools ___ to my grandfather.", "o": ["belongs", "belong"], "why": "“Set” is one unit, so the verb takes -s: belongs."},
+    {"id": "v09", "t": "fill", "d": 3, "tag": "verb", "q": "A garland of jasmine flowers ___ hung at the entrance for Deepavali.", "o": ["was", "were"], "why": "The verb follows “garland”, one unit: was hung."},
+    {"id": "v10", "t": "check", "d": 1, "tag": "verb", "q": "A shoal of fish is swimming near the jetty.", "a": 1, "why": "“Shoal” is one unit, so “is” is right."},
+    {"id": "v11", "t": "check", "d": 2, "tag": "verb", "q": "The heap of rubbish were cleared by the cleaners.", "a": 0, "why": "“Heap” is one unit, so it should be “was cleared”."},
+    {"id": "v12", "t": "check", "d": 2, "tag": "verb", "q": "A band of musicians is playing at the void deck.", "a": 1, "why": "“Band” is one unit, so “is” is right."},
+    {"id": "v13", "t": "check", "d": 3, "tag": "verb", "q": "The constellation of stars are easy to see tonight.", "a": 0, "why": "“Constellation” is one unit: the constellation of stars is easy to see."},
+    {"id": "v14", "t": "spot", "d": 2, "tag": "verb", "parts": ["A cloud", "of dust", "were rising", "behind the lorry."], "a": 2, "why": "The verb follows “cloud”, one unit: was rising."},
+    {"id": "v15", "t": "spot", "d": 3, "tag": "verb", "parts": ["The album", "of old photographs", "have been", "kept safely."], "a": 2, "why": "The verb follows “album”, one unit: has been kept."},
+    {"id": "v16", "t": "pick", "d": 3, "tag": "verb", "ask": "Pick the correct sentence.", "o": ["A troop of mushrooms has appeared on the lawn.", "A troop of mushrooms have appeared on the lawn.", "A troop of mushroom has appeared on the lawn."], "why": "Plural members (mushrooms), but one group, so a singular verb (has)."},
+    {"id": "v17", "t": "check", "d": 3, "tag": "verb", "q": "Two flocks of pigeons are fighting over the bread.", "a": 1, "why": "Two flocks is more than one group, so the plural verb “are” is right."},
+    {"id": "v18", "t": "fill", "d": 3, "tag": "verb", "q": "Three bundles of newspapers ___ left at the recycling point.", "o": ["were", "was"], "why": "Three bundles is more than one group, so the verb is plural."},
+    {"id": "r01", "t": "fill", "d": 1, "tag": "pair", "q": "The feminine of “monk” is ___.", "o": ["nun", "monkess", "sister"], "why": "Monk and nun are a pair of completely different words."},
+    {"id": "r02", "t": "fill", "d": 1, "tag": "pair", "q": "At the wedding, the bride smiled at the ___.", "o": ["bridegroom", "groomess", "brideman"], "why": "The masculine of bride is bridegroom."},
+    {"id": "r03", "t": "fill", "d": 1, "tag": "pair", "q": "The masculine of “duck” is ___.", "o": ["drake", "gander", "ducker"], "why": "A male duck is a drake. (A gander is a male goose.)"},
+    {"id": "r04", "t": "fill", "d": 2, "tag": "pair", "q": "The masculine of “goose” is ___.", "o": ["gander", "drake", "gooser"], "why": "A male goose is a gander."},
+    {"id": "r05", "t": "fill", "d": 2, "tag": "pair", "q": "Mr Tan lost his wife last year, so he is a ___.", "o": ["widower", "widow", "widowess"], "why": "A man whose wife has died is a widower; widow is the feminine."},
+    {"id": "r06", "t": "fill", "d": 2, "tag": "pair", "q": "The feminine of “master” is ___.", "o": ["mistress", "masteress", "madam"], "why": "Master and mistress are the book's pair."},
+    {"id": "r07", "t": "fill", "d": 2, "tag": "pair", "q": "The feminine of “nephew” is ___.", "o": ["niece", "nephewess", "aunt"], "why": "Nephew and niece are a pair."},
+    {"id": "r08", "t": "fill", "d": 1, "tag": "pair", "q": "The feminine of “son” is ___.", "o": ["daughter", "sister", "sonness"], "why": "Son and daughter are a pair."},
+    {"id": "r09", "t": "fill", "d": 3, "tag": "pair", "q": "The feminine of “duke” is ___.", "o": ["duchess", "dukess", "duchesse"], "why": "Duke changes inside the word: duchess."},
+    {"id": "r10", "t": "check", "d": 2, "tag": "pair", "q": "A widow is a man whose wife has died.", "a": 0, "why": "A widow is a woman whose husband has died. The man is a widower."},
+    {"id": "r11", "t": "check", "d": 1, "tag": "pair", "q": "The policewoman helped the lost boy find his mother.", "a": 1, "why": "Policewoman is the feminine of policeman."},
+    {"id": "r12", "t": "pick", "d": 3, "tag": "pair", "ask": "Which pair is correct?", "o": ["drake / duck", "gander / duck", "drake / goose"], "why": "Drake goes with duck; gander goes with goose."},
+    {"id": "r13", "t": "spot", "d": 3, "tag": "pair", "parts": ["The gander", "and her ducklings", "swam across", "the pond."], "a": 0, "why": "“Her” ducklings means a female duck: the duck. A gander is a male goose."},
+    {"id": "r14", "t": "fill", "d": 2, "tag": "pair", "q": "The masculine of “woman” is ___.", "o": ["man", "lady", "womanman"], "why": "Man and woman are the book's first pair."},
+    {"id": "r15", "t": "check", "d": 3, "tag": "pair", "q": "Uncle Raju became a widower when Aunty Meena passed away.", "a": 1, "why": "A man whose wife has died is a widower."},
+    {"id": "e01", "t": "fill", "d": 1, "tag": "ess", "q": "The feminine of “prince” is ___.", "o": ["princess", "princeess", "princiss"], "why": "Prince + -ess: the final e drops, giving princess."},
+    {"id": "e02", "t": "fill", "d": 1, "tag": "ess", "q": "The feminine of “steward” is ___.", "o": ["stewardess", "stewardress", "stewardiss"], "why": "Steward simply adds -ess: stewardess."},
+    {"id": "e03", "t": "fill", "d": 1, "tag": "ess", "q": "The feminine of “baron” is ___.", "o": ["baroness", "baronness", "barness"], "why": "Baron simply adds -ess: baroness."},
+    {"id": "e04", "t": "fill", "d": 2, "tag": "ess", "q": "The feminine of “tiger” is ___.", "o": ["tigress", "tigeress", "tigeriss"], "why": "Tiger squeezes out its e: tigress."},
+    {"id": "e05", "t": "fill", "d": 2, "tag": "ess", "q": "The feminine of “sorcerer” is ___.", "o": ["sorceress", "sorcereress", "sorcerress"], "why": "Sorcerer drops its last -er before -ess: sorceress."},
+    {"id": "e06", "t": "fill", "d": 2, "tag": "ess", "q": "The feminine of “enchanter” is ___.", "o": ["enchantress", "enchanteress", "enchantess"], "why": "Enchanter squeezes out its e: enchantress."},
+    {"id": "e07", "t": "fill", "d": 3, "tag": "ess", "q": "The feminine of “instructor” is ___.", "o": ["instructress", "instructoress", "instructess"], "why": "Instructor squeezes out its o: instructress."},
+    {"id": "e08", "t": "fill", "d": 2, "tag": "ess", "q": "The feminine of “lion” is ___.", "o": ["lioness", "lionness", "lioniss"], "why": "Lion simply adds -ess: lioness."},
+    {"id": "e09", "t": "fill", "d": 3, "tag": "ess", "q": "The hotel ___ inherited one billion dollars from her late grandfather.", "o": ["heiress", "heir", "heiriss"], "why": "“Her” tells you it's a female heir: heiress."},
+    {"id": "e10", "t": "fill", "d": 2, "tag": "ess", "q": "The feminine of “actor” is ___.", "o": ["actress", "actoress", "actess"], "why": "Actor squeezes out its o: actress."},
+    {"id": "e11", "t": "fill", "d": 2, "tag": "ess", "q": "The feminine of “waiter” is ___.", "o": ["waitress", "waiteress", "waitess"], "why": "Waiter squeezes out its e: waitress."},
+    {"id": "e12", "t": "check", "d": 1, "tag": "ess", "q": "The princess waved to the crowd from the carriage.", "a": 1, "why": "Princess is the feminine of prince."},
+    {"id": "e13", "t": "check", "d": 2, "tag": "ess", "q": "The tigeress guarded her cubs.", "a": 0, "why": "Tiger drops its e before -ess: tigress."},
+    {"id": "e14", "t": "spot", "d": 3, "tag": "ess", "parts": ["In the story,", "a wicked enchanteress", "turned the prince", "into a frog."], "a": 1, "why": "Enchanter squeezes out its e: enchantress."},
+    {"id": "e15", "t": "pick", "d": 3, "tag": "ess", "ask": "Which feminine form is spelt correctly?", "o": ["sorceress", "sorcereress", "sorcerress"], "why": "Sorcerer drops its final -er, then adds -ess: sorceress."},
+    {"id": "e16", "t": "fill", "d": 3, "tag": "ess", "q": "The feminine of “mayor” is ___.", "o": ["mayoress", "mayress", "mayoriss"], "why": "Mayor simply adds -ess: mayoress."},
+    {"id": "e17", "t": "check", "d": 3, "tag": "ess", "q": "The duchess and the baroness arrived together.", "a": 1, "why": "Duke → duchess (a change inside), baron → baroness (adds -ess)."},
+    {"id": "a01", "t": "fill", "d": 1, "tag": "alt", "q": "A gender-free word for “policeman” or “policewoman” is ___.", "o": ["police officer", "police person", "policeboy"], "why": "The book's alternative is police officer."},
+    {"id": "a02", "t": "fill", "d": 1, "tag": "alt", "q": "A gender-free word for “chairman” or “chairwoman” is ___.", "o": ["chairperson", "chairer", "chair-officer"], "why": "The book's alternative is chairperson."},
+    {"id": "a03", "t": "fill", "d": 1, "tag": "alt", "q": "A gender-free word for “salesman” or “saleswoman” is ___.", "o": ["salesperson", "saleser", "sales officer"], "why": "The book's alternative is salesperson."},
+    {"id": "a04", "t": "fill", "d": 2, "tag": "alt", "q": "A gender-free word for “spokesman” is ___.", "o": ["spokesperson", "spokeswoman", "spoker"], "why": "Spokeswoman is still gender-specific. The alternative is spokesperson."},
+    {"id": "a05", "t": "fill", "d": 2, "tag": "alt", "q": "The ___ of the residents' committee opened the meeting. (We don't know if it's a man or a woman.)", "o": ["chairperson", "chairman", "chairwoman"], "why": "When you don't know, or don't want to say, use the gender-free alternative."},
+    {"id": "a06", "t": "fill", "d": 2, "tag": "alt", "q": "A ___ helped the tourist find the MRT station. (We don't know if it's a man or a woman.)", "o": ["police officer", "policeman", "policewoman"], "why": "Police officer fits anyone, so use it when gender isn't known."},
+    {"id": "a07", "t": "check", "d": 2, "tag": "alt", "q": "“Spokesperson” can be used for both men and women.", "a": 1, "why": "That's why it's a gender-free alternative."},
+    {"id": "a08", "t": "check", "d": 2, "tag": "alt", "q": "“Saleswoman” is a gender-free alternative to “salesman”.", "a": 0, "why": "Saleswoman is the feminine. The gender-free word is salesperson."},
+    {"id": "a09", "t": "pick", "d": 3, "tag": "alt", "ask": "Which word could describe either a man or a woman?", "o": ["chairperson", "chairman", "chairwoman", "spokeswoman"], "why": "Only the -person word leaves gender out."},
+    {"id": "a10", "t": "fill", "d": 3, "tag": "alt", "q": "Choose the gender-free word: The ___ for the company answered the reporters' questions.", "o": ["spokesperson", "spokesman", "spokeswoman"], "why": "Spokesperson leaves gender out; the other two say whether it's a man or a woman."},
+    {"id": "v19", "t": "spot", "d": 1, "tag": "verb", "parts": ["A pack", "of wolves", "are howling", "at the moon."], "a": 2, "why": "The verb follows “pack”, one unit: is howling."},
+    {"id": "e18", "t": "spot", "d": 2, "tag": "ess", "parts": ["The waiteress", "brought us", "two plates of", "fried rice."], "a": 0, "why": "Waiter squeezes out its e before -ess: waitress."},
+    {"id": "k01", "t": "fill", "d": 1, "tag": "kinds", "q": "“My landlord, Mr Burton, asked for the rent.” The word “landlord” is a ___ noun.", "o": ["masculine", "feminine", "neuter"], "why": "A landlord is male (Mr Burton), so it's masculine. The feminine is landlady."},
+    {"id": "k02", "t": "fill", "d": 1, "tag": "kinds", "q": "“The heiress inherited a fortune.” The word “heiress” is a ___ noun.", "o": ["feminine", "masculine", "neuter"], "why": "The -ess ending marks a female: feminine."},
+    {"id": "k03", "t": "fill", "d": 1, "tag": "kinds", "q": "“Mother will leave the hospital tomorrow.” The word “hospital” is a ___ noun.", "o": ["neuter", "common gender", "feminine"], "why": "A hospital is a non-living thing, so it's neuter."},
+    {"id": "k04", "t": "fill", "d": 2, "tag": "kinds", "q": "“Asia's most popular singer will hold a concert here.” The word “singer” is a ___ noun.", "o": ["common gender", "masculine", "neuter"], "why": "A singer can be male or female, so it's a common gender noun."},
+    {"id": "k05", "t": "fill", "d": 2, "tag": "kinds", "q": "“The reporter who called me hasn't replied.” The word “reporter” is a ___ noun.", "o": ["common gender", "feminine", "neuter"], "why": "A reporter can be male or female: common gender."},
+    {"id": "k06", "t": "fill", "d": 1, "tag": "kinds", "q": "“The baby is sleeping.” The word “baby” is a ___ noun.", "o": ["common gender", "neuter", "masculine"], "why": "A baby can be a boy or a girl, so it's common gender."},
+    {"id": "k07", "t": "fill", "d": 2, "tag": "kinds", "q": "“My computer crashed again.” The word “computer” is a ___ noun.", "o": ["neuter", "common gender", "masculine"], "why": "A computer is non-living, neither male nor female: neuter."},
+    {"id": "k08", "t": "fill", "d": 2, "tag": "kinds", "q": "“The nun prayed quietly.” The word “nun” is a ___ noun.", "o": ["feminine", "common gender", "masculine"], "why": "A nun is always female: feminine."},
+    {"id": "k09", "t": "fill", "d": 2, "tag": "kinds", "q": "“The drake chased the ducklings.” The word “drake” is a ___ noun.", "o": ["masculine", "feminine", "common gender"], "why": "A drake is a male duck: masculine."},
+    {"id": "k10", "t": "pick", "d": 2, "tag": "kinds", "ask": "Which of these is a neuter noun?", "o": ["cave", "artist", "student", "widow"], "why": "A cave is non-living. The others are people."},
+    {"id": "k11", "t": "pick", "d": 2, "tag": "kinds", "ask": "Which of these is a common gender noun?", "o": ["student", "duchess", "monk", "chair"], "why": "A student can be male or female."},
+    {"id": "k12", "t": "check", "d": 1, "tag": "kinds", "q": "“Artist” is a common gender noun.", "a": 1, "why": "An artist can be male or female, so it's common gender."},
+    {"id": "k13", "t": "check", "d": 2, "tag": "kinds", "q": "“Chair” is a common gender noun.", "a": 0, "why": "A chair is non-living, so it's neuter, not common gender."},
+    {"id": "k14", "t": "check", "d": 3, "tag": "kinds", "q": "“Teacher” is a feminine noun because most teachers in my school are women.", "a": 0, "why": "A teacher can be male or female, so it's common gender, whoever is in your school."},
+    {"id": "k15", "t": "pick", "d": 3, "tag": "kinds", "ask": "Which of these is a masculine noun?", "o": ["bridegroom", "cousin", "cave", "princess"], "why": "A bridegroom is always male. A cousin can be either."},
+    {"id": "k16", "t": "fill", "d": 3, "tag": "kinds", "q": "“The stewardess served us drinks.” The word “stewardess” is a ___ noun.", "o": ["feminine", "common gender", "neuter"], "why": "The -ess ending marks a female: feminine."},
+    {"id": "k17", "t": "check", "d": 3, "tag": "kinds", "q": "“Doctor” and “friend” are both common gender nouns.", "a": 1, "why": "Doctors and friends can be male or female."},
+  ];
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson) =================
+     Needs, defined above it: LESSON_KEY, TAGS, BANK.
+     Optional: QB_BANDS = [easy, medium, tricky] questions per attempt (default 7/7/6 = 20);
+     QB_TEXT = { ask: {...}, yn: [...], right: [...], wrong: '...', speak: true, summary: {...} }.
+     Each attempt draws BAND_SIZES questions (easy, medium, tricky). The draw builds many
+     candidate quizzes and keeps the best: every tag present, 3+ of each type, balanced
+     check answers, unseen questions first. Options are shuffled; ids seen are remembered. */
+  const BAND_SIZES = (typeof QB_BANDS !== 'undefined') ? QB_BANDS : [7, 7, 6];
+  const DRAW = BAND_SIZES.reduce((a, b) => a + b, 0);
+  const TYPE_TARGET = Math.max(1, Math.min(3, Math.floor(DRAW / new Set(BANK.map(q => q.t)).size)));   // e.g. 20 Qs → 3 of each type, 10 Qs with 4 types → 2
+  const QBT = (typeof QB_TEXT !== 'undefined') ? QB_TEXT : {};
+  const ASK = Object.assign({
+    check: 'Is this sentence correct?',
+    pick:  'Pick the correct sentence.',
+    fill:  'Which choice fills the gap correctly?',
+    spot:  'Tap the part with the mistake.'
+  }, QBT.ask || {});
+  const YN = QBT.yn || ['Needs fixing', 'Correct'];
+  const RIGHT = QBT.right || ['Correct!'];
+  const WRONG = QBT.wrong || 'Not quite.';
+  const SUM = Object.assign({
+    perfect: 'A perfect run! Try another set to make sure it sticks.',
+    high: 'Strong work. Have a quick look at the areas below, then try a fresh set.',
+    mid: 'Good progress. Re-read the parts below before your next attempt.',
+    low: 'Worth another look at the lesson. Start with the areas below, then try a fresh set.',
+    review: 'Areas to review'
+  }, QBT.summary || {});
+  const CAN_SPEAK = !!QBT.speak && typeof window !== 'undefined' && !!window.speechSynthesis &&
+    typeof window.speechSynthesis.speak === 'function' && typeof SpeechSynthesisUtterance !== 'undefined';
+  function speak(text) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* no speech on this device */ }
+  }
+
+  const store = {
+    get(k, fallback) { try { const v = localStorage.getItem(LESSON_KEY + ':' + k); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+    set(k, v) { try { localStorage.setItem(LESSON_KEY + ':' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable: quiz still works */ } }
+  };
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function buildCandidate(seen) {
+    const chosen = [], tagN = {}, typeN = {};
+    let fixN = 0, okN = 0;
+    for (let band = 1; band <= 3; band++) {
+      const picks = [];
+      for (let k = 0; k < BAND_SIZES[band - 1]; k++) {
+        let best = null, bestScore = -Infinity;
+        BANK.forEach(q => {
+          if (q.d !== band || picks.includes(q)) return;
+          let s = Math.random() * 3;
+          if (!seen.has(q.id)) s += 6;
+          if (!tagN[q.tag]) s += 12;
+          s -= (typeN[q.t] || 0) * 1.2;
+          if ((typeN[q.t] || 0) < TYPE_TARGET) s += 3;   // nudge every type up to its target
+          if (q.t === 'check') { const lean = q.a === 0 ? fixN - okN : okN - fixN; if (lean >= 1) s -= 4; }
+          if (s > bestScore) { bestScore = s; best = q; }
+        });
+        if (!best) break;
+        picks.push(best);
+        tagN[best.tag] = (tagN[best.tag] || 0) + 1;
+        typeN[best.t] = (typeN[best.t] || 0) + 1;
+        if (best.t === 'check') { if (best.a === 0) fixN++; else okN++; }
+      }
+      chosen.push(...shuffle(picks));
+    }
+    return chosen;
+  }
+
+  function rateCandidate(c, seen) {
+    const tags = new Set(c.map(q => q.tag)).size;
+    const types = {};
+    c.forEach(q => types[q.t] = (types[q.t] || 0) + 1);
+    const used = [...new Set(BANK.map(q => q.t))];
+    const minType = Math.min(...used.map(t => types[t] || 0));
+    const checks = c.filter(q => q.t === 'check');
+    const lean = Math.abs(checks.filter(q => q.a === 0).length * 2 - checks.length);
+    return (tags === Object.keys(TAGS).length ? 10000 : tags * 500)
+         + (c.length === DRAW ? 5000 : 0)
+         + Math.min(minType, TYPE_TARGET) * 300
+         + (lean <= 2 ? 200 : 0)
+         + c.filter(q => !seen.has(q.id)).length * 10;
+  }
+
+  function drawQuiz() {
+    let seen = new Set(store.get('seen', []));
+    if (BANK.length - seen.size < DRAW) seen = new Set(store.get('last', []));   // new cycle, but skip the last attempt
+    let chosen = null, bestRate = -1;
+    for (let tries = 0; tries < 200; tries++) {
+      const c = buildCandidate(seen), r = rateCandidate(c, seen);
+      if (r > bestRate) { bestRate = r; chosen = c; }
+    }
+    chosen.forEach(q => seen.add(q.id));
+    store.set('seen', [...seen]);
+    store.set('last', chosen.map(q => q.id));
+    return chosen.map(q => {
+      if (q.t === 'pick' || q.t === 'fill') {
+        const opts = shuffle(q.o.map((text, i) => ({ text, ok: i === 0 })));
+        return { q, opts, answer: opts.findIndex(o => o.ok) };
+      }
+      if (q.t === 'check') return { q, opts: YN.map(text => ({ text })), answer: q.a };
+      return { q, opts: null, answer: q.a };
+    });
+  }
+
+  const listEl = document.getElementById('qbList');
+  const scoreEl = document.getElementById('qbScore');
+  const progressEl = document.getElementById('qbProgress');
+  const summaryEl = document.getElementById('qbSummary');
+  let current = [], score = 0, done = 0, missed = [];
+
+  function updateScore() {
+    scoreEl.textContent = score + ' / ' + current.length;
+    progressEl.textContent = done + ' of ' + current.length + ' answered';
+  }
+
+  /* Small or empty options are hard to see on a button, so label them. */
+  function optLabel(text) {
+    const t = text.trim();
+    if (t === '') return '<span class="qb-note">(nothing)</span>';
+    if (t === ',') return '<span class="qb-punct">,</span> <span class="qb-note">(a comma)</span>';
+    if (t === '.') return '<span class="qb-punct">.</span> <span class="qb-note">(a full stop)</span>';
+    if (t === '?') return '<span class="qb-punct">?</span> <span class="qb-note">(a question mark)</span>';
+    if (t === '!') return '<span class="qb-punct">!</span> <span class="qb-note">(an exclamation mark)</span>';
+    return esc(text);
+  }
+  function plainLabel(text) {
+    const t = text.trim();
+    return t === '' ? 'nothing' : t === ',' ? 'a comma' : t === '.' ? 'a full stop'
+      : t === '?' ? 'a question mark' : t === '!' ? 'an exclamation mark' : '"' + t + '"';
+  }
+  function sentenceWithGap(q, text) {
+    let filler = '<span class="qb-blank">___</span>';
+    if (text !== undefined) {
+      filler = text.trim() === ''
+        ? '<span class="qb-blank qb-filled qb-none">(nothing)</span>'
+        : '<span class="qb-blank qb-filled">' + esc(text) + '</span>';
+    }
+    return esc(q.q).replace('___', filler);
+  }
+
+  function render() {
+    listEl.innerHTML = '';
+    summaryEl.hidden = true;
+    current.forEach((item, i) => {
+      const q = item.q;
+      const card = document.createElement('div');
+      card.className = 'qb-card';
+      card.dataset.type = q.t;
+      let body;
+      if (q.t === 'spot') {
+        body = '<div class="qb-spot">' + q.parts.map((p, k) =>
+          '<button type="button" class="qb-part" data-k="' + k + '">' + esc(p) + '</button>').join('') + '</div>';
+      } else if (q.t === 'fill') {
+        const cols = item.opts.length;
+        body = '<p class="qb-text">' + sentenceWithGap(q) + '</p><div class="qb-opts qb-row" style="--qb-cols:' + cols + '"></div>';
+      } else if (q.t === 'check') {
+        body = '<p class="qb-text">' + esc(q.q) + '</p><div class="qb-opts qb-row"></div>';
+      } else {
+        body = (q.q ? '<p class="qb-text">' + esc(q.q) + '</p>' : '') + '<div class="qb-opts"></div>';
+      }
+      card.innerHTML =
+        (CAN_SPEAK ? '<button type="button" class="qb-speak" aria-label="Read this question aloud">🔊 Read it to me</button>' : '') +
+        '<p class="qb-num">Question ' + (i + 1) + ' of ' + current.length + '</p>' +
+        '<p class="qb-ask">' + esc(q.ask || ASK[q.t]) + '</p>' + body +
+        '<div class="qb-feedback" role="status"></div>';
+      if (CAN_SPEAK) {
+        const bits = [q.ask || ASK[q.t]];
+        if (q.t === 'spot') bits.push(q.parts.join(' '));
+        else if (q.q) bits.push(q.q.replace('___', 'blank'));
+        const sayOpt = t => { const x = t.trim(); return x === '' ? 'nothing' : x === '.' ? 'full stop' : x === ',' ? 'comma' : x === '?' ? 'question mark' : x === '!' ? 'exclamation mark' : x; };
+        if (q.t === 'pick' || q.t === 'fill') item.opts.forEach((o, j) => bits.push((q.t === 'pick' ? String.fromCharCode(65 + j) + ': ' : '') + sayOpt(o.text)));
+        if (q.t === 'check') bits.push(YN.join(', or '));
+        const spoken = bits.map(t => t.trim().replace(/[.\s]+$/, '')).filter(Boolean)
+          .map(t => /[?!]$/.test(t) ? t : t + '.').join(' ');
+        card.querySelector('.qb-speak').addEventListener('click', () => speak(spoken));
+      }
+      if (q.t === 'spot') {
+        card.querySelectorAll('.qb-part').forEach(b => b.addEventListener('click', () => answer(i, +b.dataset.k, card)));
+      } else {
+        const opts = card.querySelector('.qb-opts');
+        item.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'qb-opt';
+          b.innerHTML = (q.t === 'pick' ? '<span class="qb-letter">' + String.fromCharCode(65 + j) + '</span>' : '') + optLabel(o.text);
+          b.addEventListener('click', () => answer(i, j, card));
+          opts.appendChild(b);
+        });
+      }
+      listEl.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function answer(i, j, card) {
+    const item = current[i];
+    if (item.done) return;
+    item.done = true; done++;
+    const q = item.q, ok = j === item.answer;
+    if (ok) score++; else missed.push(q.tag);
+    card.querySelectorAll(q.t === 'spot' ? '.qb-part' : '.qb-opt').forEach((b, k) => {
+      b.disabled = true;
+      if (k === j) b.classList.add(ok ? 'qb-correct' : 'qb-incorrect');
+      else if (k === item.answer && !ok) b.classList.add('qb-reveal');
+    });
+    if (q.t === 'fill') card.querySelector('.qb-text').innerHTML = sentenceWithGap(q, item.opts[j].text);
+    let right;
+    if (q.t === 'spot') right = 'The mistake is in "' + esc(q.parts[item.answer]) + '".';
+    else if (q.t === 'pick') right = 'The answer is ' + String.fromCharCode(65 + item.answer) + '.';
+    else right = 'The answer is ' + esc(plainLabel(item.opts[item.answer].text)) + '.';
+    const fb = card.querySelector('.qb-feedback');
+    fb.classList.add('qb-show', ok ? 'qb-fb-ok' : 'qb-fb-no');
+    fb.innerHTML = '<span class="qb-verdict">' + (ok ? RIGHT[Math.floor(Math.random() * RIGHT.length)] : WRONG + ' ' + right) + '</span>' + esc(q.why);
+    updateScore();
+    if (done === current.length) showSummary();
+  }
+
+  function showSummary() {
+    const best = Math.max(store.get('best', 0), score);
+    store.set('best', best);
+    const attempts = store.get('attempts', 0) + 1;
+    store.set('attempts', attempts);
+    const counts = {};
+    missed.forEach(t => counts[t] = (counts[t] || 0) + 1);
+    const areas = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const n = current.length;
+    let msg;
+    if (score === n) msg = SUM.perfect;
+    else if (score >= Math.ceil(n * 0.8)) msg = SUM.high;
+    else if (score >= Math.ceil(n * 0.6)) msg = SUM.mid;
+    else msg = SUM.low;
+    summaryEl.innerHTML =
+      '<h3>You scored ' + score + ' / ' + n + '</h3><p>' + msg + '</p>' +
+      (areas.length ? '<p class="qb-sum-label">' + esc(SUM.review) + '</p><ul class="qb-areas">' + areas.map(t =>
+        '<li><a href="' + TAGS[t].href + '">' + esc(TAGS[t].label) + '</a><span>' + counts[t] + ' wrong</span></li>').join('') + '</ul>' : '') +
+      '<p class="qb-meta">Attempts on this device: ' + attempts + ' · Best score: ' + best + ' / ' + n + '</p>' +
+      '<button type="button" class="qb-go" id="qbAgain">Try ' + n + ' new questions</button>';
+    summaryEl.hidden = false;
+    document.getElementById('qbAgain').addEventListener('click', () => { newQuiz(); listEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    summaryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function newQuiz() {
+    current = drawQuiz(); score = 0; done = 0; missed = [];
+    render();
+  }
+
+  const bankEl = document.getElementById('qbBank'), drawEl = document.getElementById('qbDraw');
+  if (bankEl) bankEl.textContent = BANK.length;
+  if (drawEl) drawEl.textContent = DRAW;
+  document.getElementById('qbNew').addEventListener('click', () => {
+    newQuiz();
+    listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  newQuiz();
+  } /* qb-end */
+})();
+</script>
+</body>
+</html>
