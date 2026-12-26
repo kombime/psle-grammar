@@ -395,6 +395,15 @@
   .book.b26 .t span { color: #E8C75A; }
   .book.b26 .d, .book.b26 .num, .book.b26 .q { color: #D6DCEB; }
 
+
+  /* Unit reviews: a name-plate above each review starts its unit, plus a REVIEW tag and gold frame */
+  .stack li.unit-head { justify-content: center; padding: 0; margin: 22px 0 8px; }
+  .stack li.unit-head span { display: inline-block; padding: 5px 14px; font: 700 12.5px/1.2 var(--font-body); letter-spacing: .1em; color: #FFF8EE;
+    background: var(--wood); border-radius: 4px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.2); }
+  .stack li.unit-head::before, .stack li.unit-head::after { content: ""; flex: 1; align-self: center; height: 2px; background: var(--empty); margin: 0 10px; }
+  .book.review { box-shadow: inset 0 -5px 0 rgba(0,0,0,0.18), 0 0 0 3px #D4A72C; padding-top: 32px; }
+  .book .pill { position: absolute; top: 8px; right: 12px; padding: 2px 8px; font: 700 11px/1.3 var(--font-body); letter-spacing: .08em; color: #3A2A00; background: #F2C230; border-radius: 20px; }
+
   /* The next book still to be written */
   .slot {
     width: 80%;
@@ -757,9 +766,11 @@
   <ol class="stack" reversed>
     <li><div class="slot">Next book coming soon</div></li>
 
+    <li class="unit-head"><span>UNIT 3 · Pronouns</span></li>
+
     <li>
-      <a class="book b26" href="lesson-26-review-unit-3.html">
-        <span class="num">17</span>
+      <a class="book b26 review" href="lesson-26-review-unit-3.html">
+        <span class="pill">★ REVIEW</span><span class="num">17</span>
         <span class="text">
           <span class="t">The Pronoun <span>Passport</span></span>
           <span class="d">Unit 3 review: warm-up, mixed practice, PSLE-style story, your report</span>
@@ -834,9 +845,11 @@
       </a>
     </li>
 
+    <li class="unit-head"><span>UNIT 2 · Determiners</span></li>
+
     <li>
-      <a class="book b19" href="lesson-19-review-unit-2.html">
-        <span class="num">10</span>
+      <a class="book b19 review" href="lesson-19-review-unit-2.html">
+        <span class="pill">★ REVIEW</span><span class="num">10</span>
         <span class="text">
           <span class="t">Flags and <span>Loot</span></span>
           <span class="d">Unit 2 review: warm-up, mixed practice, PSLE-style story, your report</span>
@@ -867,9 +880,11 @@
       </a>
     </li>
 
+    <li class="unit-head"><span>UNIT 1 · Nouns</span></li>
+
     <li>
-      <a class="book b16" href="lesson-16-review-unit-1.html">
-        <span class="num">07</span>
+      <a class="book b16 review" href="lesson-16-review-unit-1.html">
+        <span class="pill">★ REVIEW</span><span class="num">07</span>
         <span class="text">
           <span class="t">The Noun <span>Trail</span></span>
           <span class="d">Unit 1 review: warm-up, mixed practice, PSLE-style story, your report</span>
