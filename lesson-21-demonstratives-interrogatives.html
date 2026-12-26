@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Detective's Notebook: Demonstratives and Question Words</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F3EBDA;            /* manila folder */
+    --surface: #FFFDF7;
+    --ink: #1E1B18;
+    --ink-soft: #5A5147;
+    --near: #B4530F;          /* HERE: this / these */
+    --near-soft: #FBE6D3;
+    --far: #17656D;           /* THERE: that / those */
+    --far-soft: #D6ECEE;
+    --ask: #8E1B2E;           /* question words */
+    --ask-soft: #F5DCE0;
+    --tab: #D9C39A;           /* folder tab */
+    --right: #1F7A45;   --right-soft: #DDF1E4;
+    --wrong: #B3261E;   --wrong-soft: #F8DEDC;
+    --rule: rgba(30,27,24,0.15);
+    --font-display: 'Special Elite', 'Courier New', monospace;
+    --font-body: 'Libre Franklin', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17140F; --surface: #221E17; --ink: #F1E9DA; --ink-soft: #BDB2A0;
+      --near: #F5A25E; --near-soft: #3E2512;
+      --far: #6CC6CF; --far-soft: #12333A;
+      --ask: #F08FA0; --ask-soft: #3D1820;
+      --tab: #4A3F2C;
+      --right: #6FD49A; --right-soft: #17321F;
+      --wrong: #F08A82; --wrong-soft: #3A1E1C;
+      --rule: rgba(241,233,218,0.15);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17140F; --surface: #221E17; --ink: #F1E9DA; --ink-soft: #BDB2A0;
+    --near: #F5A25E; --near-soft: #3E2512;
+    --far: #6CC6CF; --far-soft: #12333A;
+    --ask: #F08FA0; --ask-soft: #3D1820;
+    --tab: #4A3F2C;
+    --right: #6FD49A; --right-soft: #17321F;
+    --wrong: #F08A82; --wrong-soft: #3A1E1C;
+    --rule: rgba(241,233,218,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 28px 18px 64px; }
+  section { margin-bottom: 52px; }
+  h1, h2 { font-family: var(--font-display); font-weight: 400; }
+  h2 { font-size: 31px; line-height: 1.1; margin: 0 0 8px; }
+  h3 { font-weight: 700; font-size: 18px; margin: 0 0 8px; }
+  p { line-height: 1.6; }
+  .sub { color: var(--ink-soft); margin: 0 0 20px; max-width: 60ch; }
+  :focus-visible { outline: 3px solid var(--ask); outline-offset: 2px; }
+  .nr { color: var(--near); font-weight: 700; }
+  .fr { color: var(--far); font-weight: 700; }
+  .qw { color: var(--ask); font-weight: 700; }
+  .bad { color: var(--wrong); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .good { color: var(--right); font-weight: 700; }
+  .why { color: var(--ink-soft); font-size: 15.5px; }
+  u { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  .back-link { display: inline-block; margin: 0 0 22px; padding: 9px 16px; min-height: 40px; font-weight: 700; font-size: 14px; color: var(--bg); text-decoration: none; background: var(--ink); border-radius: 4px; }
+  .book-ref { display: inline-block; margin-left: 8px; font-size: 13px; color: var(--ink-soft); }
+
+  /* Folder card: the lesson's motif (a case file with a tab) */
+  .file { position: relative; margin-top: 18px; }
+  .file > .tab { position: absolute; top: -18px; left: 0; height: 19px; padding: 2px 14px 0; font-family: var(--font-display); font-size: 13px; letter-spacing: .04em; background: var(--tab); color: var(--ink); border-radius: 6px 6px 0 0; }
+  .card { background: var(--surface); border-radius: 0 10px 10px 10px; padding: 16px 18px; border: 1px solid var(--rule); border-top: 5px solid var(--tab); }
+  .card p { margin: 6px 0; }
+  .stamp { display: inline-block; font-family: var(--font-display); font-size: 13px; letter-spacing: .05em; padding: 1px 8px; border: 2px solid currentColor; border-radius: 3px; transform: rotate(-2deg); }
+
+  /* ---------- Hero ---------- */
+  header.hero { margin-bottom: 52px; }
+  .hero h1 { font-size: clamp(40px, 11vw, 66px); line-height: 1; margin: 0 0 14px; }
+  .hero h1 span { color: var(--ask); }
+  .lead { font-size: 18px; max-width: 60ch; margin: 0 0 14px; }
+  .desk { background: var(--surface); border-radius: 0 14px 14px 14px; padding: 16px; border: 1px solid var(--rule); border-top: 5px solid var(--tab); }
+  .d-top { display: flex; justify-content: space-between; font-family: var(--font-display); font-size: 15px; color: var(--ink-soft); }
+  .scene { position: relative; height: 74px; margin: 12px 0 6px; border-radius: 8px; background: repeating-linear-gradient(90deg, transparent 0 22px, var(--rule) 22px 23px); border: 1px dashed var(--rule); }
+  .scene .me { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); font-size: 34px; }
+  .scene .zone { position: absolute; top: 4px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .scene .zn { left: 54px; color: var(--near); } .scene .zf { right: 10px; color: var(--far); }
+  .scene .ev { position: absolute; top: 50%; transform: translateY(-50%); font-size: 28px; letter-spacing: 2px; white-space: nowrap; }
+  .scene .ev.near { left: 56px; } .scene .ev.far { right: 12px; }
+  .scene .wit { position: absolute; left: 56px; right: 10px; top: 50%; transform: translateY(-50%); font-size: 16px; font-style: italic; }
+  .d-line { font-size: clamp(19px, 5.2vw, 23px); line-height: 1.45; margin: 8px 0 4px; font-weight: 600; }
+  .d-line .gap { display: inline-block; min-width: 2.8em; border-bottom: 3px solid var(--ink); text-align: center; }
+  .d-line .gap.ok { border-color: var(--right); color: var(--right); }
+  .d-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  @media (max-width: 420px) { .d-opts { grid-template-columns: repeat(2, 1fr); } }
+  .dbtn { font: inherit; font-weight: 700; font-size: 18px; min-height: 52px; border-radius: 8px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; }
+  .dbtn:disabled { opacity: .4; cursor: default; }
+  .dbtn.ok { background: #1F7A45; border-color: #1F7A45; color: #fff; opacity: 1; }
+  .d-msg { margin: 12px 2px 6px; min-height: 76px; font-size: 16px; }
+  .d-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .d-count { font-size: 13px; color: var(--ink-soft); }
+  .next { font: inherit; font-weight: 700; font-size: 15px; min-height: 44px; padding: 10px 18px; border-radius: 4px; border: none; background: var(--ink); color: var(--bg); cursor: pointer; }
+
+  /* ---------- Grid + tables ---------- */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
+  .grid4 { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px; font-size: 17px; }
+  .grid4 > div { padding: 10px 12px; border-radius: 6px; }
+  .grid4 .h { font-size: 13px; font-weight: 700; color: var(--ink-soft); padding: 4px 12px; }
+  .grid4 .hn { color: var(--near); } .grid4 .hf { color: var(--far); }
+  .grid4 .n { background: var(--near-soft); color: var(--near); font-weight: 700; font-size: 22px; }
+  .grid4 .f { background: var(--far-soft); color: var(--far); font-weight: 700; font-size: 22px; }
+  .grid4 .rh { font-size: 14px; font-weight: 700; align-self: center; }
+  .tbl { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-size: 13.5px; color: var(--ink-soft); font-weight: 700; }
+  td:first-child { color: var(--ask); font-weight: 700; font-size: 18px; white-space: nowrap; }
+  .stack { display: grid; gap: 22px; }
+  .ex { margin: 4px 0; }
+
+  /* ---------- Pin This Up ---------- */
+  .summary ul { margin: 0 0 14px; padding-left: 18px; line-height: 1.7; }
+  .chant { font-family: var(--font-display); font-size: 23px; line-height: 1.35; margin: 0; }
+  footer { text-align: center; color: var(--ink-soft); font-size: 13px; margin-top: 30px; }
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson; qb- prefix avoids clashes) ================= */
+  .qb { --qb-cols: 2; }
+  .qb-bar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; margin: 0 0 18px; border-radius: var(--qb-radius);
+    background: var(--qb-bar); color: var(--qb-bar-ink);
+  }
+  .qb-label { font-size: 12.5px; opacity: 0.8; }
+  .qb-score { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 28px; line-height: 1.05; }
+  .qb-progress { font-size: 12.5px; opacity: 0.85; margin-top: 2px; }
+  .qb-new {
+    font: inherit; font-weight: 700; font-size: 14px; padding: 10px 16px; min-height: 44px;
+    border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer;
+  }
+  .qb-list, .qb-summary { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 96px); }
+  .qb-card {
+    background: var(--qb-card); border: var(--qb-card-border); box-shadow: var(--qb-card-shadow);
+    border-radius: var(--qb-radius); padding: 16px 16px 14px; margin: 0 0 14px; color: var(--qb-ink);
+  }
+  .qb-speak {
+    float: right; margin: -4px 0 6px 10px; font: inherit; font-size: 13.5px; font-weight: 700;
+    padding: 7px 12px; min-height: 38px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--qb-accent); background: var(--qb-accent-soft); color: var(--qb-ink);
+  }
+  .qb-num { font-size: 12.5px; color: var(--qb-soft); margin: 0 0 4px; }
+  .qb-ask { font-size: 13.5px; font-weight: 700; color: var(--qb-accent); margin: 0 0 6px; }
+  .qb-text { font-size: var(--qb-text-size, 16.5px); line-height: 1.6; margin: 0 0 14px; }
+  .qb-blank {
+    display: inline-block; min-width: 60px; padding: 0 3px; text-align: center;
+    border-bottom: 2.5px dashed var(--qb-soft); color: var(--qb-soft);
+  }
+  .qb-blank.qb-filled { border-bottom-style: solid; border-bottom-color: var(--qb-accent); color: var(--qb-accent); font-weight: 700; }
+  .qb-blank.qb-none { font-style: italic; font-weight: 400; }
+  .qb-opts { display: flex; flex-direction: column; gap: 9px; }
+  .qb-opts.qb-row { display: grid; grid-template-columns: repeat(var(--qb-cols), minmax(0, 1fr)); }
+  .qb-opt {
+    font: inherit; font-size: var(--qb-opt-size, 15.5px); line-height: 1.45; text-align: left; color: var(--qb-ink);
+    padding: 11px 14px; min-height: var(--qb-tap, 46px); border-radius: var(--qb-radius-opt);
+    border: 2px solid var(--qb-rule); background: var(--qb-page); cursor: pointer;
+  }
+  .qb-row .qb-opt { text-align: center; font-weight: 600; padding-left: 6px; padding-right: 6px; }
+  .qb-opt:not(:disabled):hover { border-color: var(--qb-accent); }
+  .qb-opt:disabled, .qb-part:disabled { cursor: default; }
+  .qb-letter { font-family: var(--qb-font); font-weight: var(--qb-font-weight); margin-right: 10px; color: var(--qb-accent); }
+  .qb-note { font-size: 12.5px; font-weight: 400; color: var(--qb-soft); }
+  .qb-punct { font-size: 22px; line-height: 0; font-weight: 700; }
+  .qb-spot { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 0 0 4px; }
+  .qb-part {
+    font: inherit; font-size: var(--qb-opt-size, 16px); line-height: 1.35; text-align: left; color: var(--qb-ink); cursor: pointer;
+    background: var(--qb-accent-soft); border: none; border-bottom: 3px dashed var(--qb-accent);
+    border-radius: 4px 4px 0 0; padding: 7px 9px; min-height: 40px;
+  }
+  .qb-opt.qb-correct, .qb-opt.qb-reveal { background: var(--qb-right-soft); border-color: var(--qb-right); }
+  .qb-opt.qb-incorrect { background: var(--qb-wrong-soft); border-color: var(--qb-wrong); }
+  .qb-part.qb-correct, .qb-part.qb-reveal { background: var(--qb-right-soft); border-bottom: 3px solid var(--qb-right); }
+  .qb-part.qb-incorrect { background: var(--qb-wrong-soft); border-bottom: 3px solid var(--qb-wrong); }
+  .qb-feedback { display: none; margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--qb-rule); font-size: 14px; line-height: 1.55; }
+  .qb-feedback.qb-show { display: block; }
+  .qb-verdict { display: block; font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 18px; margin-bottom: 2px; }
+  .qb-fb-ok .qb-verdict { color: var(--qb-right); }
+  .qb-fb-no .qb-verdict { color: var(--qb-wrong); }
+  .qb-summary {
+    background: var(--qb-card); color: var(--qb-ink); border: 3px solid var(--qb-accent);
+    border-radius: var(--qb-radius); padding: 18px 20px; margin-top: 8px;
+  }
+  .qb-summary h3 { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 30px; line-height: 1.1; margin: 0 0 6px; color: var(--qb-accent); }
+  .qb-summary p { margin: 0 0 10px; line-height: 1.55; }
+  .qb-sum-label { font-weight: 700; margin-top: 14px !important; }
+  .qb-areas { list-style: none; margin: 0 0 12px; padding: 0; }
+  .qb-areas li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--qb-rule); }
+  .qb-areas a { color: var(--qb-ink); font-weight: 600; }
+  .qb-areas span { color: var(--qb-wrong); font-weight: 700; white-space: nowrap; }
+  .qb-meta { font-size: 13px; color: var(--qb-soft); }
+  .qb-go {
+    font: inherit; font-weight: 700; font-size: 16px; width: 100%; min-height: 50px; margin-top: 4px; cursor: pointer;
+    border: none; border-radius: var(--qb-radius); background: var(--qb-accent); color: var(--qb-on-accent);
+  }
+
+  /* Theme the quiz engine through these tokens only. */
+  :root {
+    --qb-page: var(--bg);
+    --qb-card: var(--surface);
+    --qb-ink: var(--ink);
+    --qb-soft: var(--ink-soft);
+    --qb-accent: var(--far);
+    --qb-accent-soft: var(--far-soft);
+    --qb-on-accent: #FFFFFF;
+    --qb-right: var(--right);
+    --qb-right-soft: var(--right-soft);
+    --qb-wrong: var(--wrong);
+    --qb-wrong-soft: var(--wrong-soft);
+    --qb-rule: var(--rule);
+    --qb-bar: var(--ink);
+    --qb-bar-ink: var(--bg);
+    --qb-font: var(--font-display);
+    --qb-font-weight: 400;
+    --qb-radius: 10px;
+    --qb-radius-opt: 8px;
+    --qb-card-border: 1px solid var(--rule);
+    --qb-card-shadow: none;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --qb-on-accent: #0E2226; } }
+  :root[data-theme="dark"] { --qb-on-accent: #0E2226; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index.html#upper">← Back to the shelf</a><span class="book-ref">Lesson 21 · Book 3B + 3C (with 2F + 2G)</span>
+
+  <!-- 1. HERO -->
+  <header class="hero">
+    <h1>The Detective's <span>Notebook</span></h1>
+    <p class="lead">A detective does two things all day. She <b>marks the evidence</b>: <i>this</i> footprint here, <i>those</i> fingerprints over there. And she <b>questions the witnesses</b>: <i>Who</i> was there? <i>Where</i> did it happen? <i>Whose</i> bag is this? Those are the two word families in this lesson: <b>demonstratives</b> (this, that, these, those) and <b>interrogatives</b> (question words).</p>
+    <p class="lead" style="font-size:16px">🕵️ is you. Evidence in the <b class="nr">HERE</b> zone is near you; evidence in the <b class="fr">THERE</b> zone is far away. Count the items too!</p>
+    <div class="file" style="margin-top:30px"><span class="tab">CASE FILE</span>
+    <div class="desk" aria-live="polite">
+      <div class="d-top"><span>Clue <span id="dNo">1</span></span><span id="dCount"></span></div>
+      <div class="scene" id="dScene" aria-hidden="true"></div>
+      <p class="d-line" id="dLine"></p>
+      <div class="d-opts" id="dOpts"></div>
+      <p class="d-msg" id="dMsg"></p>
+      <div class="d-foot"><span class="d-count">Near or far? One or many? What does the witness tell you?</span><button class="next" type="button" id="dNext">Next clue →</button></div>
+    </div></div>
+  </header>
+
+  <!-- 2. THE RULE -->
+  <section id="rule">
+    <h2>Here or there? One or many?</h2>
+    <p class="sub">Two questions pick the right demonstrative every time. This is the table from your book.</p>
+    <div class="file" id="grid"><span class="tab">EVIDENCE TAGS</span><div class="card">
+      <div class="grid4">
+        <div></div><div class="h hn">NEAR (here)</div><div class="h hf">FAR (there)</div>
+        <div class="rh">One<br><span class="why">singular</span></div><div class="n">this</div><div class="f">that</div>
+        <div class="rh">Many<br><span class="why">plural</span></div><div class="n">these</div><div class="f">those</div>
+      </div>
+      <p style="margin-top:12px"><span class="nr">This</span> room is the Science laboratory. <span class="fr">That</span> room over there is the computer lab.</p>
+      <p><span class="nr">These</span> dresses are as pretty as <span class="fr">those</span> dresses that we saw in the other shop.</p>
+    </div></div>
+
+    <div class="file" id="detpro" style="margin-top:34px"><span class="tab">SAME WORD, TWO JOBS</span><div class="card">
+      <h3>Is there a noun right after it?</h3>
+      <div class="two">
+        <div><p><span class="stamp nr">DETERMINER</span></p>
+          <p>A noun follows it. Also called a <b>demonstrative adjective</b>.</p>
+          <p class="ex"><span class="nr">This</span> <u>room</u> is the Science lab.</p>
+          <p class="ex">Look at <span class="fr">those</span> <u>fields</u>!</p>
+          <p class="ex">I gave <span class="nr">this</span> <u>necklace</u> to Mary.</p></div>
+        <div><p><span class="stamp fr">PRONOUN</span></p>
+          <p>It stands alone and replaces the noun.</p>
+          <p class="ex"><span class="nr">This</span> is my room.</p>
+          <p class="ex">Have you watched all <span class="fr">those</span>?</p>
+          <p class="ex"><span class="nr">These</span> are brinjals and <span class="fr">that</span> is a cucumber.</p></div>
+      </div>
+      <p class="why">Who, why, when, where and how never take a noun after them, so they are always pronouns.</p>
+    </div></div>
+  </section>
+
+  <!-- 3. TRAPS -->
+  <section id="traps">
+    <h2>Three false leads</h2>
+    <p class="sub">The mistakes that most often slip past in editing.</p>
+    <div class="stack">
+      <div class="file" id="number"><span class="tab">TRAP 1</span><div class="card"><h3>The word must match the number</h3>
+        <p><span class="bad">these pencil</span> → <span class="good">this pencil</span> · <span class="bad">that boys</span> → <span class="good">those boys</span></p>
+        <p><span class="bad">these kind of shoes</span> → <span class="good">this kind of shoes</span> or <span class="good">these kinds of shoes</span></p>
+        <p><span class="bad">Those is the boys.</span> → <span class="good">Those are the boys.</span></p>
+        <p class="why"><b>Kind</b> and <b>type</b> are singular, so they take <i>this / that</i>. The verb agrees too: <i>this is, these are</i>.</p>
+      </div></div>
+      <div class="file" id="whichof"><span class="tab">TRAP 2</span><div class="card"><h3>Which of + plural noun + singular verb</h3>
+        <p>Which <b>of</b> these <u>pictures</u> <b>is</b> painted by you?</p>
+        <p>Which <b>of</b> the <u>twins</u> <b>is</b> going for piano lessons later?</p>
+        <p><span class="bad">Which of the twins are going?</span> → <span class="good">Which of the twins is going?</span></p>
+        <p><span class="bad">Which of these bag</span> → <span class="good">Which of these bags</span> · <span class="bad">Who of the two boys</span> → <span class="good">Which of the two boys</span></p>
+        <p class="why">You are asking about <b>one</b> from the group, so the verb is singular. The noun after <i>of</i> is plural because it names the whole group.</p>
+      </div></div>
+      <div class="file" id="whose"><span class="tab">TRAP 3</span><div class="card"><h3>Who, whose or who's?</h3>
+        <p><span class="qw">Who</span> asks about a person: <i>Who is that girl?</i></p>
+        <p><span class="qw">Whose</span> asks about the owner: <i>Whose water bottle is this?</i></p>
+        <p><span class="qw">Who's</span> is short for <b>who is</b>: <i>Who's coming to the party?</i></p>
+        <p><span class="bad">Who bag is this?</span> → <span class="good">Whose bag is this?</span> · <span class="bad">Whose going?</span> → <span class="good">Who's going?</span></p>
+        <p class="why"><b>Test:</b> can you say "who is" instead? Then write <i>who's</i>. If not, and it's about an owner, write <i>whose</i>.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 4. CASES -->
+  <section id="cases">
+    <h2>The witness questions</h2>
+    <p class="sub">We use interrogative pronouns to begin questions. Each one asks for a different kind of information. This is your book's table.</p>
+    <div class="file" id="qword"><span class="tab">INTERVIEW SHEET</span><div class="card"><div class="tbl">
+      <table>
+        <tr><th>Word</th><th>Asks about</th><th>Example</th></tr>
+        <tr><td>What</td><td>something in general</td><td>What is your favourite food?</td></tr>
+        <tr><td>Why</td><td>a reason or an explanation</td><td>Why are the lights on?</td></tr>
+        <tr><td>Which</td><td>a person or thing from among a group</td><td>Which of these watches is yours?</td></tr>
+        <tr><td>Who</td><td>a person or people</td><td>Who is going to the library tomorrow?</td></tr>
+        <tr><td>When</td><td>time</td><td>When will you finish your assignment?</td></tr>
+        <tr><td>Whose</td><td>the owner(s) of something</td><td>Whose belongings are these?</td></tr>
+        <tr><td>Where</td><td>the location of a place</td><td>Where can I find you later?</td></tr>
+        <tr><td>How</td><td>the way to do something</td><td>How did you build the cabinet without any help?</td></tr>
+      </table>
+    </div></div></div>
+
+    <div class="file" id="qdet" style="margin-top:34px"><span class="tab">QUESTION + NOUN</span><div class="card">
+      <h3>Which, what and whose can come before a noun</h3>
+      <p>Then they are <b>interrogative determiners</b> (also called <b>interrogative adjectives</b>). They ask about that noun.</p>
+      <p class="ex"><span class="qw">Which</span> <u>dressing table</u> do you prefer?</p>
+      <p class="ex"><span class="qw">What</span> <u>time</u> does the movie start?</p>
+      <p class="ex"><span class="qw">Whose</span> <u>idea</u> is it to play in the kitchen?</p>
+      <p class="ex"><span class="qw">Which</span> <u>countries</u> have you visited?</p>
+      <p class="why"><b>Who</b> never comes before a noun: <span class="bad">Who school won?</span> → <span class="good">Which school won?</span> · <span class="bad">Who umbrella?</span> → <span class="good">Whose umbrella?</span></p>
+    </div></div>
+  </section>
+
+  <!-- 5. SPECIAL CASES -->
+  <section id="specials">
+    <h2>Detective's tips</h2>
+    <p class="sub">The quiz checks these too.</p>
+    <div class="two">
+      <div class="file"><span class="tab">TIP 1</span><div class="card"><h3>Read the clue words</h3>
+        <p>The sentence usually tells you near or far.</p>
+        <p><b class="nr">Near:</b> holding it, wearing it, next to me, in my basket, right here.</p>
+        <p><b class="fr">Far:</b> over there, across the room, on the far wall, at the back, further in.</p>
+      </div></div>
+      <div class="file"><span class="tab">TIP 2</span><div class="card"><h3>Let the answer pick the question</h3>
+        <p>If you know the answer, you know the question word.</p>
+        <p>"At 3 p.m." → <span class="qw">When</span> · "At the hawker centre." → <span class="qw">Where</span> · "I took a taxi." → <span class="qw">How</span> · "Because it rained." → <span class="qw">Why</span></p>
+        <p class="why">Choosing from a small group (red or blue? bus 36 or 858?) → <span class="qw">which</span>.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 6. PRACTICE -->
+  <section id="practice">
+    <h2>Crack the case</h2>
+    <p class="sub">Each attempt draws <span id="qbDraw">20</span> questions from a bank of <span id="qbBank">118</span>, so every try is different. Finish them all to see which clues to look at again.</p>
+    <div class="qb" id="qb">
+      <div class="qb-bar">
+        <div><div class="qb-label">Your score</div><div class="qb-score" id="qbScore">0 / 20</div><div class="qb-progress" id="qbProgress">0 of 20 answered</div></div>
+        <button class="qb-new" id="qbNew" type="button">New quiz</button>
+      </div>
+      <div class="qb-list" id="qbList"></div>
+      <div class="qb-summary" id="qbSummary" hidden></div>
+    </div>
+  </section>
+
+  <!-- 7. PIN THIS UP -->
+  <section class="summary">
+    <h2>Pin This Up</h2>
+    <div class="file"><span class="tab">CASE CLOSED</span><div class="card">
+      <ul>
+        <li><b class="nr">this</b> (one, near) · <b class="nr">these</b> (many, near) · <b class="fr">that</b> (one, far) · <b class="fr">those</b> (many, far)</li>
+        <li>Noun right after it → <b>determiner</b> (<i>this room</i>). Standing alone → <b>pronoun</b> (<i>This is my room</i>).</li>
+        <li><b>this kind</b>, <b>these kinds</b>. <b>This is</b>, <b>these are</b>.</li>
+        <li><b>Which of</b> the twins <b>is</b>… (plural noun, singular verb)</li>
+        <li><b>who</b> = person · <b>whose</b> = owner · <b>who's</b> = who is</li>
+        <li>What · Why · Which · Who · When · Whose · Where · How: let the answer pick the word.</li>
+      </ul>
+      <p class="chant">Here or there? One or more?<br>Ask the witness what it's for!</p>
+    </div></div>
+  </section>
+
+  <footer>My Grammar Shelf · Lesson 21 · Book 3B + 3C (with 2F + 2G)</footer>
+</div>
+
+<script>
+(function () {
+  /* ---------- Hero: the detective's desk ---------- */
+  const CLUES = [
+    { ev: '🍰', at: 'near', a: '', b: 'cake on my plate looks delicious.', o: ['This', 'That', 'These', 'Those'], m: 'One cake, right in front of you: <b>this</b>.' },
+    { ev: '🦶🦶🦶', at: 'far', a: 'Look at', b: 'footprints by the gate!', o: ['those', 'these', 'this', 'that'], m: 'Many footprints, far away: <b>those</b>.' },
+    { ev: '🔑', at: 'far', a: 'Is', b: 'key on the far shelf yours?', o: ['that', 'this', 'those', 'these'], m: 'One key, far away: <b>that</b>.' },
+    { ev: '🧤🧤', at: 'near', a: '', b: 'gloves in my hand are wet.', o: ['These', 'Those', 'This', 'That'], m: 'Many gloves, in your hand: <b>these</b>.' },
+    { ev: '📱', at: 'near', a: '', b: 'is the phone that was missing!', o: ['This', 'These', 'That', 'Those'], m: 'One phone you are holding: <b>this</b>. No noun right after it, so here it is a pronoun.' },
+    { ev: '🚲🚲🚲', at: 'far', a: '', b: 'are the bicycles we saw yesterday.', o: ['Those', 'These', 'That', 'This'], m: 'Many bicycles, far away: <b>those</b>. It stands alone, so it is a pronoun.' },
+    { wit: '"Mr Tan, the caretaker."', a: '', b: 'found the wallet?', o: ['Who', 'Whose', 'What', 'Where'], m: 'The answer is a person: <b>who</b>.' },
+    { wit: '"Behind the canteen."', a: '', b: 'did you find it?', o: ['Where', 'When', 'Why', 'How'], m: 'The answer is a place: <b>where</b>.' },
+    { wit: '"It belongs to Priya."', a: '', b: 'wallet is it?', o: ['Whose', 'Who', "Who's", 'Which'], m: 'The answer is an owner: <b>whose</b>.' },
+    { wit: '"Because she was late for training."', a: '', b: 'did Priya leave it behind?', o: ['Why', 'How', 'When', 'Who'], m: 'The answer is a reason: <b>why</b>. Case closed!' }
+  ];
+  let ci = 0;
+  const scene = document.getElementById('dScene'), line = document.getElementById('dLine'), opts = document.getElementById('dOpts'), msg = document.getElementById('dMsg');
+  const no = document.getElementById('dNo'), cnt = document.getElementById('dCount');
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  function show() {
+    const C = CLUES[ci];
+    no.textContent = ci + 1; cnt.textContent = (ci + 1) + ' of ' + CLUES.length;
+    scene.innerHTML = '<span class="me">🕵️</span>' + (C.wit
+      ? '<span class="wit">Witness: ' + esc(C.wit) + '</span>'
+      : '<span class="zone zn">here</span><span class="zone zf">there</span><span class="ev ' + C.at + '">' + C.ev + '</span>');
+    line.innerHTML = (C.a ? esc(C.a) + ' ' : '') + '<span class="gap" id="dGap">?</span> ' + esc(C.b);
+    msg.textContent = C.wit ? 'What kind of answer did the witness give?' : 'Near or far? One or many?';
+    opts.innerHTML = '';
+    shuffle(C.o).forEach(o => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'dbtn'; b.textContent = o;
+      b.addEventListener('click', () => {
+        if (o === C.o[0]) { b.classList.add('ok'); opts.querySelectorAll('button').forEach(x => x.disabled = true); const g = document.getElementById('dGap'); g.textContent = o; g.classList.add('ok'); msg.innerHTML = '<b>Good detective work.</b> ' + C.m; }
+        else { b.disabled = true; msg.innerHTML = C.wit ? '<b>Wrong lead.</b> Is the answer a person, a place, a time, a reason, a way or an owner?' : '<b>Wrong lead.</b> Check the zone (here or there) and count the items (one or many).'; }
+      });
+      opts.appendChild(b);
+    });
+  }
+  document.getElementById('dNext').addEventListener('click', () => { ci = (ci + 1) % CLUES.length; show(); });
+  show();
+
+  { /* qb-start: quiz engine in its own scope, so its names can't clash with the lesson's */
+  /* ================= QUIZ: question bank (118 questions) ================= */
+  const LESSON_KEY = "shelf-l21";
+  const QB_TEXT = {"ask": {"check": "Is this correct?", "pick": "Pick the correct answer.", "fill": "Which word fills the gap?", "spot": "Tap the part with the mistake."}, "yn": ["Needs fixing", "Correct"], "summary": {"review": "Clues to look at again"}};
+  const TAGS = {
+    near: { label: "Near or far: this/these or that/those", href: '#grid' },
+    number: { label: "Trap 1: one or many (this kind, these are)", href: '#number' },
+    detpro: { label: "Determiner or pronoun? (noun after it?)", href: '#detpro' },
+    qword: { label: "Question words: what, why, who, when, where, how", href: '#qword' },
+    qdet: { label: "Which, what, whose + noun", href: '#qdet' },
+    whichof: { label: "Trap 2: which of + plural noun + singular verb", href: '#whichof' },
+    whose: { label: "Trap 3: who, whose or who's", href: '#whose' },
+  };
+  const BANK = [
+    {"id": "n01", "t": "fill", "d": 1, "tag": "near", "q": "Look at ___ sunflowers right outside my window!", "o": ["these", "those"], "why": "Right outside my window = near, and sunflowers is plural: these."},
+    {"id": "n02", "t": "fill", "d": 1, "tag": "near", "q": "Look at ___ fields far away on the hill!", "o": ["those", "these"], "why": "Far away + plural: those."},
+    {"id": "n03", "t": "fill", "d": 1, "tag": "near", "q": "___ room is the Science lab. That room over there is the computer lab.", "o": ["This", "That"], "why": "The room we are in (near) + singular: this."},
+    {"id": "n04", "t": "fill", "d": 1, "tag": "near", "q": "“How much does ___ cost?” she asked, holding up a mango.", "o": ["this", "that"], "why": "Holding it in her hand = near: this."},
+    {"id": "n05", "t": "fill", "d": 2, "tag": "near", "q": "Weiling gazed at the kites high above Marina Barrage. “___ are beautiful!” she said.", "o": ["Those", "These"], "why": "High above, far away, and kites is plural: those."},
+    {"id": "n06", "t": "fill", "d": 2, "tag": "near", "q": "Siti put on the bracelet her grandmother gave her. “___ is lovely!”", "o": ["This", "That"], "why": "She is wearing it (near), and it is one bracelet: this."},
+    {"id": "n07", "t": "fill", "d": 2, "tag": "near", "q": "Arjun looked at the poster on the far wall. “Where did you buy ___?”", "o": ["that", "this"], "why": "On the far wall = far, one poster: that."},
+    {"id": "n08", "t": "fill", "d": 2, "tag": "near", "q": "“These are kueh lapis, but what are ___ on the tray over there?”", "o": ["those", "these"], "why": "Over there + plural: those."},
+    {"id": "n09", "t": "fill", "d": 3, "tag": "near", "q": "Look at ___ lanterns floating across the river!", "o": ["those", "these"], "why": "Across the river = far, and lanterns is plural: those."},
+    {"id": "n10", "t": "fill", "d": 3, "tag": "near", "q": "I prefer ___ blue sofa at the back of the shop.", "o": ["that", "this"], "why": "At the back of the shop = far, one sofa: that."},
+    {"id": "n11", "t": "check", "d": 1, "tag": "near", "q": "This is my room and that is my DVD collection across the room.", "a": 1, "why": "My room (where we are) = this; the far collection = that."},
+    {"id": "n12", "t": "check", "d": 2, "tag": "near", "q": "These shoes over there in the shop window look comfortable.", "a": 0, "why": "Over there = far: those shoes."},
+    {"id": "n13", "t": "spot", "d": 3, "tag": "near", "parts": ["“These", "are the boys who broke the window,”", "said Mr Lim,", "looking across the field."], "a": 0, "why": "Across the field = far, and boys is plural: Those are the boys."},
+    {"id": "n14", "t": "pick", "d": 3, "tag": "near", "ask": "Pick the correct sentence.", "o": ["These are brinjals in my basket, and that is a cucumber on the far shelf.", "Those are brinjals in my basket, and this is a cucumber on the far shelf.", "These are brinjals in my basket, and this is a cucumber on the far shelf."], "why": "In my basket = near (these); on the far shelf = far (that)."},
+    {"id": "m01", "t": "fill", "d": 1, "tag": "number", "q": "___ dresses are as pretty as those dresses in the other shop.", "o": ["These", "This"], "why": "Dresses is plural: these."},
+    {"id": "m02", "t": "fill", "d": 1, "tag": "number", "q": "I gave ___ necklace to Mary as a farewell gift.", "o": ["this", "these"], "why": "Necklace is singular: this."},
+    {"id": "m03", "t": "fill", "d": 1, "tag": "number", "q": "Could we go into ___ shop, please?", "o": ["that", "those"], "why": "Shop is singular: that."},
+    {"id": "m04", "t": "fill", "d": 2, "tag": "number", "q": "What do you think of ___ two rectangular dining tables?", "o": ["those", "that"], "why": "Two tables = plural: those."},
+    {"id": "m05", "t": "fill", "d": 2, "tag": "number", "q": "These books on the table ___ for sale.", "o": ["are", "is"], "why": "These books is plural, so the verb is are."},
+    {"id": "m06", "t": "fill", "d": 2, "tag": "number", "q": "That ___ my bag. Please pass it to me.", "o": ["is", "are"], "why": "That is singular, so is."},
+    {"id": "m07", "t": "fill", "d": 3, "tag": "number", "q": "I love ___ kind of music.", "o": ["this", "these"], "why": "Kind is singular: this kind."},
+    {"id": "m08", "t": "fill", "d": 3, "tag": "number", "q": "___ kinds of fruit are grown in Malaysia.", "o": ["These", "This"], "why": "Kinds is plural: these kinds."},
+    {"id": "m09", "t": "check", "d": 1, "tag": "number", "q": "Those flowers in the garden are blooming.", "a": 1, "why": "Flowers is plural: those."},
+    {"id": "m10", "t": "check", "d": 2, "tag": "number", "q": "These pencil is blunt.", "a": 0, "why": "Pencil is singular: this pencil."},
+    {"id": "m11", "t": "check", "d": 2, "tag": "number", "q": "That boys over there are my cousins.", "a": 0, "why": "Boys is plural: those boys."},
+    {"id": "m12", "t": "spot", "d": 3, "tag": "number", "parts": ["I don't like", "these type", "of shoes", "at all."], "a": 1, "why": "Type is singular: this type, or these types."},
+    {"id": "m13", "t": "spot", "d": 3, "tag": "number", "parts": ["Those", "is the boys", "who were punished", "yesterday."], "a": 1, "why": "Those is plural: those are the boys."},
+    {"id": "m14", "t": "pick", "d": 3, "tag": "number", "ask": "Pick the correct sentence.", "o": ["This kind of bag is popular.", "These kind of bag is popular.", "This kinds of bag is popular."], "why": "Kind is singular, so this kind … is."},
+    {"id": "d01", "t": "fill", "d": 1, "tag": "detpro", "q": "In “This is my room”, “this” is a ___.", "o": ["pronoun", "determiner"], "why": "It stands alone, with no noun after it: a demonstrative pronoun."},
+    {"id": "d02", "t": "fill", "d": 1, "tag": "detpro", "q": "In “This room is the Science lab”, “this” is a ___.", "o": ["determiner", "pronoun"], "why": "It comes before the noun room: a demonstrative determiner."},
+    {"id": "d03", "t": "fill", "d": 2, "tag": "detpro", "q": "In “Have you watched all those?”, “those” is a ___.", "o": ["pronoun", "determiner"], "why": "No noun follows it, so it stands in for the DVDs: a pronoun."},
+    {"id": "d04", "t": "fill", "d": 2, "tag": "detpro", "q": "In “These books on the table are for sale”, “these” is a ___.", "o": ["determiner", "pronoun"], "why": "It comes before the noun books: a determiner."},
+    {"id": "d06", "t": "fill", "d": 3, "tag": "detpro", "q": "In “Who is asking for help?”, “who” is a ___.", "o": ["pronoun", "determiner"], "why": "It stands alone, with no noun after it: an interrogative pronoun."},
+    {"id": "d07", "t": "check", "d": 1, "tag": "detpro", "q": "In “That is a cucumber”, “that” is a demonstrative pronoun.", "a": 1, "why": "It stands alone, so it is a pronoun."},
+    {"id": "d08", "t": "check", "d": 2, "tag": "detpro", "q": "In “Those fields are lovely”, “those” is a demonstrative pronoun.", "a": 0, "why": "It comes before the noun fields, so it is a determiner (adjective)."},
+    {"id": "d09", "t": "check", "d": 2, "tag": "detpro", "q": "Demonstrative determiners are also called demonstrative adjectives.", "a": 1, "why": "Your book gives both names."},
+    {"id": "d11", "t": "pick", "d": 3, "tag": "detpro", "ask": "In which sentence is “that” a PRONOUN?", "o": ["That is my DVD collection.", "That room is the computer lab.", "I prefer that round table."], "why": "Only in the first does “that” stand alone."},
+    {"id": "d12", "t": "pick", "d": 3, "tag": "detpro", "ask": "In which sentence is “these” a DETERMINER?", "o": ["These dresses are pretty.", "These are brinjals.", "I'll take these."], "why": "Only in the first is it followed by a noun."},
+    {"id": "q01", "t": "fill", "d": 1, "tag": "qdet", "q": "___ socks are those? They are smelly!", "o": ["Whose", "Who", "Which"], "why": "Asking about the owner of the socks: whose."},
+    {"id": "q02", "t": "fill", "d": 1, "tag": "qdet", "q": "___ type of fish is this?", "o": ["What", "Who", "Whose"], "why": "Asking about the kind of thing: what type."},
+    {"id": "q03", "t": "fill", "d": 1, "tag": "qdet", "q": "___ idea was it to play in the kitchen?", "o": ["Whose", "Who", "Where"], "why": "Asking which person the idea belonged to: whose idea."},
+    {"id": "q04", "t": "fill", "d": 2, "tag": "qdet", "q": "___ time does the movie start?", "o": ["What", "Who", "Whose"], "why": "Asking about a thing (the time): what time."},
+    {"id": "q05", "t": "fill", "d": 2, "tag": "qdet", "q": "___ belongings are these? Please put them away.", "o": ["Whose", "Who", "Why"], "why": "Asking about the owners: whose."},
+    {"id": "q06", "t": "fill", "d": 2, "tag": "qdet", "q": "___ countries have you visited?", "o": ["Which", "Who", "Whose"], "why": "Asking which ones from the countries of the world: which countries."},
+    {"id": "q07", "t": "check", "d": 1, "tag": "qdet", "q": "Whose name is mentioned in the article?", "a": 1, "why": "Whose + noun asks about the owner of the name."},
+    {"id": "q08", "t": "check", "d": 2, "tag": "qdet", "q": "Who bag is this?", "a": 0, "why": "Asking about the owner needs whose: Whose bag is this?"},
+    {"id": "q09", "t": "spot", "d": 2, "tag": "qdet", "parts": ["Who", "jacket", "is lying", "on the floor?"], "a": 0, "why": "Asking about the owner: Whose jacket."},
+    {"id": "q10", "t": "spot", "d": 3, "tag": "qdet", "parts": ["Where", "type of music", "do you", "enjoy most?"], "a": 0, "why": "Asking about a kind of thing: What type of music."},
+    {"id": "q11", "t": "pick", "d": 3, "tag": "qdet", "ask": "Pick the correct sentence.", "o": ["Whose umbrella is this?", "Who umbrella is this?", "Who's umbrella is this?"], "why": "Asking about the owner: whose, not who or who's."},
+    {"id": "q12", "t": "fill", "d": 3, "tag": "qdet", "q": "___ colour do you like best: red, blue or green?", "o": ["Which", "Who", "Whose"], "why": "A choice from a small group: which colour."},
+    {"id": "w01", "t": "fill", "d": 1, "tag": "whichof", "q": "___ of the two boys can swim competitively?", "o": ["Which", "Who", "What"], "why": "Which is used with of before a plural noun."},
+    {"id": "w02", "t": "fill", "d": 1, "tag": "whichof", "q": "Which of the twins ___ going for piano lessons later?", "o": ["is", "are"], "why": "After “Which of + plural noun”, the verb is singular."},
+    {"id": "w03", "t": "fill", "d": 2, "tag": "whichof", "q": "Which of these pictures ___ painted by you?", "o": ["was", "were"], "why": "Which of + plural noun takes a singular verb."},
+    {"id": "w04", "t": "fill", "d": 2, "tag": "whichof", "q": "Which of these watches ___ yours?", "o": ["is", "are"], "why": "Which of + plural noun takes a singular verb."},
+    {"id": "w05", "t": "fill", "d": 2, "tag": "whichof", "q": "Which of the ___ will be premiering first?", "o": ["movies", "movie"], "why": "Which of is followed by a plural noun."},
+    {"id": "w06", "t": "check", "d": 1, "tag": "whichof", "q": "Which of the cakes is yours?", "a": 1, "why": "Which of + plural noun + singular verb."},
+    {"id": "w07", "t": "check", "d": 2, "tag": "whichof", "q": "Which of the girls are the captain?", "a": 0, "why": "Which of + plural noun takes a singular verb: is the captain."},
+    {"id": "w08", "t": "spot", "d": 3, "tag": "whichof", "parts": ["Which", "of the puppies", "have", "the spotted tail?"], "a": 2, "why": "Which of + plural noun takes a singular verb: has."},
+    {"id": "w09", "t": "check", "d": 3, "tag": "whichof", "q": "Who of the two boys is taller?", "a": 0, "why": "Use which with of: Which of the two boys is taller?"},
+    {"id": "w10", "t": "pick", "d": 3, "tag": "whichof", "ask": "Pick the correct sentence.", "o": ["Which of these routes is the fastest?", "Which of these route is the fastest?", "Which of these routes are the fastest?"], "why": "Plural noun after of, singular verb after it."},
+    {"id": "p01", "t": "fill", "d": 1, "tag": "qword", "q": "___ is your favourite food?", "o": ["What", "Who", "Where"], "why": "Asking for something in general: what."},
+    {"id": "p02", "t": "fill", "d": 1, "tag": "qword", "q": "___ are the lights on? Nobody is in the room.", "o": ["Why", "Who", "Whose"], "why": "Asking for a reason: why."},
+    {"id": "p03", "t": "fill", "d": 1, "tag": "qword", "q": "___ is going to the library tomorrow?", "o": ["Who", "What", "Where"], "why": "Asking about a person: who."},
+    {"id": "p04", "t": "fill", "d": 1, "tag": "qword", "q": "___ will you finish your assignment?", "o": ["When", "Who", "Whose"], "why": "Asking about time: when."},
+    {"id": "p05", "t": "fill", "d": 1, "tag": "qword", "q": "___ can I find you later?", "o": ["Where", "Who", "Whose"], "why": "Asking about a place: where."},
+    {"id": "p06", "t": "fill", "d": 1, "tag": "qword", "q": "___ did you build the cabinet without any help?", "o": ["How", "Who", "Where"], "why": "Asking about the way to do something: how."},
+    {"id": "p07", "t": "fill", "d": 2, "tag": "qword", "q": "Something crashed in the kitchen! ___ was that noise?", "o": ["What", "Who", "Where"], "why": "Asking about a thing in general: what."},
+    {"id": "p08", "t": "fill", "d": 2, "tag": "qword", "q": "Grandma has fallen! ___ should I phone first?", "o": ["Who", "Where", "Why"], "why": "Asking about a person: who."},
+    {"id": "p09", "t": "fill", "d": 2, "tag": "qword", "q": "___ can I find the nearest clinic?", "o": ["Where", "Who", "Why"], "why": "Asking about a place: where."},
+    {"id": "p10", "t": "fill", "d": 2, "tag": "qword", "q": "We called the ambulance twenty minutes ago. ___ is it taking so long?", "o": ["Why", "Where", "What"], "why": "Asking for a reason: why."},
+    {"id": "p11", "t": "fill", "d": 2, "tag": "qword", "q": "___ are you going to reach the stadium in time?", "o": ["How", "What", "Who"], "why": "Asking about the way: how."},
+    {"id": "p12", "t": "check", "d": 1, "tag": "qword", "q": "When are you visiting Aunt Sara in hospital?", "a": 1, "why": "When asks about time."},
+    {"id": "p13", "t": "check", "d": 2, "tag": "qword", "q": "Who did you come back? Did you forget something?", "a": 0, "why": "Asking for a reason: Why did you come back?"},
+    {"id": "p14", "t": "spot", "d": 2, "tag": "qword", "parts": ["Where", "is the title", "of this play?", "I've forgotten."], "a": 0, "why": "Asking for a thing (the title): What is the title of this play?"},
+    {"id": "p15", "t": "spot", "d": 3, "tag": "qword", "parts": ["When", "is your favourite", "hawker dish?", "Mine is laksa."], "a": 0, "why": "Asking for a thing in general: What is your favourite hawker dish?"},
+    {"id": "p16", "t": "pick", "d": 3, "tag": "qword", "ask": "Which question asks about a PLACE?", "o": ["Where are they running off to?", "Why are they running away?", "Who are those boys?", "What has happened?"], "why": "Where asks about the location of a place."},
+    {"id": "p17", "t": "check", "d": 3, "tag": "qword", "q": "To find out the place: “How are you having your dinner?”", "a": 0, "why": "To ask about a place, use where: Where are you having your dinner?"},
+    {"id": "h01", "t": "fill", "d": 1, "tag": "whose", "q": "___ is that girl in the red dress?", "o": ["Who", "Whose", "Who's"], "why": "Asking about a person: who."},
+    {"id": "h02", "t": "fill", "d": 1, "tag": "whose", "q": "___ water bottle is this?", "o": ["Whose", "Who", "Who's"], "why": "Asking about the owner: whose."},
+    {"id": "h03", "t": "fill", "d": 2, "tag": "whose", "q": "___ coming to the party on Saturday?", "o": ["Who's", "Whose", "Who"], "why": "Who's = who is: Who is coming to the party?"},
+    {"id": "h04", "t": "fill", "d": 2, "tag": "whose", "q": "___ was the one looking for you yesterday?", "o": ["Who", "Whose", "Which"], "why": "Asking about a person: who."},
+    {"id": "h05", "t": "fill", "d": 3, "tag": "whose", "q": "I found a wallet under my desk. ___ is it?", "o": ["Whose", "Who's", "Who"], "why": "Asking about the owner: whose (is it)."},
+    {"id": "h06", "t": "fill", "d": 3, "tag": "whose", "q": "___ turn is it to clean the whiteboard?", "o": ["Whose", "Who's", "Who"], "why": "The turn belongs to someone: whose turn."},
+    {"id": "h07", "t": "check", "d": 1, "tag": "whose", "q": "Whose turn is it to read aloud?", "a": 1, "why": "Whose asks about the owner of the turn."},
+    {"id": "h08", "t": "check", "d": 2, "tag": "whose", "q": "Whose going to help me carry these chairs?", "a": 0, "why": "It means who is: Who's going to help me?"},
+    {"id": "h09", "t": "check", "d": 2, "tag": "whose", "q": "Who's that boy waving at us?", "a": 1, "why": "Who's = who is: Who is that boy?"},
+    {"id": "h10", "t": "spot", "d": 3, "tag": "whose", "parts": ["Who's", "pencil case", "is this", "on my desk?"], "a": 0, "why": "Asking about the owner: Whose pencil case."},
+    {"id": "h11", "t": "pick", "d": 3, "tag": "whose", "ask": "Pick the correct sentence.", "o": ["Who's knocking, and whose shoes are these?", "Whose knocking, and who's shoes are these?", "Who's knocking, and who's shoes are these?"], "why": "Who's = who is (knocking); whose = belonging to whom (shoes)."},
+    {"id": "h12", "t": "check", "d": 3, "tag": "whose", "q": "Who are those boys, and what has happened?", "a": 1, "why": "Who asks about people; what asks about a thing in general."},
+    {"id": "w11", "t": "fill", "d": 1, "tag": "whichof", "q": "___ of these watches is yours?", "o": ["Which", "Who", "What"], "why": "Which is used with of before a plural noun."},
+    {"id": "w12", "t": "fill", "d": 2, "tag": "whichof", "q": "Which of your friends ___ coming to the sleepover?", "o": ["is", "are"], "why": "Which of + plural noun takes a singular verb."},
+    {"id": "w13", "t": "check", "d": 2, "tag": "whichof", "q": "Which of the stalls sell the best chicken rice?", "a": 0, "why": "Which of + plural noun takes a singular verb: sells."},
+    {"id": "w14", "t": "pick", "d": 3, "tag": "whichof", "ask": "Pick the correct sentence.", "o": ["Which of the twins has longer hair?", "Who of the twins has longer hair?", "Which of the twin has longer hair?"], "why": "Which (not who) of + plural noun (twins)."},
+    {"id": "w15", "t": "fill", "d": 3, "tag": "whichof", "q": "Which of the cupcakes ___ the cream filling?", "o": ["has", "have"], "why": "Which of + plural noun takes a singular verb."},
+    {"id": "w16", "t": "spot", "d": 2, "tag": "whichof", "parts": ["Which", "of these bag", "is", "yours?"], "a": 1, "why": "Which of is followed by a plural noun: these bags."},
+    {"id": "w17", "t": "check", "d": 1, "tag": "whichof", "q": "Which of the twins is going for piano lessons?", "a": 1, "why": "Which of + plural noun + singular verb."},
+    {"id": "q13", "t": "fill", "d": 1, "tag": "qdet", "q": "___ seat is this? There's a bag on it.", "o": ["Whose", "Who", "Who's"], "why": "Asking about the owner of the seat: whose."},
+    {"id": "q14", "t": "fill", "d": 2, "tag": "qdet", "q": "___ bus goes to Changi Airport, number 36 or 858?", "o": ["Which", "Who", "Whose"], "why": "A choice between two: which bus."},
+    {"id": "q15", "t": "check", "d": 1, "tag": "qdet", "q": "Which flavour do you want: chocolate or durian?", "a": 1, "why": "A choice between two: which flavour."},
+    {"id": "q16", "t": "spot", "d": 3, "tag": "qdet", "parts": ["Who", "school", "won the", "football final?"], "a": 0, "why": "Who cannot come before a noun. Asking about one school among many: Which school."},
+    {"id": "q17", "t": "fill", "d": 3, "tag": "qdet", "q": "___ phone keeps ringing during assembly?", "o": ["Whose", "Who's", "Who"], "why": "Asking about the owner of the phone: whose."},
+    {"id": "q18", "t": "pick", "d": 2, "tag": "qdet", "ask": "Which question asks about the OWNER?", "o": ["Whose bicycle is this?", "Which bicycle is this?", "What bicycle is this?"], "why": "Whose asks about the owner."},
+    {"id": "d13", "t": "fill", "d": 2, "tag": "detpro", "q": "In “I'll take these, please”, “these” is a ___.", "o": ["pronoun", "determiner"], "why": "No noun follows it: a demonstrative pronoun."},
+    {"id": "d14", "t": "check", "d": 2, "tag": "detpro", "q": "In “Look at those fields!”, “those” stands alone as a pronoun.", "a": 0, "why": "It comes before the noun fields, so it is a determiner."},
+    {"id": "d15", "t": "check", "d": 1, "tag": "detpro", "q": "In “These are brinjals”, “these” is a pronoun.", "a": 1, "why": "It stands alone, with no noun after it."},
+    {"id": "h13", "t": "fill", "d": 2, "tag": "whose", "q": "___ the new boy in Class 6B?", "o": ["Who's", "Whose", "Who"], "why": "Who's = who is: Who is the new boy?"},
+    {"id": "h14", "t": "check", "d": 3, "tag": "whose", "q": "Who's shoes are these by the door?", "a": 0, "why": "Asking about the owner: Whose shoes."},
+    {"id": "h15", "t": "pick", "d": 3, "tag": "whose", "ask": "Pick the correct sentence.", "o": ["Who's the girl whose bag was lost?", "Whose the girl who's bag was lost?", "Who's the girl who's bag was lost?"], "why": "Who's = who is; whose = belonging to whom."},
+    {"id": "n15", "t": "fill", "d": 1, "tag": "near", "q": "Come and sit on ___ bench next to me.", "o": ["this", "that"], "why": "Next to me = near: this."},
+    {"id": "n16", "t": "fill", "d": 2, "tag": "near", "q": "Can you pass me ___ ruler on the far side of the table?", "o": ["that", "this"], "why": "On the far side = far: that."},
+    {"id": "n17", "t": "pick", "d": 2, "tag": "near", "ask": "Ah Hock is holding a durian. What does he say?", "o": ["This smells strong!", "That smells strong!", "Those smell strong!"], "why": "He is holding one durian: this."},
+    {"id": "m15", "t": "fill", "d": 2, "tag": "number", "q": "___ is my cousin Farid, and those are his friends.", "o": ["This", "These"], "why": "One person: this."},
+    {"id": "m16", "t": "check", "d": 1, "tag": "number", "q": "These are my new school shoes.", "a": 1, "why": "Shoes is plural: these are."},
+    {"id": "m17", "t": "spot", "d": 2, "tag": "number", "parts": ["That", "mangoes", "look", "ripe."], "a": 0, "why": "Mangoes is plural: Those mangoes."},
+    {"id": "p18", "t": "fill", "d": 2, "tag": "qword", "q": "“___ did the trip end?” “At 3 p.m.”", "o": ["When", "Where", "How"], "why": "The answer is a time: when."},
+    {"id": "p19", "t": "fill", "d": 3, "tag": "qword", "q": "“___ did you get here so fast?” “I took a taxi.”", "o": ["How", "Where", "Who"], "why": "The answer is the way: how."},
+    {"id": "p20", "t": "check", "d": 2, "tag": "qword", "q": "Where is your favourite subject?", "a": 0, "why": "Asking for a thing in general: What is your favourite subject?"},
+    {"id": "p21", "t": "pick", "d": 2, "tag": "qword", "ask": "Which question asks about TIME?", "o": ["When does the swimming complex open?", "Where is the swimming complex?", "Why is the swimming complex closed?"], "why": "When asks about time."},
+  ];
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson) =================
+     Needs, defined above it: LESSON_KEY, TAGS, BANK.
+     Optional: QB_BANDS = [easy, medium, tricky] questions per attempt (default 7/7/6 = 20);
+     QB_TEXT = { ask: {...}, yn: [...], right: [...], wrong: '...', speak: true, summary: {...} }.
+     Each attempt draws BAND_SIZES questions (easy, medium, tricky). The draw builds many
+     candidate quizzes and keeps the best: every tag present, 3+ of each type, balanced
+     check answers, unseen questions first. Options are shuffled; ids seen are remembered. */
+  const BAND_SIZES = (typeof QB_BANDS !== 'undefined') ? QB_BANDS : [7, 7, 6];
+  const DRAW = BAND_SIZES.reduce((a, b) => a + b, 0);
+  const TYPE_TARGET = Math.max(1, Math.min(3, Math.floor(DRAW / new Set(BANK.map(q => q.t)).size)));   // e.g. 20 Qs → 3 of each type, 10 Qs with 4 types → 2
+  const QBT = (typeof QB_TEXT !== 'undefined') ? QB_TEXT : {};
+  const ASK = Object.assign({
+    check: 'Is this sentence correct?',
+    pick:  'Pick the correct sentence.',
+    fill:  'Which choice fills the gap correctly?',
+    spot:  'Tap the part with the mistake.'
+  }, QBT.ask || {});
+  const YN = QBT.yn || ['Needs fixing', 'Correct'];
+  const RIGHT = QBT.right || ['Correct!'];
+  const WRONG = QBT.wrong || 'Not quite.';
+  const SUM = Object.assign({
+    perfect: 'A perfect run! Try another set to make sure it sticks.',
+    high: 'Strong work. Have a quick look at the areas below, then try a fresh set.',
+    mid: 'Good progress. Re-read the parts below before your next attempt.',
+    low: 'Worth another look at the lesson. Start with the areas below, then try a fresh set.',
+    review: 'Areas to review'
+  }, QBT.summary || {});
+  const CAN_SPEAK = !!QBT.speak && typeof window !== 'undefined' && !!window.speechSynthesis &&
+    typeof window.speechSynthesis.speak === 'function' && typeof SpeechSynthesisUtterance !== 'undefined';
+  function speak(text) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* no speech on this device */ }
+  }
+
+  const store = {
+    get(k, fallback) { try { const v = localStorage.getItem(LESSON_KEY + ':' + k); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+    set(k, v) { try { localStorage.setItem(LESSON_KEY + ':' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable: quiz still works */ } }
+  };
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function buildCandidate(seen) {
+    const chosen = [], tagN = {}, typeN = {};
+    let fixN = 0, okN = 0;
+    for (let band = 1; band <= 3; band++) {
+      const picks = [];
+      for (let k = 0; k < BAND_SIZES[band - 1]; k++) {
+        let best = null, bestScore = -Infinity;
+        BANK.forEach(q => {
+          if (q.d !== band || picks.includes(q)) return;
+          let s = Math.random() * 3;
+          if (!seen.has(q.id)) s += 6;
+          if (!tagN[q.tag]) s += 12;
+          s -= (typeN[q.t] || 0) * 1.2;
+          if ((typeN[q.t] || 0) < TYPE_TARGET) s += 3;   // nudge every type up to its target
+          if (q.t === 'check') { const lean = q.a === 0 ? fixN - okN : okN - fixN; if (lean >= 1) s -= 4; }
+          if (s > bestScore) { bestScore = s; best = q; }
+        });
+        if (!best) break;
+        picks.push(best);
+        tagN[best.tag] = (tagN[best.tag] || 0) + 1;
+        typeN[best.t] = (typeN[best.t] || 0) + 1;
+        if (best.t === 'check') { if (best.a === 0) fixN++; else okN++; }
+      }
+      chosen.push(...shuffle(picks));
+    }
+    return chosen;
+  }
+
+  function rateCandidate(c, seen) {
+    const tags = new Set(c.map(q => q.tag)).size;
+    const types = {};
+    c.forEach(q => types[q.t] = (types[q.t] || 0) + 1);
+    const used = [...new Set(BANK.map(q => q.t))];
+    const minType = Math.min(...used.map(t => types[t] || 0));
+    const checks = c.filter(q => q.t === 'check');
+    const lean = Math.abs(checks.filter(q => q.a === 0).length * 2 - checks.length);
+    return (tags === Object.keys(TAGS).length ? 10000 : tags * 500)
+         + (c.length === DRAW ? 5000 : 0)
+         + Math.min(minType, TYPE_TARGET) * 300
+         + (lean <= 2 ? 200 : 0)
+         + c.filter(q => !seen.has(q.id)).length * 10;
+  }
+
+  function drawQuiz() {
+    let seen = new Set(store.get('seen', []));
+    if (BANK.length - seen.size < DRAW) seen = new Set(store.get('last', []));   // new cycle, but skip the last attempt
+    let chosen = null, bestRate = -1;
+    for (let tries = 0; tries < 200; tries++) {
+      const c = buildCandidate(seen), r = rateCandidate(c, seen);
+      if (r > bestRate) { bestRate = r; chosen = c; }
+    }
+    chosen.forEach(q => seen.add(q.id));
+    store.set('seen', [...seen]);
+    store.set('last', chosen.map(q => q.id));
+    return chosen.map(q => {
+      if (q.t === 'pick' || q.t === 'fill') {
+        const opts = shuffle(q.o.map((text, i) => ({ text, ok: i === 0 })));
+        return { q, opts, answer: opts.findIndex(o => o.ok) };
+      }
+      if (q.t === 'check') return { q, opts: YN.map(text => ({ text })), answer: q.a };
+      return { q, opts: null, answer: q.a };
+    });
+  }
+
+  const listEl = document.getElementById('qbList');
+  const scoreEl = document.getElementById('qbScore');
+  const progressEl = document.getElementById('qbProgress');
+  const summaryEl = document.getElementById('qbSummary');
+  let current = [], score = 0, done = 0, missed = [];
+
+  function updateScore() {
+    scoreEl.textContent = score + ' / ' + current.length;
+    progressEl.textContent = done + ' of ' + current.length + ' answered';
+  }
+
+  /* Small or empty options are hard to see on a button, so label them. */
+  function optLabel(text) {
+    const t = text.trim();
+    if (t === '') return '<span class="qb-note">(nothing)</span>';
+    if (t === ',') return '<span class="qb-punct">,</span> <span class="qb-note">(a comma)</span>';
+    if (t === '.') return '<span class="qb-punct">.</span> <span class="qb-note">(a full stop)</span>';
+    if (t === '?') return '<span class="qb-punct">?</span> <span class="qb-note">(a question mark)</span>';
+    if (t === '!') return '<span class="qb-punct">!</span> <span class="qb-note">(an exclamation mark)</span>';
+    return esc(text);
+  }
+  function plainLabel(text) {
+    const t = text.trim();
+    return t === '' ? 'nothing' : t === ',' ? 'a comma' : t === '.' ? 'a full stop'
+      : t === '?' ? 'a question mark' : t === '!' ? 'an exclamation mark' : '"' + t + '"';
+  }
+  function sentenceWithGap(q, text) {
+    let filler = '<span class="qb-blank">___</span>';
+    if (text !== undefined) {
+      filler = text.trim() === ''
+        ? '<span class="qb-blank qb-filled qb-none">(nothing)</span>'
+        : '<span class="qb-blank qb-filled">' + esc(text) + '</span>';
+    }
+    return esc(q.q).replace('___', filler);
+  }
+
+  function render() {
+    listEl.innerHTML = '';
+    summaryEl.hidden = true;
+    current.forEach((item, i) => {
+      const q = item.q;
+      const card = document.createElement('div');
+      card.className = 'qb-card';
+      card.dataset.type = q.t;
+      let body;
+      if (q.t === 'spot') {
+        body = '<div class="qb-spot">' + q.parts.map((p, k) =>
+          '<button type="button" class="qb-part" data-k="' + k + '">' + esc(p) + '</button>').join('') + '</div>';
+      } else if (q.t === 'fill') {
+        const cols = item.opts.length;
+        body = '<p class="qb-text">' + sentenceWithGap(q) + '</p><div class="qb-opts qb-row" style="--qb-cols:' + cols + '"></div>';
+      } else if (q.t === 'check') {
+        body = '<p class="qb-text">' + esc(q.q) + '</p><div class="qb-opts qb-row"></div>';
+      } else {
+        body = (q.q ? '<p class="qb-text">' + esc(q.q) + '</p>' : '') + '<div class="qb-opts"></div>';
+      }
+      card.innerHTML =
+        (CAN_SPEAK ? '<button type="button" class="qb-speak" aria-label="Read this question aloud">🔊 Read it to me</button>' : '') +
+        '<p class="qb-num">Question ' + (i + 1) + ' of ' + current.length + '</p>' +
+        '<p class="qb-ask">' + esc(q.ask || ASK[q.t]) + '</p>' + body +
+        '<div class="qb-feedback" role="status"></div>';
+      if (CAN_SPEAK) {
+        const bits = [q.ask || ASK[q.t]];
+        if (q.t === 'spot') bits.push(q.parts.join(' '));
+        else if (q.q) bits.push(q.q.replace('___', 'blank'));
+        const sayOpt = t => { const x = t.trim(); return x === '' ? 'nothing' : x === '.' ? 'full stop' : x === ',' ? 'comma' : x === '?' ? 'question mark' : x === '!' ? 'exclamation mark' : x; };
+        if (q.t === 'pick' || q.t === 'fill') item.opts.forEach((o, j) => bits.push((q.t === 'pick' ? String.fromCharCode(65 + j) + ': ' : '') + sayOpt(o.text)));
+        if (q.t === 'check') bits.push(YN.join(', or '));
+        const spoken = bits.map(t => t.trim().replace(/[.\s]+$/, '')).filter(Boolean)
+          .map(t => /[?!]$/.test(t) ? t : t + '.').join(' ');
+        card.querySelector('.qb-speak').addEventListener('click', () => speak(spoken));
+      }
+      if (q.t === 'spot') {
+        card.querySelectorAll('.qb-part').forEach(b => b.addEventListener('click', () => answer(i, +b.dataset.k, card)));
+      } else {
+        const opts = card.querySelector('.qb-opts');
+        item.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'qb-opt';
+          b.innerHTML = (q.t === 'pick' ? '<span class="qb-letter">' + String.fromCharCode(65 + j) + '</span>' : '') + optLabel(o.text);
+          b.addEventListener('click', () => answer(i, j, card));
+          opts.appendChild(b);
+        });
+      }
+      listEl.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function answer(i, j, card) {
+    const item = current[i];
+    if (item.done) return;
+    item.done = true; done++;
+    const q = item.q, ok = j === item.answer;
+    if (ok) score++; else missed.push(q.tag);
+    card.querySelectorAll(q.t === 'spot' ? '.qb-part' : '.qb-opt').forEach((b, k) => {
+      b.disabled = true;
+      if (k === j) b.classList.add(ok ? 'qb-correct' : 'qb-incorrect');
+      else if (k === item.answer && !ok) b.classList.add('qb-reveal');
+    });
+    if (q.t === 'fill') card.querySelector('.qb-text').innerHTML = sentenceWithGap(q, item.opts[j].text);
+    let right;
+    if (q.t === 'spot') right = 'The mistake is in "' + esc(q.parts[item.answer]) + '".';
+    else if (q.t === 'pick') right = 'The answer is ' + String.fromCharCode(65 + item.answer) + '.';
+    else right = 'The answer is ' + esc(plainLabel(item.opts[item.answer].text)) + '.';
+    const fb = card.querySelector('.qb-feedback');
+    fb.classList.add('qb-show', ok ? 'qb-fb-ok' : 'qb-fb-no');
+    fb.innerHTML = '<span class="qb-verdict">' + (ok ? RIGHT[Math.floor(Math.random() * RIGHT.length)] : WRONG + ' ' + right) + '</span>' + esc(q.why);
+    updateScore();
+    if (done === current.length) showSummary();
+  }
+
+  function showSummary() {
+    const best = Math.max(store.get('best', 0), score);
+    store.set('best', best);
+    const attempts = store.get('attempts', 0) + 1;
+    store.set('attempts', attempts);
+    const counts = {};
+    missed.forEach(t => counts[t] = (counts[t] || 0) + 1);
+    const areas = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const n = current.length;
+    let msg;
+    if (score === n) msg = SUM.perfect;
+    else if (score >= Math.ceil(n * 0.8)) msg = SUM.high;
+    else if (score >= Math.ceil(n * 0.6)) msg = SUM.mid;
+    else msg = SUM.low;
+    summaryEl.innerHTML =
+      '<h3>You scored ' + score + ' / ' + n + '</h3><p>' + msg + '</p>' +
+      (areas.length ? '<p class="qb-sum-label">' + esc(SUM.review) + '</p><ul class="qb-areas">' + areas.map(t =>
+        '<li><a href="' + TAGS[t].href + '">' + esc(TAGS[t].label) + '</a><span>' + counts[t] + ' wrong</span></li>').join('') + '</ul>' : '') +
+      '<p class="qb-meta">Attempts on this device: ' + attempts + ' · Best score: ' + best + ' / ' + n + '</p>' +
+      '<button type="button" class="qb-go" id="qbAgain">Try ' + n + ' new questions</button>';
+    summaryEl.hidden = false;
+    document.getElementById('qbAgain').addEventListener('click', () => { newQuiz(); listEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    summaryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function newQuiz() {
+    current = drawQuiz(); score = 0; done = 0; missed = [];
+    render();
+  }
+
+  const bankEl = document.getElementById('qbBank'), drawEl = document.getElementById('qbDraw');
+  if (bankEl) bankEl.textContent = BANK.length;
+  if (drawEl) drawEl.textContent = DRAW;
+  document.getElementById('qbNew').addEventListener('click', () => {
+    newQuiz();
+    listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  newQuiz();
+  } /* qb-end */
+})();
+</script>
+</body>
+</html>

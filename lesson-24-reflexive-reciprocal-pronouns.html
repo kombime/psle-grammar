@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boomerang or Rally? Reflexive and Reciprocal Pronouns</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪃</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fugaz+One&family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5ECDD;            /* sand */
+    --surface: #FFFCF6;
+    --ink: #2A1E14;
+    --ink-soft: #64543F;
+    --boom: #B23A1E;          /* REFLEXIVE: boomerang back */
+    --boom-soft: #F8DDD3;
+    --rally: #1D5FA0;         /* RECIPROCAL: rally across */
+    --rally-soft: #D8E6F5;
+    --court: #2F5D3A;         /* court green */
+    --right: #1F7A45;   --right-soft: #DDF1E4;
+    --wrong: #B3261E;   --wrong-soft: #F8DEDC;
+    --rule: rgba(42,30,20,0.14);
+    --font-display: 'Fugaz One', 'Arial Black', sans-serif;
+    --font-body: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17120D; --surface: #221B14; --ink: #F5ECDD; --ink-soft: #C2B39E;
+      --boom: #F58E6E; --boom-soft: #3E1E14;
+      --rally: #7FB4EC; --rally-soft: #142A42;
+      --court: #79C48A;
+      --right: #6FD49A; --right-soft: #17321F;
+      --wrong: #F08A82; --wrong-soft: #3A1E1C;
+      --rule: rgba(245,236,221,0.15);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17120D; --surface: #221B14; --ink: #F5ECDD; --ink-soft: #C2B39E;
+    --boom: #F58E6E; --boom-soft: #3E1E14;
+    --rally: #7FB4EC; --rally-soft: #142A42;
+    --court: #79C48A;
+    --right: #6FD49A; --right-soft: #17321F;
+    --wrong: #F08A82; --wrong-soft: #3A1E1C;
+    --rule: rgba(245,236,221,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17.5px; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 28px 18px 64px; }
+  section { margin-bottom: 52px; }
+  h1, h2 { font-family: var(--font-display); font-weight: 400; }
+  h2 { font-size: 31px; line-height: 1.1; margin: 0 0 8px; }
+  h3 { font-weight: 700; font-size: 18.5px; margin: 0 0 8px; }
+  p { line-height: 1.6; }
+  .sub { color: var(--ink-soft); margin: 0 0 20px; max-width: 60ch; }
+  :focus-visible { outline: 3px solid var(--rally); outline-offset: 2px; }
+  .bm { color: var(--boom); font-weight: 700; }
+  .ry { color: var(--rally); font-weight: 700; }
+  .subj { background: var(--boom-soft); border-radius: 4px; padding: 0 4px; font-weight: 700; }
+  .bad { color: var(--wrong); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .good { color: var(--right); font-weight: 700; }
+  .why { color: var(--ink-soft); font-size: 15.5px; }
+
+  .back-link { display: inline-block; margin: 0 0 22px; padding: 9px 16px; min-height: 40px; font-weight: 700; font-size: 14px; color: #fff; text-decoration: none; background: var(--ink); border-radius: 4px; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .back-link { color: var(--bg); } }
+  :root[data-theme="dark"] .back-link { color: var(--bg); }
+  .book-ref { display: inline-block; margin-left: 8px; font-size: 13px; color: var(--ink-soft); }
+
+  /* Flight path: the lesson's motif (a curved dashed arc) */
+  .arc { height: 18px; border-top: 3px dashed var(--boom); border-radius: 50% 50% 0 0 / 100% 100% 0 0; margin: 0 24px -6px; opacity: .7; }
+  .arc.r { border-color: var(--rally); }
+  .card { background: var(--surface); border-radius: 14px; padding: 16px 18px; border: 1px solid var(--rule); }
+  .card p { margin: 6px 0; }
+  .card.b { border-left: 6px solid var(--boom); } .card.r { border-left: 6px solid var(--rally); }
+  .chip { display: inline-block; font-weight: 700; font-size: 13px; letter-spacing: .05em; padding: 2px 10px; border-radius: 20px; color: #fff; }
+  .chip.b { background: var(--boom); } .chip.r { background: var(--rally); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip { color: #17120D; } }
+  :root[data-theme="dark"] .chip { color: #17120D; }
+
+  /* ---------- Hero ---------- */
+  header.hero { margin-bottom: 52px; }
+  .hero h1 { font-size: clamp(42px, 12vw, 72px); line-height: 1; margin: 0 0 14px; }
+  .hero h1 .b { color: var(--boom); } .hero h1 .r { color: var(--rally); }
+  .lead { font-size: 18px; max-width: 60ch; margin: 0 0 22px; }
+  .field { background: var(--surface); border-radius: 14px; padding: 16px; border: 1px solid var(--rule); }
+  .f-top { display: flex; justify-content: space-between; font-family: var(--font-display); font-size: 15px; color: var(--ink-soft); }
+  .f-line { font-size: clamp(19px, 5.2vw, 23px); line-height: 1.5; margin: 12px 0 4px; font-weight: 500; }
+  .f-line .who { border-radius: 4px; padding: 0 3px; transition: background .3s; }
+  .f-line .who.lit { background: var(--boom-soft); color: var(--boom); font-weight: 700; }
+  .f-line .who.lit.r { background: var(--rally-soft); color: var(--rally); }
+  .f-line .gap { display: inline-block; min-width: 3em; border-bottom: 3px solid var(--ink); text-align: center; }
+  .f-line .gap.ok { border-color: var(--right); color: var(--right); font-weight: 700; }
+  .flight { min-height: 34px; font-weight: 700; font-size: 16px; margin: 4px 0; }
+  .flight .fly { display: inline-block; animation: fly .9s ease-out; }
+  @keyframes fly { from { transform: translateX(120px) rotate(360deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .flight .fly { animation: none; } }
+  .f-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  @media (max-width: 420px) { .f-opts { grid-template-columns: 1fr 1fr; } }
+  .fbtn { font: inherit; font-weight: 700; font-size: 17px; min-height: 52px; border-radius: 10px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; }
+  .fbtn:disabled { opacity: .4; cursor: default; }
+  .fbtn.ok { background: #1F7A45; border-color: #1F7A45; color: #fff; opacity: 1; }
+  .f-msg { margin: 12px 2px 6px; min-height: 76px; font-size: 16px; }
+  .f-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .f-count { font-size: 13px; color: var(--ink-soft); }
+  .next { font: inherit; font-weight: 700; font-size: 15px; min-height: 44px; padding: 10px 18px; border-radius: 22px; border: none; background: var(--ink); color: var(--bg); cursor: pointer; }
+
+  /* ---------- Tables ---------- */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
+  .tbl { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 16.5px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--rule); }
+  th { font-size: 13.5px; color: var(--ink-soft); font-weight: 700; }
+  td:not(:first-child) { color: var(--boom); font-weight: 700; }
+  .stack { display: grid; gap: 18px; }
+  .ex { margin: 4px 0; }
+
+  /* ---------- Pin This Up ---------- */
+  .summary ul { margin: 0 0 14px; padding-left: 18px; line-height: 1.7; }
+  .chant { font-family: var(--font-display); font-size: 23px; line-height: 1.35; margin: 0; }
+  footer { text-align: center; color: var(--ink-soft); font-size: 13px; margin-top: 30px; }
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson; qb- prefix avoids clashes) ================= */
+  .qb { --qb-cols: 2; }
+  .qb-bar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; margin: 0 0 18px; border-radius: var(--qb-radius);
+    background: var(--qb-bar); color: var(--qb-bar-ink);
+  }
+  .qb-label { font-size: 12.5px; opacity: 0.8; }
+  .qb-score { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 28px; line-height: 1.05; }
+  .qb-progress { font-size: 12.5px; opacity: 0.85; margin-top: 2px; }
+  .qb-new {
+    font: inherit; font-weight: 700; font-size: 14px; padding: 10px 16px; min-height: 44px;
+    border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer;
+  }
+  .qb-list, .qb-summary { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 96px); }
+  .qb-card {
+    background: var(--qb-card); border: var(--qb-card-border); box-shadow: var(--qb-card-shadow);
+    border-radius: var(--qb-radius); padding: 16px 16px 14px; margin: 0 0 14px; color: var(--qb-ink);
+  }
+  .qb-speak {
+    float: right; margin: -4px 0 6px 10px; font: inherit; font-size: 13.5px; font-weight: 700;
+    padding: 7px 12px; min-height: 38px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--qb-accent); background: var(--qb-accent-soft); color: var(--qb-ink);
+  }
+  .qb-num { font-size: 12.5px; color: var(--qb-soft); margin: 0 0 4px; }
+  .qb-ask { font-size: 13.5px; font-weight: 700; color: var(--qb-accent); margin: 0 0 6px; }
+  .qb-text { font-size: var(--qb-text-size, 16.5px); line-height: 1.6; margin: 0 0 14px; }
+  .qb-blank {
+    display: inline-block; min-width: 60px; padding: 0 3px; text-align: center;
+    border-bottom: 2.5px dashed var(--qb-soft); color: var(--qb-soft);
+  }
+  .qb-blank.qb-filled { border-bottom-style: solid; border-bottom-color: var(--qb-accent); color: var(--qb-accent); font-weight: 700; }
+  .qb-blank.qb-none { font-style: italic; font-weight: 400; }
+  .qb-opts { display: flex; flex-direction: column; gap: 9px; }
+  .qb-opts.qb-row { display: grid; grid-template-columns: repeat(var(--qb-cols), minmax(0, 1fr)); }
+  .qb-opt {
+    font: inherit; font-size: var(--qb-opt-size, 15.5px); line-height: 1.45; text-align: left; color: var(--qb-ink);
+    padding: 11px 14px; min-height: var(--qb-tap, 46px); border-radius: var(--qb-radius-opt);
+    border: 2px solid var(--qb-rule); background: var(--qb-page); cursor: pointer;
+  }
+  .qb-row .qb-opt { text-align: center; font-weight: 600; padding-left: 6px; padding-right: 6px; }
+  .qb-opt:not(:disabled):hover { border-color: var(--qb-accent); }
+  .qb-opt:disabled, .qb-part:disabled { cursor: default; }
+  .qb-letter { font-family: var(--qb-font); font-weight: var(--qb-font-weight); margin-right: 10px; color: var(--qb-accent); }
+  .qb-note { font-size: 12.5px; font-weight: 400; color: var(--qb-soft); }
+  .qb-punct { font-size: 22px; line-height: 0; font-weight: 700; }
+  .qb-spot { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 0 0 4px; }
+  .qb-part {
+    font: inherit; font-size: var(--qb-opt-size, 16px); line-height: 1.35; text-align: left; color: var(--qb-ink); cursor: pointer;
+    background: var(--qb-accent-soft); border: none; border-bottom: 3px dashed var(--qb-accent);
+    border-radius: 4px 4px 0 0; padding: 7px 9px; min-height: 40px;
+  }
+  .qb-opt.qb-correct, .qb-opt.qb-reveal { background: var(--qb-right-soft); border-color: var(--qb-right); }
+  .qb-opt.qb-incorrect { background: var(--qb-wrong-soft); border-color: var(--qb-wrong); }
+  .qb-part.qb-correct, .qb-part.qb-reveal { background: var(--qb-right-soft); border-bottom: 3px solid var(--qb-right); }
+  .qb-part.qb-incorrect { background: var(--qb-wrong-soft); border-bottom: 3px solid var(--qb-wrong); }
+  .qb-feedback { display: none; margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--qb-rule); font-size: 14px; line-height: 1.55; }
+  .qb-feedback.qb-show { display: block; }
+  .qb-verdict { display: block; font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 18px; margin-bottom: 2px; }
+  .qb-fb-ok .qb-verdict { color: var(--qb-right); }
+  .qb-fb-no .qb-verdict { color: var(--qb-wrong); }
+  .qb-summary {
+    background: var(--qb-card); color: var(--qb-ink); border: 3px solid var(--qb-accent);
+    border-radius: var(--qb-radius); padding: 18px 20px; margin-top: 8px;
+  }
+  .qb-summary h3 { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 30px; line-height: 1.1; margin: 0 0 6px; color: var(--qb-accent); }
+  .qb-summary p { margin: 0 0 10px; line-height: 1.55; }
+  .qb-sum-label { font-weight: 700; margin-top: 14px !important; }
+  .qb-areas { list-style: none; margin: 0 0 12px; padding: 0; }
+  .qb-areas li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--qb-rule); }
+  .qb-areas a { color: var(--qb-ink); font-weight: 600; }
+  .qb-areas span { color: var(--qb-wrong); font-weight: 700; white-space: nowrap; }
+  .qb-meta { font-size: 13px; color: var(--qb-soft); }
+  .qb-go {
+    font: inherit; font-weight: 700; font-size: 16px; width: 100%; min-height: 50px; margin-top: 4px; cursor: pointer;
+    border: none; border-radius: var(--qb-radius); background: var(--qb-accent); color: var(--qb-on-accent);
+  }
+
+  /* Theme the quiz engine through these tokens only. */
+  :root {
+    --qb-page: var(--bg);
+    --qb-card: var(--surface);
+    --qb-ink: var(--ink);
+    --qb-soft: var(--ink-soft);
+    --qb-accent: var(--rally);
+    --qb-accent-soft: var(--rally-soft);
+    --qb-on-accent: #FFFFFF;
+    --qb-right: var(--right);
+    --qb-right-soft: var(--right-soft);
+    --qb-wrong: var(--wrong);
+    --qb-wrong-soft: var(--wrong-soft);
+    --qb-rule: var(--rule);
+    --qb-bar: var(--ink);
+    --qb-bar-ink: var(--bg);
+    --qb-font: var(--font-display);
+    --qb-font-weight: 400;
+    --qb-radius: 14px;
+    --qb-radius-opt: 10px;
+    --qb-card-border: 1px solid var(--rule);
+    --qb-card-shadow: none;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --qb-on-accent: #17120D; } }
+  :root[data-theme="dark"] { --qb-on-accent: #17120D; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index.html#upper">← Back to the shelf</a><span class="book-ref">Lesson 24 · Book 3F + 3G</span>
+
+  <!-- 1. HERO -->
+  <header class="hero">
+    <h1><span class="b">Boomerang</span> or <span class="r">Rally?</span></h1>
+    <p class="lead">Throw a <b class="bm">boomerang</b> and it flies back to the person who threw it. <b class="bm">Reflexive pronouns</b> (myself, himself, themselves…) are boomerangs: they fly back to the <b>subject</b>. <i><span class="subj">I</span> baked the cake <span class="bm">myself</span>.</i> Hit a shuttlecock in a badminton <b class="ry">rally</b> and it goes back and forth between players. <b class="ry">Reciprocal pronouns</b> (each other, one another) are rallies: the action goes <b>across</b>. <i>The two puppies love playing with <span class="ry">each other</span>.</i></p>
+    <div class="arc" aria-hidden="true"></div>
+    <div class="field" aria-live="polite">
+      <div class="f-top"><span>Throw <span id="fNo">1</span></span><span id="fCount"></span></div>
+      <p class="f-line" id="fLine"></p>
+      <div class="flight" id="fFlight"></div>
+      <div class="f-opts" id="fOpts"></div>
+      <p class="f-msg" id="fMsg"></p>
+      <div class="f-foot"><span class="f-count">Does it fly back to the thrower, or go across?</span><button class="next" type="button" id="fNext">Next throw →</button></div>
+    </div>
+  </header>
+
+  <!-- 2. THE RULE -->
+  <section id="rule">
+    <h2>Back to the thrower</h2>
+    <p class="sub">Reflexive pronouns generally refer back to the <b>subject</b> of the sentence. Find the thrower, then pick the boomerang that matches. This is your book's table.</p>
+    <div class="card b" id="match">
+      <div class="tbl"><table>
+        <tr><th>Group</th><th>One</th><th>More than one</th></tr>
+        <tr><td>First person (I, we)</td><td>myself</td><td>ourselves</td></tr>
+        <tr><td>Second person (you)</td><td>yourself</td><td>yourselves</td></tr>
+        <tr><td>Third person (he, she, it, they)</td><td>himself, herself, itself</td><td>themselves</td></tr>
+      </table></div>
+      <p class="ex" style="margin-top:12px"><span class="subj">He</span> <span class="bm">himself</span> mowed the lawn. · <span class="subj">We</span> can finish this project <span class="bm">ourselves</span>.</p>
+      <p class="why"><b>-self</b> for one, <b>-selves</b> for more than one. Watch "you": <i>yourself</i> (one person) or <i>yourselves</i> (a group).</p>
+    </div>
+  </section>
+
+  <!-- 3. TRAPS -->
+  <section id="traps">
+    <h2>Three wild throws</h2>
+    <p class="sub">The mistakes that lose the most marks.</p>
+    <div class="stack">
+      <div class="card b" id="fake"><h3>Throw 1: Fake boomerangs, and no thrower</h3>
+        <p><span class="bad">hisself</span> → <span class="good">himself</span> · <span class="bad">theirselves</span> → <span class="good">themselves</span> · <span class="bad">ourself</span> → <span class="good">ourselves</span></p>
+        <p>A boomerang needs a thrower. If the subject isn't <i>I</i>, don't use <i>myself</i>.</p>
+        <p><span class="bad">Priya and myself won the debate.</span> → <span class="good">Priya and I won the debate.</span></p>
+        <p><span class="bad">Mr Tan asked Wei Ming and myself to help.</span> → <span class="good">… Wei Ming and me …</span></p>
+        <p class="why">Use myself only when <i>I</i> is the subject: <i><span class="subj">I</span> hurt <span class="bm">myself</span>.</i> Otherwise use I (subject) or me (object).</p>
+      </div>
+      <div class="card r" id="two"><h3>Throw 2: Two players, or a team?</h3>
+        <p><span class="ry">each other</span> = <b>two</b> people, places or things. <span class="ry">one another</span> = <b>more than two</b>.</p>
+        <p class="ex">The two girls have lived next to <span class="ry">each other</span> since they were little.</p>
+        <p class="ex">All the students are competing against <span class="ry">one another</span> for the "Best Essay" prize.</p>
+        <p><span class="bad">The two brothers looked at one another.</span> → <span class="good">… at each other.</span></p>
+        <p class="why">Count the people first. Your book uses this rule, so the quiz always tells you how many.</p>
+      </div>
+      <div class="card r" id="refrecip"><h3>Throw 3: Boomerang or rally? It changes the meaning!</h3>
+        <p>The twins blamed <span class="bm">themselves</span>. (Each twin said, "It's my fault.")</p>
+        <p>The twins blamed <span class="ry">each other</span>. (Each twin said, "It's YOUR fault!")</p>
+        <p><span class="bad">The two friends hugged themselves goodbye.</span> → <span class="good">… hugged each other goodbye.</span></p>
+        <p class="why">Ask: does the action come back to the same person, or go across to the other person?</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CASES -->
+  <section id="cases">
+    <h2>Three ways to throw a boomerang</h2>
+    <p class="sub">Your book's three uses of reflexive pronouns.</p>
+    <div class="stack" id="uses">
+      <div class="card b"><h3>1. As the object of a verb or preposition</h3>
+        <p class="ex"><span class="subj">A kitten</span> is unable to take care of <span class="bm">itself</span>.</p>
+        <p class="ex"><span class="subj">You</span> have to learn to respect <span class="bm">yourself</span>.</p>
+        <p class="ex"><span class="subj">We</span> told <span class="bm">ourselves</span> not to worry.</p>
+        <p class="why">If the object is the same person as the subject, you need the reflexive: <span class="bad">I hurt me</span> → <span class="good">I hurt myself</span>.</p>
+      </div>
+      <div class="card b"><h3>2. For emphasis (right after the subject)</h3>
+        <p class="ex"><span class="subj">The manager</span> <span class="bm">herself</span> came to apologise for the mistake.</p>
+        <p class="ex"><span class="subj">The children and their teachers</span> <span class="bm">themselves</span> will be at the assembly.</p>
+        <p class="why">It stresses <i>who</i>: the manager herself, not just a waiter.</p>
+      </div>
+      <div class="card b"><h3>3. To show you did it without help</h3>
+        <p class="ex"><span class="subj">I</span> have to do the household chores <span class="bm">myself</span>.</p>
+        <p class="ex"><span class="subj">Gary</span> says he can climb the ladder <span class="bm">himself</span>, without any help.</p>
+        <p class="why">Often with "by": <i>Did you clean the room all by yourself?</i></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SPECIAL CASES -->
+  <section id="specials">
+    <h2>Coach's notes</h2>
+    <p class="sub">The quiz checks these too.</p>
+    <div class="two">
+      <div class="card b"><h3>Things and groups use "itself"</h3>
+        <p>The calculator / the lift / the washing machine turns off by <span class="bm">itself</span>.</p>
+        <p>Our school prides <span class="bm">itself</span> on its gardens.</p>
+        <p class="why">Each, neither and either point to one person: <i>Neither of my brothers could lift it by <span class="bm">himself</span>.</i></p>
+      </div>
+      <div class="card r"><h3>"Each another" doesn't exist</h3>
+        <p>Only two reciprocal pronouns: <span class="ry">each other</span> and <span class="ry">one another</span>.</p>
+        <p><span class="bad">each another</span> · <span class="bad">one other</span> · <span class="bad">themself</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRACTICE -->
+  <section id="practice">
+    <h2>Match point</h2>
+    <p class="sub">Each attempt draws <span id="qbDraw">20</span> questions from a bank of <span id="qbBank">115</span>, so every try is different. Finish them all to see which throws to practise.</p>
+    <div class="qb" id="qb">
+      <div class="qb-bar">
+        <div><div class="qb-label">Your score</div><div class="qb-score" id="qbScore">0 / 20</div><div class="qb-progress" id="qbProgress">0 of 20 answered</div></div>
+        <button class="qb-new" id="qbNew" type="button">New quiz</button>
+      </div>
+      <div class="qb-list" id="qbList"></div>
+      <div class="qb-summary" id="qbSummary" hidden></div>
+    </div>
+  </section>
+
+  <!-- 7. PIN THIS UP -->
+  <section class="summary">
+    <h2>Pin This Up</h2>
+    <div class="card">
+      <ul>
+        <li><span class="chip b">BOOMERANG</span> reflexive: back to the subject. myself, yourself, himself, herself, itself · ourselves, yourselves, themselves.</li>
+        <li>Three uses: object (<i>respect yourself</i>), emphasis (<i>the manager herself</i>), no help (<i>I did it myself</i>).</li>
+        <li>Never hisself, theirselves, ourself. No "I" as subject → no "myself".</li>
+        <li><span class="chip r">RALLY</span> reciprocal: across. <b>each other</b> (two) · <b>one another</b> (more than two).</li>
+        <li>Blamed themselves ≠ blamed each other.</li>
+      </ul>
+      <p class="chant">Comes back to me? Self it be!<br>Goes across? Each other, boss!</p>
+    </div>
+  </section>
+
+  <footer>My Grammar Shelf · Lesson 24 · Book 3F + 3G</footer>
+</div>
+
+<script>
+(function () {
+  /* ---------- Hero: boomerang or rally ---------- */
+  const THROWS = [
+    { s: ['', 'I', ' baked the cake'], e: '.', o: ['myself', 'yourself', 'me'], k: 'b', m: 'Flies back to <b>I</b>: myself.' },
+    { s: ['', 'He', ''], e: ' mowed the lawn.', o: ['himself', 'hisself', 'him'], k: 'b', mid: true, m: 'Emphasis right after the subject <b>he</b>: himself. (Hisself is a fake!)' },
+    { s: ['', 'We', ' told'], e: ' not to worry.', o: ['ourselves', 'ourself', 'us'], k: 'b', m: 'Back to <b>we</b>: ourselves (-selves for more than one).' },
+    { s: ['', 'The calculator', ' turns off by'], e: ' when it is not in use.', o: ['itself', 'himself', 'themselves'], k: 'b', m: 'Back to a thing: itself.' },
+    { s: ['', 'Children', ', please help'], e: ' to the snacks.', o: ['yourselves', 'yourself', 'themselves'], k: 'b', m: 'Back to the children you are speaking to: yourselves.' },
+    { s: ['', 'The twins', ' taught'], e: ' to swim.', o: ['themselves', 'theirselves', 'himself'], k: 'b', m: 'Back to <b>the twins</b>: themselves. (Theirselves is a fake!)' },
+    { s: ['', 'The two puppies', ' love playing with'], e: '.', o: ['each other', 'one another', 'themselves'], k: 'r', m: 'The play goes across, and there are <b>two</b> puppies: each other.' },
+    { s: ['', 'The three girls', ' love spending time with'], e: '.', o: ['one another', 'each other', 'themselves'], k: 'r', m: 'Across, and <b>more than two</b> girls: one another.' },
+    { s: ['', 'Wei and Ben', ' shook hands with'], e: '.', o: ['each other', 'themselves', 'one another'], k: 'r', m: 'Wei shook Ben\'s hand and Ben shook Wei\'s: across, two people: each other.' },
+    { s: ['', 'Gary', ' climbed the ladder by'], e: ', without any help.', o: ['himself', 'each other', 'him'], k: 'b', m: 'Back to <b>Gary</b>, showing he needed no help: himself.' }
+  ];
+  let ti = 0;
+  const line = document.getElementById('fLine'), flight = document.getElementById('fFlight'), opts = document.getElementById('fOpts'), msg = document.getElementById('fMsg');
+  const no = document.getElementById('fNo'), cnt = document.getElementById('fCount');
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  function show() {
+    const T = THROWS[ti];
+    no.textContent = ti + 1; cnt.textContent = (ti + 1) + ' of ' + THROWS.length;
+    line.innerHTML = esc(T.s[0]) + '<span class="who" id="fWho">' + esc(T.s[1]) + '</span>' + esc(T.s[2]) + ' <span class="gap" id="fGap">?</span>' + esc(T.e);
+    flight.innerHTML = ''; msg.textContent = 'Who threw it? Does the action come back, or go across?';
+    opts.innerHTML = '';
+    shuffle(T.o).forEach(o => {
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fbtn'; btn.textContent = o;
+      btn.addEventListener('click', () => {
+        if (o === T.o[0]) {
+          btn.classList.add('ok'); opts.querySelectorAll('button').forEach(x => x.disabled = true);
+          const g = document.getElementById('fGap'); g.textContent = o; g.classList.add('ok');
+          const w = document.getElementById('fWho'); w.classList.add('lit'); if (T.k === 'r') w.classList.add('r');
+          flight.innerHTML = T.k === 'b' ? '<span class="fly">🪃</span> <span class="bm">Back to: ' + esc(T.s[1]) + '</span>' : '<span class="fly">🏸</span> <span class="ry">Across, between: ' + esc(T.s[1]) + '</span>';
+          msg.innerHTML = '<b>Great catch!</b> ' + T.m;
+        } else {
+          btn.disabled = true;
+          msg.innerHTML = '<b>Dropped it!</b> ' + (T.k === 'b' ? 'Match the boomerang to the thrower: one or many? he, she, it, we, you or they? And watch for fake words.' : 'The action goes across. Count the players: two, or more than two?');
+        }
+      });
+      opts.appendChild(btn);
+    });
+  }
+  document.getElementById('fNext').addEventListener('click', () => { ti = (ti + 1) % THROWS.length; show(); });
+  show();
+
+  { /* qb-start: quiz engine in its own scope, so its names can't clash with the lesson's */
+  /* ================= QUIZ: question bank (115 questions) ================= */
+  const LESSON_KEY = "shelf-l24";
+  const QB_TEXT = {"ask": {"check": "Is this correct?", "pick": "Pick the correct answer.", "fill": "Which word fills the gap?", "spot": "Tap the part with the mistake."}, "yn": ["Needs fixing", "Correct"], "summary": {"review": "Throws to practise"}};
+  const TAGS = {
+    match: { label: "Match the reflexive to the subject", href: '#match' },
+    uses: { label: "Three uses: object, emphasis, without help", href: '#uses' },
+    fake: { label: "Throw 1: hisself, theirselves, and myself with no I", href: '#fake' },
+    two: { label: "Throw 2: each other (two) or one another (more)", href: '#two' },
+    refrecip: { label: "Throw 3: reflexive or reciprocal?", href: '#refrecip' },
+  };
+  const BANK = [
+    {"id": "m01", "t": "fill", "d": 1, "tag": "match", "q": "I baked the cake ___.", "o": ["myself", "himself", "ourselves"], "why": "The subject is I: myself."},
+    {"id": "m02", "t": "fill", "d": 1, "tag": "match", "q": "We can finish this project ___.", "o": ["ourselves", "myself", "themselves"], "why": "The subject is we: ourselves."},
+    {"id": "m03", "t": "fill", "d": 1, "tag": "match", "q": "Did you tidy the room all by ___, Jun?", "o": ["yourself", "yourselves", "himself"], "why": "One person spoken to: yourself."},
+    {"id": "m04", "t": "fill", "d": 1, "tag": "match", "q": "Siti made ___ a cup of teh tarik.", "o": ["herself", "himself", "itself"], "why": "Siti (a girl): herself."},
+    {"id": "m05", "t": "fill", "d": 1, "tag": "match", "q": "The robot vacuum switches ___ off when it is done.", "o": ["itself", "himself", "themselves"], "why": "A thing: itself."},
+    {"id": "m06", "t": "fill", "d": 2, "tag": "match", "q": "Children, please help ___ to the snacks.", "o": ["yourselves", "yourself", "themselves"], "why": "Many people spoken to: yourselves."},
+    {"id": "m07", "t": "fill", "d": 2, "tag": "match", "q": "The twins taught ___ to ride a bicycle.", "o": ["themselves", "himself", "theirselves"], "why": "Two people (they): themselves."},
+    {"id": "m08", "t": "fill", "d": 2, "tag": "match", "q": "Uncle Ravi cut ___ while chopping onions.", "o": ["himself", "herself", "itself"], "why": "Uncle Ravi: himself."},
+    {"id": "m09", "t": "fill", "d": 2, "tag": "match", "q": "My cousin and I treated ___ to bubble tea after the exam.", "o": ["ourselves", "myself", "themselves"], "why": "My cousin and I = we: ourselves."},
+    {"id": "m10", "t": "fill", "d": 3, "tag": "match", "q": "Neither of my brothers could carry the sofa by ___.", "o": ["himself", "herself", "itself"], "why": "Neither = not one brother: himself."},
+    {"id": "m11", "t": "check", "d": 1, "tag": "match", "q": "“Myself” and “ourselves” are first person reflexive pronouns.", "a": 1, "why": "First person: myself (one), ourselves (more)."},
+    {"id": "m12", "t": "check", "d": 2, "tag": "match", "q": "The lift door closes by itself after ten seconds.", "a": 1, "why": "A thing: itself."},
+    {"id": "m13", "t": "check", "d": 2, "tag": "match", "q": "You boys should be proud of yourself.", "a": 0, "why": "Many people spoken to: yourselves."},
+    {"id": "m14", "t": "spot", "d": 2, "tag": "match", "parts": ["The players", "warmed", "himself up", "before the match."], "a": 2, "why": "The players (plural): themselves."},
+    {"id": "m15", "t": "spot", "d": 3, "tag": "match", "parts": ["Mrs Lim", "reminded", "itself", "to buy eggs."], "a": 2, "why": "Mrs Lim (a woman): herself."},
+    {"id": "m16", "t": "pick", "d": 2, "tag": "match", "ask": "Which is the SECOND person PLURAL reflexive pronoun?", "o": ["yourselves", "yourself", "ourselves", "themselves"], "why": "Second person = you; plural ending -selves."},
+    {"id": "m17", "t": "pick", "d": 3, "tag": "match", "ask": "Pick the correct sentence.", "o": ["The kitten is unable to take care of itself.", "The kitten is unable to take care of it.", "The kitten is unable to take care of themselves."], "why": "The kitten (an animal) refers back to itself."},
+    {"id": "u01", "t": "fill", "d": 1, "tag": "uses", "q": "You have to learn to respect ___.", "o": ["yourself", "you", "your"], "why": "The action goes back to the subject (you): yourself."},
+    {"id": "u02", "t": "fill", "d": 1, "tag": "uses", "q": "We told ___ not to worry.", "o": ["ourselves", "us", "our"], "why": "The object is the same as the subject (we): ourselves."},
+    {"id": "u03", "t": "fill", "d": 2, "tag": "uses", "q": "The principal ___ came to congratulate the team.", "o": ["herself", "her", "hers"], "why": "Emphasis right after the subject: the principal herself."},
+    {"id": "u04", "t": "fill", "d": 2, "tag": "uses", "q": "Gary says he can climb the ladder ___, without any help.", "o": ["himself", "him", "his"], "why": "Doing it without help: himself."},
+    {"id": "u05", "t": "fill", "d": 2, "tag": "uses", "q": "The teachers ___ will be at the assembly this afternoon.", "o": ["themselves", "them", "their"], "why": "Emphasis after the subject: themselves."},
+    {"id": "u06", "t": "fill", "d": 2, "tag": "uses", "q": "My grandmother sewed this dress ___. No one helped her.", "o": ["herself", "her", "hers"], "why": "Without help: herself."},
+    {"id": "u07", "t": "fill", "d": 3, "tag": "uses", "q": "The chef ___ came out to thank us for dining there.", "o": ["himself", "him", "his"], "why": "Emphasis: the chef himself (not a waiter)."},
+    {"id": "u08", "t": "fill", "d": 3, "tag": "uses", "q": "I looked at ___ in the mirror.", "o": ["myself", "me", "mine"], "why": "After a preposition, the action goes back to I: myself."},
+    {"id": "u09", "t": "check", "d": 1, "tag": "uses", "q": "I have to do the household chores myself.", "a": 1, "why": "Without help: myself."},
+    {"id": "u10", "t": "check", "d": 2, "tag": "uses", "q": "I hurt me while climbing the tree.", "a": 0, "why": "The action goes back to I: I hurt myself."},
+    {"id": "u11", "t": "check", "d": 2, "tag": "uses", "q": "We ourselves could never finish such a big bowl of laksa.", "a": 1, "why": "Emphasis right after the subject."},
+    {"id": "u12", "t": "check", "d": 3, "tag": "uses", "q": "She is telling the teacher that she can complete the project herself.", "a": 1, "why": "Ability to do it without help: herself."},
+    {"id": "u13", "t": "spot", "d": 2, "tag": "uses", "parts": ["Be careful", "with the knife,", "or you'll cut", "you."], "a": 3, "why": "The action goes back to you: yourself."},
+    {"id": "u14", "t": "pick", "d": 2, "tag": "uses", "ask": "In “The manager herself apologised”, why is “herself” used?", "o": ["for emphasis", "as the object of the verb", "to show two people"], "why": "It comes right after the subject to stress who did it."},
+    {"id": "u15", "t": "pick", "d": 3, "tag": "uses", "ask": "In “A kitten can't take care of itself”, “itself” is used ___", "o": ["as the object of a preposition", "for emphasis", "to show two animals"], "why": "It comes after “of” and refers back to the kitten."},
+    {"id": "f01", "t": "fill", "d": 1, "tag": "fake", "q": "Ali was so proud of ___.", "o": ["himself", "hisself", "hisselves"], "why": "Hisself is not a word: himself."},
+    {"id": "f02", "t": "fill", "d": 1, "tag": "fake", "q": "The children dressed ___ for school.", "o": ["themselves", "theirselves", "themself"], "why": "Theirselves is not a word: themselves."},
+    {"id": "f03", "t": "fill", "d": 2, "tag": "fake", "q": "We cooked dinner by ___.", "o": ["ourselves", "ourself", "ourselfs"], "why": "Plural: ourselves."},
+    {"id": "f04", "t": "fill", "d": 2, "tag": "fake", "q": "Mr Tan asked Wei Ming and ___ to collect the books.", "o": ["me", "myself", "I"], "why": "The subject is Mr Tan, not I, so there's nothing to refer back to: me."},
+    {"id": "f05", "t": "fill", "d": 2, "tag": "fake", "q": "Priya and ___ won the debate.", "o": ["I", "myself", "me"], "why": "A reflexive can't be the subject: Priya and I."},
+    {"id": "f06", "t": "fill", "d": 3, "tag": "fake", "q": "If you have questions, please email Mrs Lee or ___.", "o": ["me", "myself", "I"], "why": "The subject is you, not I: email Mrs Lee or me."},
+    {"id": "f07", "t": "check", "d": 1, "tag": "fake", "q": "He bought hisself a new watch.", "a": 0, "why": "Himself, not hisself."},
+    {"id": "f08", "t": "check", "d": 2, "tag": "fake", "q": "They helped theirselves to the cake.", "a": 0, "why": "Themselves, not theirselves."},
+    {"id": "f09", "t": "check", "d": 2, "tag": "fake", "q": "Myself and Ahmad are the class monitors.", "a": 0, "why": "A reflexive can't be the subject: Ahmad and I are."},
+    {"id": "f10", "t": "check", "d": 3, "tag": "fake", "q": "The coach gave Jia Hui and me a medal.", "a": 1, "why": "Me is the object; the subject is the coach."},
+    {"id": "f11", "t": "spot", "d": 2, "tag": "fake", "parts": ["My brother", "fixed", "the fan", "hisself."], "a": 3, "why": "Himself, not hisself."},
+    {"id": "f12", "t": "spot", "d": 3, "tag": "fake", "parts": ["The invitation", "was sent", "to my sister", "and myself."], "a": 3, "why": "Nothing to refer back to (the subject is the invitation): and me."},
+    {"id": "f13", "t": "pick", "d": 3, "tag": "fake", "ask": "Pick the correct sentence.", "o": ["My friends and I enjoyed ourselves at the party.", "My friends and myself enjoyed ourselves at the party.", "My friends and I enjoyed ourself at the party."], "why": "Subject: my friends and I; reflexive: ourselves."},
+    {"id": "f14", "t": "check", "d": 1, "tag": "fake", "q": "Me and myself will handle it.", "a": 0, "why": "Neither me nor myself can be the subject: I will handle it myself."},
+    {"id": "t01", "t": "fill", "d": 1, "tag": "two", "q": "The two puppies love playing with ___.", "o": ["each other", "one another"], "why": "Two puppies: each other."},
+    {"id": "t02", "t": "fill", "d": 1, "tag": "two", "q": "The three girls love spending time with ___.", "o": ["one another", "each other"], "why": "More than two: one another."},
+    {"id": "t03", "t": "fill", "d": 2, "tag": "two", "q": "All forty pupils are competing against ___ for the prize.", "o": ["one another", "each other"], "why": "More than two: one another."},
+    {"id": "t04", "t": "fill", "d": 2, "tag": "two", "q": "The two girls have lived next to ___ since they were little.", "o": ["each other", "one another"], "why": "Two girls: each other."},
+    {"id": "t05", "t": "fill", "d": 2, "tag": "two", "q": "Grandma and Grandpa still write letters to ___.", "o": ["each other", "one another"], "why": "Two people: each other."},
+    {"id": "t06", "t": "fill", "d": 3, "tag": "two", "q": "Bishan Park and the river run alongside ___.", "o": ["each other", "one another"], "why": "Two places: each other."},
+    {"id": "t07", "t": "fill", "d": 3, "tag": "two", "q": "The five members of the team must trust ___.", "o": ["one another", "each other"], "why": "More than two: one another."},
+    {"id": "t08", "t": "fill", "d": 3, "tag": "two", "q": "Our class of thirty must help ___ with the mural.", "o": ["one another", "each other"], "why": "More than two: one another."},
+    {"id": "t09", "t": "check", "d": 1, "tag": "two", "q": "“Each other” is used for two people or things.", "a": 1, "why": "Each other = two; one another = more than two."},
+    {"id": "t10", "t": "check", "d": 2, "tag": "two", "q": "The two brothers looked at one another and laughed.", "a": 0, "why": "Two brothers: each other."},
+    {"id": "t11", "t": "check", "d": 2, "tag": "two", "q": "The six cousins wrote to one another every week.", "a": 1, "why": "Six cousins (more than two): one another."},
+    {"id": "t12", "t": "spot", "d": 3, "tag": "two", "parts": ["Ahmad and I", "always share", "our snacks with", "one another."], "a": 3, "why": "Ahmad and I are two: with each other."},
+    {"id": "t13", "t": "pick", "d": 2, "tag": "two", "ask": "Pick the correct sentence.", "o": ["The two cats groomed each other.", "The two cats groomed one another.", "The two cats groomed themself."], "why": "Two cats: each other."},
+    {"id": "t14", "t": "check", "d": 3, "tag": "two", "q": "The four friends often argue with each other.", "a": 0, "why": "Four friends (more than two): one another."},
+    {"id": "r01", "t": "fill", "d": 1, "tag": "refrecip", "q": "Wei and Ben shook hands with ___.", "o": ["each other", "themselves"], "why": "They shook each other's hands: the action goes across."},
+    {"id": "r02", "t": "fill", "d": 1, "tag": "refrecip", "q": "After the race, the runners dried ___ with towels.", "o": ["themselves", "one another"], "why": "Each runner dried his or her own body: themselves."},
+    {"id": "r03", "t": "fill", "d": 2, "tag": "refrecip", "q": "The twins blamed ___ for the broken vase. Each said the other did it!", "o": ["each other", "themselves"], "why": "Each blamed the other: the action goes across."},
+    {"id": "r04", "t": "fill", "d": 2, "tag": "refrecip", "q": "The sisters bought ___ new shoes with their own pocket money.", "o": ["themselves", "each other"], "why": "They bought shoes for their own feet: themselves."},
+    {"id": "r05", "t": "fill", "d": 3, "tag": "refrecip", "q": "The four cousins kept teasing ___ during the long car ride.", "o": ["one another", "themselves", "each other"], "why": "Four people, the action goes across: one another."},
+    {"id": "r06", "t": "fill", "d": 3, "tag": "refrecip", "q": "In a relay team of four, the runners cheer for ___.", "o": ["one another", "themselves", "each other"], "why": "More than two, the action goes across: one another."},
+    {"id": "r07", "t": "check", "d": 1, "tag": "refrecip", "q": "We use reciprocal pronouns when people do the same action to each other.", "a": 1, "why": "Reciprocal = the action goes both ways."},
+    {"id": "r08", "t": "check", "d": 2, "tag": "refrecip", "q": "My grandparents call themselves every night when Grandpa is away.", "a": 0, "why": "They call each other: the action goes across."},
+    {"id": "r09", "t": "check", "d": 2, "tag": "refrecip", "q": "The boys introduced themselves to the new teacher.", "a": 1, "why": "Each boy introduced himself: themselves."},
+    {"id": "r10", "t": "spot", "d": 3, "tag": "refrecip", "parts": ["The two teams", "congratulated", "themselves", "after the final."], "a": 2, "why": "Each team congratulated the other: each other."},
+    {"id": "r11", "t": "pick", "d": 2, "tag": "refrecip", "ask": "Which words are RECIPROCAL pronouns?", "o": ["each other, one another", "myself, yourself", "each, either", "himself, herself"], "why": "Each other and one another are reciprocal."},
+    {"id": "r12", "t": "pick", "d": 3, "tag": "refrecip", "ask": "“The girls hugged ___.” Which choice means each girl hugged the other?", "o": ["each other", "themselves", "herself"], "why": "The action goes across: each other."},
+    {"id": "m18", "t": "fill", "d": 1, "tag": "match", "q": "He ___ mowed the lawn.", "o": ["himself", "herself", "themselves"], "why": "He: himself."},
+    {"id": "m19", "t": "fill", "d": 2, "tag": "match", "q": "Make ___ at home, Auntie Lina!", "o": ["yourself", "yourselves", "herself"], "why": "One person spoken to: yourself."},
+    {"id": "m20", "t": "fill", "d": 2, "tag": "match", "q": "The ladies at the stall call ___ the “Dumpling Queens”.", "o": ["themselves", "herself", "ourselves"], "why": "The ladies: themselves."},
+    {"id": "m21", "t": "fill", "d": 3, "tag": "match", "q": "Our school prides ___ on its beautiful gardens.", "o": ["itself", "themselves", "herself"], "why": "Our school (one thing): itself."},
+    {"id": "m22", "t": "check", "d": 1, "tag": "match", "q": "She looked at herself in the shop window.", "a": 1, "why": "She: herself."},
+    {"id": "m23", "t": "check", "d": 3, "tag": "match", "q": "We must remind ourself to drink water.", "a": 0, "why": "We is plural: ourselves."},
+    {"id": "m24", "t": "spot", "d": 1, "tag": "match", "parts": ["I", "made", "breakfast", "yourself."], "a": 3, "why": "The subject is I: myself."},
+    {"id": "m25", "t": "pick", "d": 1, "tag": "match", "ask": "Which reflexive pronoun goes with “they”?", "o": ["themselves", "theirselves", "himself", "ourselves"], "why": "They → themselves."},
+    {"id": "u16", "t": "fill", "d": 1, "tag": "uses", "q": "Can you tie your shoelaces by ___?", "o": ["yourself", "you", "yours"], "why": "Without help: yourself."},
+    {"id": "u17", "t": "fill", "d": 2, "tag": "uses", "q": "The Prime Minister ___ opened the new hospital.", "o": ["himself", "him", "his"], "why": "Emphasis right after the subject."},
+    {"id": "u18", "t": "fill", "d": 3, "tag": "uses", "q": "She was talking to ___ while doing her homework.", "o": ["herself", "her", "she"], "why": "After a preposition, referring back to she: herself."},
+    {"id": "u19", "t": "check", "d": 2, "tag": "uses", "q": "The washing machine stops by itself.", "a": 1, "why": "A thing working without help: itself."},
+    {"id": "u20", "t": "check", "d": 3, "tag": "uses", "q": "We enjoyed us at the beach.", "a": 0, "why": "The action goes back to we: We enjoyed ourselves."},
+    {"id": "u21", "t": "spot", "d": 2, "tag": "uses", "parts": ["Last year,", "I", "taught me", "to swim."], "a": 2, "why": "The action goes back to I: I taught myself."},
+    {"id": "u22", "t": "pick", "d": 3, "tag": "uses", "ask": "In “I fixed the bicycle myself”, what does “myself” show?", "o": ["I did it without help", "I am the object", "two people did it"], "why": "Ability to do something without help."},
+    {"id": "f15", "t": "fill", "d": 1, "tag": "fake", "q": "They built the sandcastle by ___.", "o": ["themselves", "theirselves", "themself"], "why": "Themselves."},
+    {"id": "f16", "t": "fill", "d": 2, "tag": "fake", "q": "Please give the forms to Miss Goh or ___.", "o": ["me", "myself", "I"], "why": "No I in the subject (it's a command to you): me."},
+    {"id": "f17", "t": "check", "d": 2, "tag": "fake", "q": "The boys hid themselves behind the curtain.", "a": 1, "why": "Themselves is correct."},
+    {"id": "f18", "t": "check", "d": 3, "tag": "fake", "q": "Sam and myself will lead the team.", "a": 0, "why": "Subject: Sam and I."},
+    {"id": "f19", "t": "spot", "d": 1, "tag": "fake", "parts": ["They", "were proud", "of", "theirselves."], "a": 3, "why": "Themselves, not theirselves."},
+    {"id": "f20", "t": "pick", "d": 2, "tag": "fake", "ask": "Which of these is a REAL word?", "o": ["themselves", "hisself", "theirselves", "ourself's"], "why": "Only themselves is correct."},
+    {"id": "t15", "t": "fill", "d": 1, "tag": "two", "q": "My best friend and I tell ___ everything.", "o": ["each other", "one another"], "why": "Two people: each other."},
+    {"id": "t16", "t": "fill", "d": 2, "tag": "two", "q": "After the match, all twenty players shook hands with ___.", "o": ["one another", "each other"], "why": "Twenty players: one another."},
+    {"id": "t17", "t": "check", "d": 1, "tag": "two", "q": "“One another” is used for more than two people or things.", "a": 1, "why": "One another = more than two."},
+    {"id": "t18", "t": "check", "d": 3, "tag": "two", "q": "Tampines and Pasir Ris are close to each other.", "a": 1, "why": "Two places: each other."},
+    {"id": "t19", "t": "spot", "d": 2, "tag": "two", "parts": ["The twins", "always", "copy", "one another."], "a": 3, "why": "Twins are two: each other."},
+    {"id": "t20", "t": "pick", "d": 3, "tag": "two", "ask": "Pick the correct sentence.", "o": ["The ten scouts helped one another set up camp.", "The ten scouts helped each another set up camp.", "The ten scouts helped one other set up camp."], "why": "Ten scouts: one another. “Each another” and “one other” are not reciprocal pronouns."},
+    {"id": "r13", "t": "fill", "d": 1, "tag": "refrecip", "q": "The two boxers bowed to ___ before the match.", "o": ["each other", "themselves"], "why": "They bowed across: each other."},
+    {"id": "r14", "t": "fill", "d": 2, "tag": "refrecip", "q": "After the swim, the girls dried ___ with their own towels.", "o": ["themselves", "one another"], "why": "Each girl dried her own body: themselves."},
+    {"id": "r15", "t": "check", "d": 1, "tag": "refrecip", "q": "The puppies chased each other around the garden.", "a": 1, "why": "The action goes across: each other."},
+    {"id": "r16", "t": "check", "d": 3, "tag": "refrecip", "q": "On their anniversary, Mum gave Dad a watch and Dad gave Mum a scarf. They gave themselves gifts.", "a": 0, "why": "Each gave the other a gift: They gave each other gifts."},
+    {"id": "r17", "t": "spot", "d": 2, "tag": "refrecip", "parts": ["The two friends", "hugged", "themselves", "goodbye at the airport."], "a": 2, "why": "Hugging goes across: each other."},
+    {"id": "r18", "t": "pick", "d": 1, "tag": "refrecip", "ask": "Which words are REFLEXIVE pronouns?", "o": ["myself, themselves", "each other, one another", "mine, theirs", "someone, everyone"], "why": "Reflexive pronouns end in -self or -selves."},
+    {"id": "m26", "t": "fill", "d": 2, "tag": "match", "q": "The little girl dressed ___ for the first time.", "o": ["herself", "himself", "itself"], "why": "The little girl: herself."},
+    {"id": "m27", "t": "check", "d": 2, "tag": "match", "q": "You two should be ashamed of yourself!", "a": 0, "why": "Two people spoken to: yourselves."},
+    {"id": "u23", "t": "fill", "d": 2, "tag": "uses", "q": "The ants built the huge nest ___.", "o": ["themselves", "itself", "them"], "why": "The ants did it without help: themselves."},
+    {"id": "u24", "t": "check", "d": 1, "tag": "uses", "q": "Did you make this card by you?", "a": 0, "why": "Without help, referring back to you: by yourself."},
+    {"id": "f21", "t": "fill", "d": 3, "tag": "fake", "q": "Between you and ___, I think the test was easy.", "o": ["me", "myself", "I"], "why": "After a preposition with no I in the subject: me."},
+    {"id": "f22", "t": "check", "d": 2, "tag": "fake", "q": "The girls enjoyed theirselves at the camp.", "a": 0, "why": "Themselves, not theirselves."},
+    {"id": "t21", "t": "fill", "d": 1, "tag": "two", "q": "The two neighbours greet ___ every morning.", "o": ["each other", "one another"], "why": "Two: each other."},
+    {"id": "t22", "t": "check", "d": 2, "tag": "two", "q": "The whole class wished one another a happy holiday.", "a": 1, "why": "A whole class (more than two): one another."},
+    {"id": "r19", "t": "fill", "d": 1, "tag": "refrecip", "q": "Mei and Jun waved to ___ across the field.", "o": ["each other", "themselves"], "why": "They waved across: each other."},
+    {"id": "r20", "t": "check", "d": 2, "tag": "refrecip", "q": "The two dogs sniffed each other.", "a": 1, "why": "The action goes across, two dogs: each other."},
+  ];
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson) =================
+     Needs, defined above it: LESSON_KEY, TAGS, BANK.
+     Optional: QB_BANDS = [easy, medium, tricky] questions per attempt (default 7/7/6 = 20);
+     QB_TEXT = { ask: {...}, yn: [...], right: [...], wrong: '...', speak: true, summary: {...} }.
+     Each attempt draws BAND_SIZES questions (easy, medium, tricky). The draw builds many
+     candidate quizzes and keeps the best: every tag present, 3+ of each type, balanced
+     check answers, unseen questions first. Options are shuffled; ids seen are remembered. */
+  const BAND_SIZES = (typeof QB_BANDS !== 'undefined') ? QB_BANDS : [7, 7, 6];
+  const DRAW = BAND_SIZES.reduce((a, b) => a + b, 0);
+  const TYPE_TARGET = Math.max(1, Math.min(3, Math.floor(DRAW / new Set(BANK.map(q => q.t)).size)));   // e.g. 20 Qs → 3 of each type, 10 Qs with 4 types → 2
+  const QBT = (typeof QB_TEXT !== 'undefined') ? QB_TEXT : {};
+  const ASK = Object.assign({
+    check: 'Is this sentence correct?',
+    pick:  'Pick the correct sentence.',
+    fill:  'Which choice fills the gap correctly?',
+    spot:  'Tap the part with the mistake.'
+  }, QBT.ask || {});
+  const YN = QBT.yn || ['Needs fixing', 'Correct'];
+  const RIGHT = QBT.right || ['Correct!'];
+  const WRONG = QBT.wrong || 'Not quite.';
+  const SUM = Object.assign({
+    perfect: 'A perfect run! Try another set to make sure it sticks.',
+    high: 'Strong work. Have a quick look at the areas below, then try a fresh set.',
+    mid: 'Good progress. Re-read the parts below before your next attempt.',
+    low: 'Worth another look at the lesson. Start with the areas below, then try a fresh set.',
+    review: 'Areas to review'
+  }, QBT.summary || {});
+  const CAN_SPEAK = !!QBT.speak && typeof window !== 'undefined' && !!window.speechSynthesis &&
+    typeof window.speechSynthesis.speak === 'function' && typeof SpeechSynthesisUtterance !== 'undefined';
+  function speak(text) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* no speech on this device */ }
+  }
+
+  const store = {
+    get(k, fallback) { try { const v = localStorage.getItem(LESSON_KEY + ':' + k); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+    set(k, v) { try { localStorage.setItem(LESSON_KEY + ':' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable: quiz still works */ } }
+  };
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function buildCandidate(seen) {
+    const chosen = [], tagN = {}, typeN = {};
+    let fixN = 0, okN = 0;
+    for (let band = 1; band <= 3; band++) {
+      const picks = [];
+      for (let k = 0; k < BAND_SIZES[band - 1]; k++) {
+        let best = null, bestScore = -Infinity;
+        BANK.forEach(q => {
+          if (q.d !== band || picks.includes(q)) return;
+          let s = Math.random() * 3;
+          if (!seen.has(q.id)) s += 6;
+          if (!tagN[q.tag]) s += 12;
+          s -= (typeN[q.t] || 0) * 1.2;
+          if ((typeN[q.t] || 0) < TYPE_TARGET) s += 3;   // nudge every type up to its target
+          if (q.t === 'check') { const lean = q.a === 0 ? fixN - okN : okN - fixN; if (lean >= 1) s -= 4; }
+          if (s > bestScore) { bestScore = s; best = q; }
+        });
+        if (!best) break;
+        picks.push(best);
+        tagN[best.tag] = (tagN[best.tag] || 0) + 1;
+        typeN[best.t] = (typeN[best.t] || 0) + 1;
+        if (best.t === 'check') { if (best.a === 0) fixN++; else okN++; }
+      }
+      chosen.push(...shuffle(picks));
+    }
+    return chosen;
+  }
+
+  function rateCandidate(c, seen) {
+    const tags = new Set(c.map(q => q.tag)).size;
+    const types = {};
+    c.forEach(q => types[q.t] = (types[q.t] || 0) + 1);
+    const used = [...new Set(BANK.map(q => q.t))];
+    const minType = Math.min(...used.map(t => types[t] || 0));
+    const checks = c.filter(q => q.t === 'check');
+    const lean = Math.abs(checks.filter(q => q.a === 0).length * 2 - checks.length);
+    return (tags === Object.keys(TAGS).length ? 10000 : tags * 500)
+         + (c.length === DRAW ? 5000 : 0)
+         + Math.min(minType, TYPE_TARGET) * 300
+         + (lean <= 2 ? 200 : 0)
+         + c.filter(q => !seen.has(q.id)).length * 10;
+  }
+
+  function drawQuiz() {
+    let seen = new Set(store.get('seen', []));
+    if (BANK.length - seen.size < DRAW) seen = new Set(store.get('last', []));   // new cycle, but skip the last attempt
+    let chosen = null, bestRate = -1;
+    for (let tries = 0; tries < 200; tries++) {
+      const c = buildCandidate(seen), r = rateCandidate(c, seen);
+      if (r > bestRate) { bestRate = r; chosen = c; }
+    }
+    chosen.forEach(q => seen.add(q.id));
+    store.set('seen', [...seen]);
+    store.set('last', chosen.map(q => q.id));
+    return chosen.map(q => {
+      if (q.t === 'pick' || q.t === 'fill') {
+        const opts = shuffle(q.o.map((text, i) => ({ text, ok: i === 0 })));
+        return { q, opts, answer: opts.findIndex(o => o.ok) };
+      }
+      if (q.t === 'check') return { q, opts: YN.map(text => ({ text })), answer: q.a };
+      return { q, opts: null, answer: q.a };
+    });
+  }
+
+  const listEl = document.getElementById('qbList');
+  const scoreEl = document.getElementById('qbScore');
+  const progressEl = document.getElementById('qbProgress');
+  const summaryEl = document.getElementById('qbSummary');
+  let current = [], score = 0, done = 0, missed = [];
+
+  function updateScore() {
+    scoreEl.textContent = score + ' / ' + current.length;
+    progressEl.textContent = done + ' of ' + current.length + ' answered';
+  }
+
+  /* Small or empty options are hard to see on a button, so label them. */
+  function optLabel(text) {
+    const t = text.trim();
+    if (t === '') return '<span class="qb-note">(nothing)</span>';
+    if (t === ',') return '<span class="qb-punct">,</span> <span class="qb-note">(a comma)</span>';
+    if (t === '.') return '<span class="qb-punct">.</span> <span class="qb-note">(a full stop)</span>';
+    if (t === '?') return '<span class="qb-punct">?</span> <span class="qb-note">(a question mark)</span>';
+    if (t === '!') return '<span class="qb-punct">!</span> <span class="qb-note">(an exclamation mark)</span>';
+    return esc(text);
+  }
+  function plainLabel(text) {
+    const t = text.trim();
+    return t === '' ? 'nothing' : t === ',' ? 'a comma' : t === '.' ? 'a full stop'
+      : t === '?' ? 'a question mark' : t === '!' ? 'an exclamation mark' : '"' + t + '"';
+  }
+  function sentenceWithGap(q, text) {
+    let filler = '<span class="qb-blank">___</span>';
+    if (text !== undefined) {
+      filler = text.trim() === ''
+        ? '<span class="qb-blank qb-filled qb-none">(nothing)</span>'
+        : '<span class="qb-blank qb-filled">' + esc(text) + '</span>';
+    }
+    return esc(q.q).replace('___', filler);
+  }
+
+  function render() {
+    listEl.innerHTML = '';
+    summaryEl.hidden = true;
+    current.forEach((item, i) => {
+      const q = item.q;
+      const card = document.createElement('div');
+      card.className = 'qb-card';
+      card.dataset.type = q.t;
+      let body;
+      if (q.t === 'spot') {
+        body = '<div class="qb-spot">' + q.parts.map((p, k) =>
+          '<button type="button" class="qb-part" data-k="' + k + '">' + esc(p) + '</button>').join('') + '</div>';
+      } else if (q.t === 'fill') {
+        const cols = item.opts.length;
+        body = '<p class="qb-text">' + sentenceWithGap(q) + '</p><div class="qb-opts qb-row" style="--qb-cols:' + cols + '"></div>';
+      } else if (q.t === 'check') {
+        body = '<p class="qb-text">' + esc(q.q) + '</p><div class="qb-opts qb-row"></div>';
+      } else {
+        body = (q.q ? '<p class="qb-text">' + esc(q.q) + '</p>' : '') + '<div class="qb-opts"></div>';
+      }
+      card.innerHTML =
+        (CAN_SPEAK ? '<button type="button" class="qb-speak" aria-label="Read this question aloud">🔊 Read it to me</button>' : '') +
+        '<p class="qb-num">Question ' + (i + 1) + ' of ' + current.length + '</p>' +
+        '<p class="qb-ask">' + esc(q.ask || ASK[q.t]) + '</p>' + body +
+        '<div class="qb-feedback" role="status"></div>';
+      if (CAN_SPEAK) {
+        const bits = [q.ask || ASK[q.t]];
+        if (q.t === 'spot') bits.push(q.parts.join(' '));
+        else if (q.q) bits.push(q.q.replace('___', 'blank'));
+        const sayOpt = t => { const x = t.trim(); return x === '' ? 'nothing' : x === '.' ? 'full stop' : x === ',' ? 'comma' : x === '?' ? 'question mark' : x === '!' ? 'exclamation mark' : x; };
+        if (q.t === 'pick' || q.t === 'fill') item.opts.forEach((o, j) => bits.push((q.t === 'pick' ? String.fromCharCode(65 + j) + ': ' : '') + sayOpt(o.text)));
+        if (q.t === 'check') bits.push(YN.join(', or '));
+        const spoken = bits.map(t => t.trim().replace(/[.\s]+$/, '')).filter(Boolean)
+          .map(t => /[?!]$/.test(t) ? t : t + '.').join(' ');
+        card.querySelector('.qb-speak').addEventListener('click', () => speak(spoken));
+      }
+      if (q.t === 'spot') {
+        card.querySelectorAll('.qb-part').forEach(b => b.addEventListener('click', () => answer(i, +b.dataset.k, card)));
+      } else {
+        const opts = card.querySelector('.qb-opts');
+        item.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'qb-opt';
+          b.innerHTML = (q.t === 'pick' ? '<span class="qb-letter">' + String.fromCharCode(65 + j) + '</span>' : '') + optLabel(o.text);
+          b.addEventListener('click', () => answer(i, j, card));
+          opts.appendChild(b);
+        });
+      }
+      listEl.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function answer(i, j, card) {
+    const item = current[i];
+    if (item.done) return;
+    item.done = true; done++;
+    const q = item.q, ok = j === item.answer;
+    if (ok) score++; else missed.push(q.tag);
+    card.querySelectorAll(q.t === 'spot' ? '.qb-part' : '.qb-opt').forEach((b, k) => {
+      b.disabled = true;
+      if (k === j) b.classList.add(ok ? 'qb-correct' : 'qb-incorrect');
+      else if (k === item.answer && !ok) b.classList.add('qb-reveal');
+    });
+    if (q.t === 'fill') card.querySelector('.qb-text').innerHTML = sentenceWithGap(q, item.opts[j].text);
+    let right;
+    if (q.t === 'spot') right = 'The mistake is in "' + esc(q.parts[item.answer]) + '".';
+    else if (q.t === 'pick') right = 'The answer is ' + String.fromCharCode(65 + item.answer) + '.';
+    else right = 'The answer is ' + esc(plainLabel(item.opts[item.answer].text)) + '.';
+    const fb = card.querySelector('.qb-feedback');
+    fb.classList.add('qb-show', ok ? 'qb-fb-ok' : 'qb-fb-no');
+    fb.innerHTML = '<span class="qb-verdict">' + (ok ? RIGHT[Math.floor(Math.random() * RIGHT.length)] : WRONG + ' ' + right) + '</span>' + esc(q.why);
+    updateScore();
+    if (done === current.length) showSummary();
+  }
+
+  function showSummary() {
+    const best = Math.max(store.get('best', 0), score);
+    store.set('best', best);
+    const attempts = store.get('attempts', 0) + 1;
+    store.set('attempts', attempts);
+    const counts = {};
+    missed.forEach(t => counts[t] = (counts[t] || 0) + 1);
+    const areas = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const n = current.length;
+    let msg;
+    if (score === n) msg = SUM.perfect;
+    else if (score >= Math.ceil(n * 0.8)) msg = SUM.high;
+    else if (score >= Math.ceil(n * 0.6)) msg = SUM.mid;
+    else msg = SUM.low;
+    summaryEl.innerHTML =
+      '<h3>You scored ' + score + ' / ' + n + '</h3><p>' + msg + '</p>' +
+      (areas.length ? '<p class="qb-sum-label">' + esc(SUM.review) + '</p><ul class="qb-areas">' + areas.map(t =>
+        '<li><a href="' + TAGS[t].href + '">' + esc(TAGS[t].label) + '</a><span>' + counts[t] + ' wrong</span></li>').join('') + '</ul>' : '') +
+      '<p class="qb-meta">Attempts on this device: ' + attempts + ' · Best score: ' + best + ' / ' + n + '</p>' +
+      '<button type="button" class="qb-go" id="qbAgain">Try ' + n + ' new questions</button>';
+    summaryEl.hidden = false;
+    document.getElementById('qbAgain').addEventListener('click', () => { newQuiz(); listEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    summaryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function newQuiz() {
+    current = drawQuiz(); score = 0; done = 0; missed = [];
+    render();
+  }
+
+  const bankEl = document.getElementById('qbBank'), drawEl = document.getElementById('qbDraw');
+  if (bankEl) bankEl.textContent = BANK.length;
+  if (drawEl) drawEl.textContent = DRAW;
+  document.getElementById('qbNew').addEventListener('click', () => {
+    newQuiz();
+    listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  newQuiz();
+  } /* qb-end */
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Right Adaptor: Relative Pronouns</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Wix+Madefor+Text:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EDEFF3;            /* travel-shop grey */
+    --surface: #FFFFFF;
+    --ink: #161B26;
+    --ink-soft: #4E5668;
+    --ppl: #C0392B;           /* people: who / whom */
+    --ppl-soft: #F8DEDA;
+    --thing: #1F6FB2;         /* things & animals: which */
+    --thing-soft: #DCEAF7;
+    --place: #2E7D4F;         /* places: where */
+    --place-soft: #DCF0E3;
+    --own: #8A4BB8;           /* owners: whose */
+    --own-soft: #EEE1F7;
+    --any: #A15C00;           /* that: people, animals, things */
+    --any-soft: #F7E8CF;
+    --plug: #2B303B;
+    --right: #1F7A45;   --right-soft: #DDF1E4;
+    --wrong: #B3261E;   --wrong-soft: #F8DEDC;
+    --rule: rgba(22,27,38,0.14);
+    --font-display: 'Russo One', 'Arial Black', sans-serif;
+    --font-body: 'Wix Madefor Text', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10131A; --surface: #1A1F29; --ink: #EDEFF3; --ink-soft: #AAB2C2;
+      --ppl: #F08A7E; --ppl-soft: #3D1C18;
+      --thing: #84B9EC; --thing-soft: #152B42;
+      --place: #74CF99; --place-soft: #14301F;
+      --own: #C9A0EC; --own-soft: #2D1C3C;
+      --any: #F0B45A; --any-soft: #3A2A10;
+      --plug: #000000;
+      --right: #6FD49A; --right-soft: #17321F;
+      --wrong: #F08A82; --wrong-soft: #3A1E1C;
+      --rule: rgba(237,239,243,0.15);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10131A; --surface: #1A1F29; --ink: #EDEFF3; --ink-soft: #AAB2C2;
+    --ppl: #F08A7E; --ppl-soft: #3D1C18;
+    --thing: #84B9EC; --thing-soft: #152B42;
+    --place: #74CF99; --place-soft: #14301F;
+    --own: #C9A0EC; --own-soft: #2D1C3C;
+    --any: #F0B45A; --any-soft: #3A2A10;
+    --plug: #000000;
+    --right: #6FD49A; --right-soft: #17321F;
+    --wrong: #F08A82; --wrong-soft: #3A1E1C;
+    --rule: rgba(237,239,243,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 28px 18px 64px; }
+  section { margin-bottom: 52px; }
+  h1, h2 { font-family: var(--font-display); font-weight: 400; }
+  h2 { font-size: 30px; line-height: 1.1; margin: 0 0 8px; }
+  h3 { font-weight: 700; font-size: 18px; margin: 0 0 8px; }
+  p { line-height: 1.6; }
+  .sub { color: var(--ink-soft); margin: 0 0 20px; max-width: 60ch; }
+  :focus-visible { outline: 3px solid var(--thing); outline-offset: 2px; }
+  .k-p { color: var(--ppl); font-weight: 700; } .k-t { color: var(--thing); font-weight: 700; } .k-l { color: var(--place); font-weight: 700; } .k-o { color: var(--own); font-weight: 700; } .k-a { color: var(--any); font-weight: 700; }
+  .cl { border-bottom: 2px dotted var(--ink-soft); }
+  .bad { color: var(--wrong); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .good { color: var(--right); font-weight: 700; }
+  .why { color: var(--ink-soft); font-size: 15.5px; }
+
+  .back-link { display: inline-block; margin: 0 0 22px; padding: 9px 16px; min-height: 40px; font-weight: 700; font-size: 14px; color: #fff; text-decoration: none; background: var(--plug); border-radius: 4px; }
+  .book-ref { display: inline-block; margin-left: 8px; font-size: 13px; color: var(--ink-soft); }
+
+  /* Three-pin socket: the lesson's motif */
+  .socket { display: inline-flex; gap: 5px; align-items: center; padding: 5px 8px; border-radius: 6px; background: var(--plug); vertical-align: middle; }
+  .socket i { display: block; width: 5px; height: 11px; background: #fff; border-radius: 1px; }
+  .socket i:first-child { width: 11px; height: 5px; }
+  .card { background: var(--surface); border-radius: 12px; padding: 16px 18px; border: 1px solid var(--rule); }
+  .card p { margin: 6px 0; }
+  .card.cp { border-top: 6px solid var(--ppl); } .card.ct { border-top: 6px solid var(--thing); } .card.cl2 { border-top: 6px solid var(--place); } .card.co { border-top: 6px solid var(--own); } .card.ca { border-top: 6px solid var(--any); }
+
+  /* ---------- Hero ---------- */
+  header.hero { margin-bottom: 52px; }
+  .hero h1 { font-size: clamp(42px, 12vw, 70px); line-height: 1; margin: 0 0 14px; }
+  .hero h1 span { color: var(--thing); }
+  .lead { font-size: 18px; max-width: 60ch; margin: 0 0 22px; }
+  .shop { background: var(--surface); border-radius: 14px; padding: 16px; border: 1px solid var(--rule); }
+  .s-top { display: flex; justify-content: space-between; font-family: var(--font-display); font-size: 15px; color: var(--ink-soft); }
+  .noun { display: flex; align-items: center; gap: 12px; margin: 12px 0 6px; padding: 10px 12px; border-radius: 12px; background: var(--bg); }
+  .noun .ic { font-size: 30px; }
+  .noun .nm { font-weight: 700; font-size: 20px; }
+  .noun .ty { margin-left: auto; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+  .s-line { font-size: clamp(19px, 5.2vw, 22px); line-height: 1.5; margin: 8px 0 4px; font-weight: 500; }
+  .s-line .gap { display: inline-block; min-width: 3em; border-bottom: 3px solid var(--ink); text-align: center; }
+  .s-line .gap.ok { border-color: var(--right); color: var(--right); font-weight: 700; }
+  .s-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  @media (max-width: 440px) { .s-opts { grid-template-columns: 1fr 1fr; } }
+  .sbtn { font: inherit; font-weight: 700; font-size: 18px; min-height: 52px; border-radius: 10px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; }
+  .sbtn:disabled { opacity: .4; cursor: default; }
+  .sbtn.ok { background: #1F7A45; border-color: #1F7A45; color: #fff; opacity: 1; }
+  .s-msg { margin: 12px 2px 6px; min-height: 76px; font-size: 16px; }
+  .s-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .s-count { font-size: 13px; color: var(--ink-soft); }
+  .next { font: inherit; font-weight: 700; font-size: 15px; min-height: 44px; padding: 10px 18px; border-radius: 6px; border: none; background: var(--plug); color: #fff; cursor: pointer; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .next, :root:not([data-theme="light"]) .back-link { background: var(--thing); color: #10131A; } }
+  :root[data-theme="dark"] .next, :root[data-theme="dark"] .back-link { background: var(--thing); color: #10131A; }
+
+  /* ---------- Tables ---------- */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
+  .tbl { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 16.5px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--rule); }
+  th { font-size: 13.5px; color: var(--ink-soft); font-weight: 700; }
+  td:first-child { font-family: var(--font-display); font-size: 18px; width: 38%; }
+  td .fits { display: block; font-family: var(--font-body); font-size: 14px; color: var(--ink-soft); }
+  .stack { display: grid; gap: 18px; }
+  .ex { margin: 4px 0; }
+
+  /* ---------- Pin This Up ---------- */
+  .summary ul { margin: 0 0 14px; padding-left: 18px; line-height: 1.7; }
+  .chant { font-family: var(--font-display); font-size: 22px; line-height: 1.35; margin: 0; }
+  footer { text-align: center; color: var(--ink-soft); font-size: 13px; margin-top: 30px; }
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson; qb- prefix avoids clashes) ================= */
+  .qb { --qb-cols: 2; }
+  .qb-bar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; margin: 0 0 18px; border-radius: var(--qb-radius);
+    background: var(--qb-bar); color: var(--qb-bar-ink);
+  }
+  .qb-label { font-size: 12.5px; opacity: 0.8; }
+  .qb-score { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 28px; line-height: 1.05; }
+  .qb-progress { font-size: 12.5px; opacity: 0.85; margin-top: 2px; }
+  .qb-new {
+    font: inherit; font-weight: 700; font-size: 14px; padding: 10px 16px; min-height: 44px;
+    border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer;
+  }
+  .qb-list, .qb-summary { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 96px); }
+  .qb-card {
+    background: var(--qb-card); border: var(--qb-card-border); box-shadow: var(--qb-card-shadow);
+    border-radius: var(--qb-radius); padding: 16px 16px 14px; margin: 0 0 14px; color: var(--qb-ink);
+  }
+  .qb-speak {
+    float: right; margin: -4px 0 6px 10px; font: inherit; font-size: 13.5px; font-weight: 700;
+    padding: 7px 12px; min-height: 38px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--qb-accent); background: var(--qb-accent-soft); color: var(--qb-ink);
+  }
+  .qb-num { font-size: 12.5px; color: var(--qb-soft); margin: 0 0 4px; }
+  .qb-ask { font-size: 13.5px; font-weight: 700; color: var(--qb-accent); margin: 0 0 6px; }
+  .qb-text { font-size: var(--qb-text-size, 16.5px); line-height: 1.6; margin: 0 0 14px; }
+  .qb-blank {
+    display: inline-block; min-width: 60px; padding: 0 3px; text-align: center;
+    border-bottom: 2.5px dashed var(--qb-soft); color: var(--qb-soft);
+  }
+  .qb-blank.qb-filled { border-bottom-style: solid; border-bottom-color: var(--qb-accent); color: var(--qb-accent); font-weight: 700; }
+  .qb-blank.qb-none { font-style: italic; font-weight: 400; }
+  .qb-opts { display: flex; flex-direction: column; gap: 9px; }
+  .qb-opts.qb-row { display: grid; grid-template-columns: repeat(var(--qb-cols), minmax(0, 1fr)); }
+  .qb-opt {
+    font: inherit; font-size: var(--qb-opt-size, 15.5px); line-height: 1.45; text-align: left; color: var(--qb-ink);
+    padding: 11px 14px; min-height: var(--qb-tap, 46px); border-radius: var(--qb-radius-opt);
+    border: 2px solid var(--qb-rule); background: var(--qb-page); cursor: pointer;
+  }
+  .qb-row .qb-opt { text-align: center; font-weight: 600; padding-left: 6px; padding-right: 6px; }
+  .qb-opt:not(:disabled):hover { border-color: var(--qb-accent); }
+  .qb-opt:disabled, .qb-part:disabled { cursor: default; }
+  .qb-letter { font-family: var(--qb-font); font-weight: var(--qb-font-weight); margin-right: 10px; color: var(--qb-accent); }
+  .qb-note { font-size: 12.5px; font-weight: 400; color: var(--qb-soft); }
+  .qb-punct { font-size: 22px; line-height: 0; font-weight: 700; }
+  .qb-spot { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 0 0 4px; }
+  .qb-part {
+    font: inherit; font-size: var(--qb-opt-size, 16px); line-height: 1.35; text-align: left; color: var(--qb-ink); cursor: pointer;
+    background: var(--qb-accent-soft); border: none; border-bottom: 3px dashed var(--qb-accent);
+    border-radius: 4px 4px 0 0; padding: 7px 9px; min-height: 40px;
+  }
+  .qb-opt.qb-correct, .qb-opt.qb-reveal { background: var(--qb-right-soft); border-color: var(--qb-right); }
+  .qb-opt.qb-incorrect { background: var(--qb-wrong-soft); border-color: var(--qb-wrong); }
+  .qb-part.qb-correct, .qb-part.qb-reveal { background: var(--qb-right-soft); border-bottom: 3px solid var(--qb-right); }
+  .qb-part.qb-incorrect { background: var(--qb-wrong-soft); border-bottom: 3px solid var(--qb-wrong); }
+  .qb-feedback { display: none; margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--qb-rule); font-size: 14px; line-height: 1.55; }
+  .qb-feedback.qb-show { display: block; }
+  .qb-verdict { display: block; font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 18px; margin-bottom: 2px; }
+  .qb-fb-ok .qb-verdict { color: var(--qb-right); }
+  .qb-fb-no .qb-verdict { color: var(--qb-wrong); }
+  .qb-summary {
+    background: var(--qb-card); color: var(--qb-ink); border: 3px solid var(--qb-accent);
+    border-radius: var(--qb-radius); padding: 18px 20px; margin-top: 8px;
+  }
+  .qb-summary h3 { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 30px; line-height: 1.1; margin: 0 0 6px; color: var(--qb-accent); }
+  .qb-summary p { margin: 0 0 10px; line-height: 1.55; }
+  .qb-sum-label { font-weight: 700; margin-top: 14px !important; }
+  .qb-areas { list-style: none; margin: 0 0 12px; padding: 0; }
+  .qb-areas li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--qb-rule); }
+  .qb-areas a { color: var(--qb-ink); font-weight: 600; }
+  .qb-areas span { color: var(--qb-wrong); font-weight: 700; white-space: nowrap; }
+  .qb-meta { font-size: 13px; color: var(--qb-soft); }
+  .qb-go {
+    font: inherit; font-weight: 700; font-size: 16px; width: 100%; min-height: 50px; margin-top: 4px; cursor: pointer;
+    border: none; border-radius: var(--qb-radius); background: var(--qb-accent); color: var(--qb-on-accent);
+  }
+
+  /* Theme the quiz engine through these tokens only. */
+  :root {
+    --qb-page: var(--bg);
+    --qb-card: var(--surface);
+    --qb-ink: var(--ink);
+    --qb-soft: var(--ink-soft);
+    --qb-accent: var(--thing);
+    --qb-accent-soft: var(--thing-soft);
+    --qb-on-accent: #FFFFFF;
+    --qb-right: var(--right);
+    --qb-right-soft: var(--right-soft);
+    --qb-wrong: var(--wrong);
+    --qb-wrong-soft: var(--wrong-soft);
+    --qb-rule: var(--rule);
+    --qb-bar: var(--plug);
+    --qb-bar-ink: #FFFFFF;
+    --qb-font: var(--font-display);
+    --qb-font-weight: 400;
+    --qb-radius: 12px;
+    --qb-radius-opt: 10px;
+    --qb-card-border: 1px solid var(--rule);
+    --qb-card-shadow: none;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --qb-on-accent: #10131A; } }
+  :root[data-theme="dark"] { --qb-on-accent: #10131A; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index.html#upper">← Back to the shelf</a><span class="book-ref">Lesson 25 · Book 3H</span>
+
+  <!-- 1. HERO -->
+  <header class="hero">
+    <h1>The Right <span>Adaptor</span></h1>
+    <p class="lead">Fly to London with a Singapore plug and it won't fit the socket. You need the right <b>adaptor</b>. A <b>relative clause</b> is extra information you want to plug into a noun: <i>The boy <span class="cl">had been missing for a week</span></i>. The <b>relative pronoun</b> is the adaptor that makes it fit, and each kind of noun needs its own: <span class="k-p">who</span> for people, <span class="k-t">which</span> for things and animals, <span class="k-l">where</span> for places, <span class="k-o">whose</span> for owners. <i>The boy <span class="k-p">who</span> <span class="cl">had been missing for a week</span> has been found.</i></p>
+    <div class="shop" aria-live="polite">
+      <div class="s-top"><span><span class="socket" aria-hidden="true"><i></i><i></i><i></i></span> Socket <span id="aNo">1</span></span><span id="aCount"></span></div>
+      <div class="noun"><span class="ic" id="aIc" aria-hidden="true"></span><span class="nm" id="aNm"></span><span class="ty" id="aTy"></span></div>
+      <p class="s-line" id="aLine"></p>
+      <div class="s-opts" id="aOpts"></div>
+      <p class="s-msg" id="aMsg"></p>
+      <div class="s-foot"><span class="s-count">What kind of socket is the noun? Pick the adaptor that fits.</span><button class="next" type="button" id="aNext">Next socket →</button></div>
+    </div>
+  </header>
+
+  <!-- 2. THE RULE -->
+  <section id="rule">
+    <h2>The adaptor chart</h2>
+    <p class="sub">We use relative pronouns to introduce clauses. The clause tells us more about the noun just before it. This is your book's table.</p>
+    <div class="card"><div class="tbl">
+      <table>
+        <tr><th>Adaptor fits…</th><th>Example</th></tr>
+        <tr><td class="k-p">who, whom<span class="fits">people</span></td><td>The boy <b>who</b> had been missing for a week has been found.</td></tr>
+        <tr><td class="k-o">whose<span class="fits">people, animals (owning something)</span></td><td>The girl <b>whose</b> handbag was stolen has no money to go home.</td></tr>
+        <tr><td class="k-t">which<span class="fits">things, animals</span></td><td>The ball <b>which</b> my brother found belongs to my friend.</td></tr>
+        <tr><td class="k-l">where<span class="fits">places</span></td><td>This is the house <b>where</b> my grandfather was born.</td></tr>
+        <tr><td class="k-a">that<span class="fits">people, animals, things</span></td><td>The mirror <b>that</b> I bought yesterday has disappeared.</td></tr>
+      </table>
+    </div>
+    <p class="why"><b>Three steps:</b> ① find the noun just before the gap; ② is it a person, a thing/animal, a place, or an owner of something? ③ plug in the matching adaptor.</p></div>
+  </section>
+
+  <!-- 3. TRAPS -->
+  <section id="traps">
+    <h2>Three blown fuses</h2>
+    <p class="sub">The mistakes that lose the most marks.</p>
+    <div class="stack">
+      <div class="card cp" id="whom"><h3>Fuse 1: Who or whom? (and never "which" for people)</h3>
+        <p><span class="k-p">who</span> = the person <b>does</b> the action: The boy <b>who</b> <i>won</i> the race…</p>
+        <p><span class="k-p">whom</span> = the action <b>happens to</b> the person: The woman <b>whom</b> <i>you met</i> yesterday… (you met <b>her</b>)</p>
+        <p><span class="bad">The boy whom won the race</span> → <span class="good">The boy who won the race</span></p>
+        <p><span class="bad">The man which lives upstairs</span> → <span class="good">The man who lives upstairs</span></p>
+        <p class="why"><b>Test:</b> answer with he/she or him/her. "<i>He</i> won" → who. "You met <i>her</i>" → whom. After a preposition, it's whom: <i>the teacher to <b>whom</b> I gave my essay</i>.</p>
+      </div>
+      <div class="card cl2" id="where"><h3>Fuse 2: Where or which, for a place?</h3>
+        <p>Use <span class="k-l">where</span> when it means "<b>there / in it / at it</b>": the park <b>where</b> we played (we played <i>there</i>).</p>
+        <p>Use <span class="k-t">which</span> when the place itself is the thing you visit, see or go to: the museum <b>which</b> we visited (we visited <i>it</i>).</p>
+        <p><span class="bad">The zoo where we visited</span> → <span class="good">The zoo which we visited</span></p>
+        <p><span class="bad">The café where we went to</span> → <span class="good">The café where we went</span> or <span class="good">The café which we went to</span></p>
+        <p class="why">If the clause ends with <i>to, at, in</i>, the adaptor is <b>which</b>: <i>the hotel which we stayed at</i>.</p>
+      </div>
+      <div class="card co" id="whose"><h3>Fuse 3: Whose shows owning</h3>
+        <p><span class="k-o">whose</span> replaces <i>his, her, its, their</i>: I know a boy. <i>His</i> father is a pilot. → I know a boy <b>whose</b> father is a pilot.</p>
+        <p><span class="bad">who's father</span> (= who is father) · <span class="bad">who his father</span> · <span class="bad">that's bag</span> → <span class="good">whose</span></p>
+        <p class="why">Whose works for animals too: <i>the bird <b>whose</b> wing was broken</i>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CASES -->
+  <section id="cases">
+    <h2>Every socket in the shop</h2>
+    <div class="two">
+      <div class="card ct" id="which"><h3><span class="k-t">which</span>: things and animals</h3>
+        <p class="ex">The cake <b>which</b> Mum baked was delicious.</p>
+        <p class="ex">The otters <b>which</b> live in the Singapore River come out at dusk.</p>
+        <p class="ex">The bus <b>which</b> goes to Changi Village is always crowded.</p>
+        <p class="why"><span class="bad">The parcel who arrived</span> → <span class="good">The parcel which arrived</span></p>
+      </div>
+      <div class="card ca" id="that"><h3><span class="k-a">that</span>: the universal adaptor</h3>
+        <p class="ex">The mirror <b>that</b> I bought yesterday has disappeared.</p>
+        <p class="ex">The girl <b>that</b> won the spelling bee is in my class.</p>
+        <p class="ex">The puppy <b>that</b> followed me home is so cute!</p>
+        <p class="why">That fits people, animals and things, but it can't show owning: <span class="bad">the boy that's bag</span> → <span class="good">the boy whose bag</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SPECIAL CASES -->
+  <section id="specials">
+    <h2>Wiring two sentences into one</h2>
+    <p class="sub">PSLE synthesis often asks you to join sentences with a relative pronoun. The quiz checks this too.</p>
+    <div class="card" id="join">
+      <p>The relative pronoun <b>replaces</b> a word in the second sentence. Don't keep both!</p>
+      <p>I have a friend. <u>She</u> speaks four languages. → I have a friend <b class="k-p">who</b> speaks four languages. <span class="bad">who she speaks</span></p>
+      <p>This is the bag. I bought <u>it</u> in Bangkok. → This is the bag <b class="k-t">which</b> I bought in Bangkok. <span class="bad">which I bought it</span></p>
+      <p>This is the shop. My mother works <u>there</u>. → This is the shop <b class="k-l">where</b> my mother works. <span class="bad">where … works there</span></p>
+      <p>I know a boy. <u>His</u> father is a pilot. → I know a boy <b class="k-o">whose</b> father is a pilot.</p>
+      <p class="why">The relative clause sits right after the noun it describes: <i>The boy <span class="cl">who had been missing for a week</span> has been found.</i></p>
+    </div>
+  </section>
+
+  <!-- 6. PRACTICE -->
+  <section id="practice">
+    <h2>Power on</h2>
+    <p class="sub">Each attempt draws <span id="qbDraw">20</span> questions from a bank of <span id="qbBank">115</span>, so every try is different. Finish them all to see which sockets to check again.</p>
+    <div class="qb" id="qb">
+      <div class="qb-bar">
+        <div><div class="qb-label">Your score</div><div class="qb-score" id="qbScore">0 / 20</div><div class="qb-progress" id="qbProgress">0 of 20 answered</div></div>
+        <button class="qb-new" id="qbNew" type="button">New quiz</button>
+      </div>
+      <div class="qb-list" id="qbList"></div>
+      <div class="qb-summary" id="qbSummary" hidden></div>
+    </div>
+  </section>
+
+  <!-- 7. PIN THIS UP -->
+  <section class="summary">
+    <h2>Pin This Up</h2>
+    <div class="card">
+      <ul>
+        <li><span class="k-p">who</span> (does it) / <span class="k-p">whom</span> (it happens to them): people</li>
+        <li><span class="k-t">which</span>: things and animals · <span class="k-a">that</span>: people, animals, things</li>
+        <li><span class="k-l">where</span>: places, when it means "there" · visited / went to it → <span class="k-t">which</span></li>
+        <li><span class="k-o">whose</span>: owning (his, her, its, their). Never who's or that's.</li>
+        <li>Joining sentences: the relative pronoun replaces she / it / there / his. Don't keep both.</li>
+      </ul>
+      <p class="chant">Person, thing, place or owner?<br>Plug the right one in, it's a winner!</p>
+    </div>
+  </section>
+
+  <footer>My Grammar Shelf · Lesson 25 · Book 3H</footer>
+</div>
+
+<script>
+(function () {
+  /* ---------- Hero: find the adaptor ---------- */
+  const P = ['👤', 'person'], T = ['📦', 'thing'], A = ['🐾', 'animal'], L = ['📍', 'place'], O = ['🔑', 'owner'];
+  const SOCKETS = [
+    { n: 'the boy', k: P, a: 'The boy', b: 'had been missing for a week has been found.', o: ['who', 'which', 'where', 'whose'], m: 'A person doing the action: <b>who</b>.' },
+    { n: 'the ball', k: T, a: 'The ball', b: 'my brother found belongs to my friend.', o: ['which', 'who', 'where', 'whose'], m: 'A thing: <b>which</b> (or that).' },
+    { n: 'the girl + her handbag', k: O, a: 'The girl', b: 'handbag was stolen has no money to go home.', o: ['whose', 'who', 'who\'s', 'which'], m: 'Her handbag: an owner, so <b>whose</b>.' },
+    { n: 'the house', k: L, a: 'This is the house', b: 'my grandfather was born.', o: ['where', 'which', 'who', 'whose'], m: 'He was born <i>there</i>: <b>where</b>.' },
+    { n: 'the white tigers', k: A, a: 'The white tigers', b: 'came from Indonesia are very heavy.', o: ['which', 'who', 'where', 'whose'], m: 'Animals: <b>which</b> (or that).' },
+    { n: 'the woman', k: P, a: 'The woman', b: 'you met yesterday is my neighbour.', o: ['whom', 'which', 'where', 'whose'], m: 'You met <i>her</i>: the action happens to her, so <b>whom</b>.' },
+    { n: 'the museum', k: L, a: 'The museum', b: 'we visited has a dinosaur exhibit.', o: ['which', 'where', 'who', 'whose'], m: 'Tricky! We visited <i>it</i> (not "visited there"), so <b>which</b>.' },
+    { n: 'the cat + its tail', k: O, a: 'The cat', b: 'tail is fluffy is called Mochi.', o: ['whose', 'which', 'who\'s', 'where'], m: 'Its tail: <b>whose</b> works for animals too.' },
+    { n: 'the hawker centre', k: L, a: 'We ate at the hawker centre', b: 'my parents first met.', o: ['where', 'which', 'who', 'whose'], m: 'They met <i>there</i>: <b>where</b>.' },
+    { n: 'the mirror', k: T, a: 'The mirror', b: 'I bought yesterday has disappeared.', o: ['that', 'who', 'where', 'whose'], m: 'A thing: <b>that</b> (or which), the universal adaptor.' }
+  ];
+  let si = 0;
+  const ic = document.getElementById('aIc'), nm = document.getElementById('aNm'), ty = document.getElementById('aTy'), line = document.getElementById('aLine'), opts = document.getElementById('aOpts'), msg = document.getElementById('aMsg');
+  const no = document.getElementById('aNo'), cnt = document.getElementById('aCount');
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  function show() {
+    const S = SOCKETS[si];
+    no.textContent = si + 1; cnt.textContent = (si + 1) + ' of ' + SOCKETS.length;
+    ic.textContent = S.k[0]; nm.textContent = S.n; ty.textContent = S.k[1];
+    line.innerHTML = esc(S.a) + ' <span class="gap" id="aGap">?</span> ' + esc(S.b);
+    msg.textContent = 'Which adaptor fits this socket?';
+    opts.innerHTML = '';
+    shuffle(S.o).forEach(o => {
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'sbtn'; btn.textContent = o;
+      btn.addEventListener('click', () => {
+        if (o === S.o[0]) {
+          btn.classList.add('ok'); opts.querySelectorAll('button').forEach(x => x.disabled = true);
+          const g = document.getElementById('aGap'); g.textContent = o; g.classList.add('ok');
+          msg.innerHTML = '<b>Power on! ⚡</b> ' + S.m;
+        } else {
+          btn.disabled = true;
+          msg.innerHTML = '<b>Doesn\'t fit.</b> Look at the socket: person, thing, animal, place or owner? For places, ask: does it mean "there"?';
+        }
+      });
+      opts.appendChild(btn);
+    });
+  }
+  document.getElementById('aNext').addEventListener('click', () => { si = (si + 1) % SOCKETS.length; show(); });
+  show();
+
+  { /* qb-start: quiz engine in its own scope, so its names can't clash with the lesson's */
+  /* ================= QUIZ: question bank (115 questions) ================= */
+  const LESSON_KEY = "shelf-l25";
+  const QB_TEXT = {"ask": {"check": "Is this correct?", "pick": "Pick the correct answer.", "fill": "Which word fills the gap?", "spot": "Tap the part with the mistake."}, "yn": ["Needs fixing", "Correct"], "summary": {"review": "Sockets to check again"}};
+  const TAGS = {
+    who: { label: "Fuse 1: who or whom (people)", href: '#whom' },
+    which: { label: "which: things and animals", href: '#which' },
+    whose: { label: "Fuse 3: whose shows owning", href: '#whose' },
+    where: { label: "Fuse 2: where or which for places", href: '#where' },
+    that: { label: "that: the universal adaptor", href: '#that' },
+    join: { label: "Joining two sentences", href: '#join' },
+  };
+  const BANK = [
+    {"id": "w01", "t": "fill", "d": 1, "tag": "who", "q": "The boy ___ had been missing for a week has been found.", "o": ["who", "which", "where"], "why": "A person doing the action: who."},
+    {"id": "w02", "t": "fill", "d": 1, "tag": "who", "q": "The girl ___ sits next to me is from Malaysia.", "o": ["who", "which", "whose"], "why": "A person: who."},
+    {"id": "w03", "t": "fill", "d": 1, "tag": "who", "q": "I thanked the cleaner ___ found my wallet.", "o": ["who", "which", "where"], "why": "A person: who."},
+    {"id": "w04", "t": "fill", "d": 2, "tag": "who", "q": "The pupils ___ scored full marks received a certificate.", "o": ["who", "which", "whose"], "why": "People: who."},
+    {"id": "w05", "t": "fill", "d": 2, "tag": "who", "q": "The woman ___ you met yesterday is my neighbour.", "o": ["whom", "which", "where"], "why": "A person who receives the action (you met her): whom."},
+    {"id": "w06", "t": "fill", "d": 2, "tag": "who", "q": "The coach ___ the players respect most is Mr Rahman.", "o": ["whom", "which", "whose"], "why": "The players respect him: whom."},
+    {"id": "w07", "t": "fill", "d": 3, "tag": "who", "q": "Mdm Wong is the teacher to ___ I gave my essay.", "o": ["whom", "who", "which"], "why": "After a preposition (to), use whom for a person."},
+    {"id": "w08", "t": "fill", "d": 3, "tag": "who", "q": "The boy ___ forgot his homework had to stay back after school.", "o": ["who", "whom", "which"], "why": "The boy did the action (forgot): who, not whom."},
+    {"id": "w09", "t": "check", "d": 1, "tag": "who", "q": "The man which lives upstairs is a chef.", "a": 0, "why": "A person: The man who lives upstairs."},
+    {"id": "w10", "t": "check", "d": 2, "tag": "who", "q": "The nurse who looked after Grandma was very kind.", "a": 1, "why": "A person: who."},
+    {"id": "w11", "t": "check", "d": 3, "tag": "who", "q": "The boy whom won the race is my cousin.", "a": 0, "why": "He did the action (won), so use who: The boy who won the race."},
+    {"id": "w12", "t": "spot", "d": 2, "tag": "who", "parts": ["The players", "which", "won the match", "celebrated loudly."], "a": 1, "why": "People: who."},
+    {"id": "w13", "t": "spot", "d": 3, "tag": "who", "parts": ["The actor", "whom", "starred in the film", "visited our school."], "a": 1, "why": "He did the action (starred): who."},
+    {"id": "w14", "t": "pick", "d": 2, "tag": "who", "ask": "Which relative pronouns are used for PEOPLE?", "o": ["who, whom", "which, where", "where, whose", "which only"], "why": "Who and whom are for people (and that too)."},
+    {"id": "w15", "t": "pick", "d": 3, "tag": "who", "ask": "Pick the correct sentence.", "o": ["The doctor whom we visited was friendly.", "The doctor which we visited was friendly.", "The doctor where we visited was friendly."], "why": "A person who receives the action (we visited her): whom."},
+    {"id": "h01", "t": "fill", "d": 1, "tag": "which", "q": "The ball ___ my brother found belongs to my friend.", "o": ["which", "who", "where"], "why": "A thing: which."},
+    {"id": "h02", "t": "fill", "d": 1, "tag": "which", "q": "The cake ___ Mum baked was delicious.", "o": ["which", "who", "whom"], "why": "A thing: which."},
+    {"id": "h03", "t": "fill", "d": 1, "tag": "which", "q": "The white tigers ___ came from Indonesia are very heavy.", "o": ["which", "who", "whom"], "why": "Animals: which."},
+    {"id": "h04", "t": "fill", "d": 2, "tag": "which", "q": "The bus ___ goes to Changi Village is always crowded.", "o": ["which", "who", "whose"], "why": "A thing: which."},
+    {"id": "h05", "t": "fill", "d": 2, "tag": "which", "q": "The book ___ I borrowed from the library is overdue.", "o": ["which", "whom", "where"], "why": "A thing (I borrowed it): which."},
+    {"id": "h06", "t": "fill", "d": 2, "tag": "which", "q": "The otters ___ live in the Singapore River are often seen at dusk.", "o": ["which", "whom", "where"], "why": "Animals: which."},
+    {"id": "h07", "t": "fill", "d": 3, "tag": "which", "q": "The laptop ___ Dad bought last year has stopped working.", "o": ["which", "who", "where"], "why": "A thing: which."},
+    {"id": "h08", "t": "check", "d": 1, "tag": "which", "q": "The kite which I made flew very high.", "a": 1, "why": "A thing: which."},
+    {"id": "h09", "t": "check", "d": 2, "tag": "which", "q": "The parcel who arrived this morning is for you.", "a": 0, "why": "A thing: The parcel which arrived."},
+    {"id": "h10", "t": "check", "d": 2, "tag": "which", "q": "The dog which barked all night belongs to Mr Lim.", "a": 1, "why": "An animal: which."},
+    {"id": "h11", "t": "spot", "d": 2, "tag": "which", "parts": ["The phone", "who", "I lost", "has been found."], "a": 1, "why": "A thing: which."},
+    {"id": "h12", "t": "spot", "d": 3, "tag": "which", "parts": ["The flowers", "whom", "Grandma planted", "are blooming."], "a": 1, "why": "Things: which."},
+    {"id": "h13", "t": "pick", "d": 1, "tag": "which", "ask": "Which relative pronoun is used for THINGS and ANIMALS?", "o": ["which", "who", "whom", "where"], "why": "Which is for things and animals."},
+    {"id": "h14", "t": "pick", "d": 3, "tag": "which", "ask": "Pick the correct sentence.", "o": ["The song which we sang won first prize.", "The song who we sang won first prize.", "The song whom we sang won first prize."], "why": "A thing: which."},
+    {"id": "s01", "t": "fill", "d": 1, "tag": "whose", "q": "The girl ___ handbag was stolen has no money to go home.", "o": ["whose", "who", "which"], "why": "Her handbag: whose."},
+    {"id": "s02", "t": "fill", "d": 1, "tag": "whose", "q": "That is the boy ___ father is a pilot.", "o": ["whose", "who", "who's"], "why": "His father: whose."},
+    {"id": "s03", "t": "fill", "d": 2, "tag": "whose", "q": "The cat ___ tail is fluffy is called Mochi.", "o": ["whose", "which", "who's"], "why": "Its tail: whose (also for animals)."},
+    {"id": "s04", "t": "fill", "d": 2, "tag": "whose", "q": "The pupils ___ projects won will go to the science fair.", "o": ["whose", "who", "which"], "why": "Their projects: whose."},
+    {"id": "s05", "t": "fill", "d": 2, "tag": "whose", "q": "I met a man ___ dog can count to five!", "o": ["whose", "who", "who's"], "why": "His dog: whose."},
+    {"id": "s06", "t": "fill", "d": 3, "tag": "whose", "q": "The young woman ___ parents run the hawker stall is studying to be a lawyer.", "o": ["whose", "who", "who's"], "why": "Her parents: whose."},
+    {"id": "s07", "t": "check", "d": 1, "tag": "whose", "q": "The boy whose bicycle was stolen went to the police.", "a": 1, "why": "His bicycle: whose."},
+    {"id": "s08", "t": "check", "d": 2, "tag": "whose", "q": "The lady who's car broke down called for help.", "a": 0, "why": "Her car: whose. Who's means who is."},
+    {"id": "s09", "t": "check", "d": 3, "tag": "whose", "q": "The bird whose wing was broken was taken to a vet.", "a": 1, "why": "Whose can be used for animals too."},
+    {"id": "s10", "t": "spot", "d": 2, "tag": "whose", "parts": ["The boy", "who", "kite got stuck", "climbed the tree."], "a": 1, "why": "His kite: whose."},
+    {"id": "s11", "t": "spot", "d": 3, "tag": "whose", "parts": ["The family", "who's house", "flooded", "is staying with us."], "a": 1, "why": "Their house: whose."},
+    {"id": "s12", "t": "pick", "d": 2, "tag": "whose", "ask": "“Whose” is used to show ___", "o": ["possession (owning)", "a place", "a time", "a reason"], "why": "Whose shows possession."},
+    {"id": "p01", "t": "fill", "d": 1, "tag": "where", "q": "This is the house ___ my grandfather was born.", "o": ["where", "who", "whose"], "why": "A place: where."},
+    {"id": "p02", "t": "fill", "d": 1, "tag": "where", "q": "The police cordoned off the area ___ the accident happened.", "o": ["where", "who", "whose"], "why": "A place where something happened: where."},
+    {"id": "p03", "t": "fill", "d": 2, "tag": "where", "q": "We visited the hawker centre ___ my parents first met.", "o": ["where", "which", "who"], "why": "Met there (at that place): where."},
+    {"id": "p04", "t": "fill", "d": 2, "tag": "where", "q": "The hospital ___ I was born is in Toa Payoh.", "o": ["where", "which", "whom"], "why": "I was born there: where."},
+    {"id": "p05", "t": "fill", "d": 3, "tag": "where", "q": "The museum ___ we visited last week has a new dinosaur exhibit.", "o": ["which", "where", "who"], "why": "We visited the museum itself (it is the object): which. Where would need “visited there”."},
+    {"id": "p06", "t": "fill", "d": 3, "tag": "where", "q": "The park ___ we played badminton is closed today.", "o": ["where", "which", "who"], "why": "We played there (in the park): where."},
+    {"id": "p07", "t": "check", "d": 1, "tag": "where", "q": "The beach where we had our picnic was very clean.", "a": 1, "why": "A place: where."},
+    {"id": "p08", "t": "check", "d": 2, "tag": "where", "q": "The school who I studied at is near Bishan.", "a": 0, "why": "A place, not a person: The school where I studied."},
+    {"id": "p09", "t": "check", "d": 3, "tag": "where", "q": "The zoo where we visited has white tigers.", "a": 0, "why": "We visited the zoo (object): The zoo which we visited."},
+    {"id": "p10", "t": "spot", "d": 2, "tag": "which", "parts": ["The stall", "who", "sells the best chicken rice", "is in Maxwell."], "a": 1, "why": "A stall is a thing: which."},
+    {"id": "p11", "t": "spot", "d": 3, "tag": "where", "parts": ["The library", "which", "I study every Saturday", "is quiet."], "a": 1, "why": "I study there: where."},
+    {"id": "p12", "t": "pick", "d": 3, "tag": "where", "ask": "Pick the correct sentence.", "o": ["The café where we had lunch was cosy.", "The café which we had lunch was cosy.", "The café who we had lunch was cosy."], "why": "We had lunch there: where."},
+    {"id": "p13", "t": "fill", "d": 2, "tag": "where", "q": "Changi Airport is the place ___ I said goodbye to my uncle.", "o": ["where", "which", "whose"], "why": "Said goodbye there: where."},
+    {"id": "t01", "t": "fill", "d": 1, "tag": "that", "q": "The mirror ___ I bought yesterday has disappeared.", "o": ["that", "who", "whom"], "why": "A thing: that (or which)."},
+    {"id": "t02", "t": "fill", "d": 2, "tag": "that", "q": "“That” can be used for people, animals and ___.", "o": ["things", "places only", "time only"], "why": "That: people, animals, things."},
+    {"id": "t03", "t": "fill", "d": 2, "tag": "that", "q": "The puppy ___ followed me home is so cute!", "o": ["that", "who's", "whom"], "why": "An animal: that (or which)."},
+    {"id": "t04", "t": "check", "d": 1, "tag": "that", "q": "The shoes that I wanted were sold out.", "a": 1, "why": "Things: that."},
+    {"id": "t05", "t": "check", "d": 2, "tag": "that", "q": "The girl that won the spelling bee is in my class.", "a": 1, "why": "That can be used for people."},
+    {"id": "t06", "t": "check", "d": 2, "tag": "that", "q": "“That” can show possession, like “whose”.", "a": 0, "why": "Only whose shows possession."},
+    {"id": "t07", "t": "check", "d": 3, "tag": "that", "q": "The boy that's bag was lost went to the general office.", "a": 0, "why": "To show possession, use whose: The boy whose bag was lost."},
+    {"id": "t08", "t": "pick", "d": 2, "tag": "that", "ask": "Which relative pronoun can be used for people, animals AND things?", "o": ["that", "who", "where", "whose"], "why": "That works for all three."},
+    {"id": "t09", "t": "pick", "d": 3, "tag": "that", "ask": "In which sentence can “that” replace the relative pronoun?", "o": ["The cake which Mum baked was delicious.", "The girl whose bag was stolen cried.", "The town where I grew up is small."], "why": "Which (a thing) → that. That can't show possession or replace where here."},
+    {"id": "t10", "t": "spot", "d": 3, "tag": "that", "parts": ["The man", "that", "car was towed", "is very angry."], "a": 1, "why": "Possession: whose car."},
+    {"id": "t11", "t": "fill", "d": 1, "tag": "that", "q": "The kitten ___ we rescued is now healthy.", "o": ["that", "who's", "whose"], "why": "An animal: that (or which)."},
+    {"id": "j01", "t": "pick", "d": 1, "tag": "join", "ask": "Join: I have a friend. She speaks four languages.", "o": ["I have a friend who speaks four languages.", "I have a friend which speaks four languages.", "I have a friend who she speaks four languages."], "why": "Who replaces she. Don't keep both."},
+    {"id": "j02", "t": "pick", "d": 2, "tag": "join", "ask": "Join: This is the bag. I bought it in Bangkok.", "o": ["This is the bag which I bought in Bangkok.", "This is the bag which I bought it in Bangkok.", "This is the bag who I bought in Bangkok."], "why": "Which replaces it. Don't keep both."},
+    {"id": "j03", "t": "pick", "d": 2, "tag": "join", "ask": "Join: I know a boy. His father is a pilot.", "o": ["I know a boy whose father is a pilot.", "I know a boy who his father is a pilot.", "I know a boy who's father is a pilot."], "why": "Whose replaces his."},
+    {"id": "j04", "t": "pick", "d": 2, "tag": "join", "ask": "Join: This is the shop. My mother works there.", "o": ["This is the shop where my mother works.", "This is the shop where my mother works there.", "This is the shop who my mother works."], "why": "Where replaces there."},
+    {"id": "j05", "t": "pick", "d": 3, "tag": "join", "ask": "Join: The man is my uncle. You saw him at the MRT station.", "o": ["The man whom you saw at the MRT station is my uncle.", "The man whom you saw him at the MRT station is my uncle.", "The man which you saw at the MRT station is my uncle."], "why": "Whom replaces him."},
+    {"id": "j06", "t": "pick", "d": 3, "tag": "join", "ask": "Join: The tree fell down. It was very old.", "o": ["The tree which was very old fell down.", "The tree which it was very old fell down.", "The tree who was very old fell down."], "why": "Which replaces it."},
+    {"id": "j07", "t": "check", "d": 2, "tag": "join", "q": "The girl who she won the prize is my sister.", "a": 0, "why": "Who replaces she: The girl who won the prize."},
+    {"id": "j08", "t": "check", "d": 3, "tag": "join", "q": "The kite which we flew it got stuck in a tree.", "a": 0, "why": "Which replaces it: The kite which we flew got stuck."},
+    {"id": "j09", "t": "check", "d": 1, "tag": "join", "q": "A relative pronoun introduces a clause that tells us more about a noun.", "a": 1, "why": "The clause tells us more about the person, thing or place."},
+    {"id": "j10", "t": "spot", "d": 3, "tag": "join", "parts": ["The hall", "where we sat", "there", "was very hot."], "a": 2, "why": "Where already means “there”; drop it."},
+    {"id": "j11", "t": "fill", "d": 2, "tag": "join", "q": "In “The boy who had been missing has been found”, the relative clause tells us more about ___.", "o": ["the boy", "the week", "the finding"], "why": "“who had been missing” describes the boy."},
+    {"id": "j12", "t": "check", "d": 3, "tag": "join", "q": "The aunt whose house we stayed at is a baker.", "a": 1, "why": "Whose shows the house belongs to the aunt."},
+    {"id": "w16", "t": "fill", "d": 1, "tag": "who", "q": "My aunt, ___ lives in Perth, is visiting us.", "o": ["who", "which", "where"], "why": "A person: who."},
+    {"id": "w17", "t": "fill", "d": 2, "tag": "who", "q": "The firefighters ___ saved the cat were given an award.", "o": ["who", "which", "whose"], "why": "People: who."},
+    {"id": "w18", "t": "fill", "d": 3, "tag": "who", "q": "The pianist ___ we heard at the Esplanade was only twelve.", "o": ["whom", "which", "whose"], "why": "We heard her (she receives the action): whom."},
+    {"id": "w19", "t": "check", "d": 2, "tag": "who", "q": "The man whom I asked for directions was very helpful.", "a": 1, "why": "I asked him: whom."},
+    {"id": "w20", "t": "spot", "d": 1, "tag": "who", "parts": ["My friend", "which", "lives in Jurong", "is coming over."], "a": 1, "why": "A person: who."},
+    {"id": "h15", "t": "fill", "d": 1, "tag": "which", "q": "The movie ___ we watched was scary.", "o": ["which", "who", "where"], "why": "A thing: which."},
+    {"id": "h16", "t": "fill", "d": 2, "tag": "which", "q": "The restaurant ___ Mindy took us to has closed down.", "o": ["which", "where", "who"], "why": "The sentence ends with “to” (took us to it), so use which. Where would mean “took us to there”."},
+    {"id": "h17", "t": "fill", "d": 3, "tag": "which", "q": "The hotel ___ we stayed at had a rooftop pool.", "o": ["which", "where", "whom"], "why": "Ends with “at” (stayed at it): which."},
+    {"id": "h18", "t": "check", "d": 2, "tag": "which", "q": "The cookies which Grandma baked were all eaten.", "a": 1, "why": "Things: which."},
+    {"id": "h19", "t": "check", "d": 3, "tag": "which", "q": "The bus who goes to Bedok is late again.", "a": 0, "why": "A thing: The bus which goes to Bedok."},
+    {"id": "s13", "t": "fill", "d": 1, "tag": "whose", "q": "The teacher ___ class won the prize was delighted.", "o": ["whose", "who", "which"], "why": "Her class: whose."},
+    {"id": "s14", "t": "fill", "d": 3, "tag": "whose", "q": "Do you know the girl ___ painting won first prize?", "o": ["whose", "who's", "who"], "why": "Her painting: whose."},
+    {"id": "s15", "t": "check", "d": 2, "tag": "whose", "q": "The boy whose bag was missing searched everywhere.", "a": 1, "why": "His bag: whose."},
+    {"id": "s16", "t": "pick", "d": 3, "tag": "whose", "ask": "Join: I spoke to the farmer. His goats escaped.", "o": ["I spoke to the farmer whose goats escaped.", "I spoke to the farmer who his goats escaped.", "I spoke to the farmer who's goats escaped."], "why": "Whose replaces his."},
+    {"id": "s17", "t": "spot", "d": 1, "tag": "whose", "parts": ["The lady", "which", "purse was found", "thanked us."], "a": 1, "why": "Her purse: whose."},
+    {"id": "p14", "t": "fill", "d": 1, "tag": "where", "q": "This is the playground ___ we used to play.", "o": ["where", "who", "whose"], "why": "A place: where."},
+    {"id": "p15", "t": "fill", "d": 2, "tag": "where", "q": "Sentosa is the island ___ we went camping.", "o": ["where", "who", "whose"], "why": "A place: where."},
+    {"id": "p16", "t": "check", "d": 2, "tag": "where", "q": "The town where my father grew up is in Malaysia.", "a": 1, "why": "A place: where."},
+    {"id": "p17", "t": "check", "d": 3, "tag": "where", "q": "The café where we went to was crowded.", "a": 0, "why": "Either “The café where we went” or “The café which we went to”, not both."},
+    {"id": "p18", "t": "spot", "d": 1, "tag": "where", "parts": ["The shop", "who", "I bought my shoes", "is closed."], "a": 1, "why": "A place: where."},
+    {"id": "t12", "t": "fill", "d": 2, "tag": "that", "q": "The robot ___ we built can climb stairs.", "o": ["that", "who", "whose"], "why": "A thing: that (or which)."},
+    {"id": "t13", "t": "check", "d": 1, "tag": "that", "q": "The cat that sleeps on our porch is a stray.", "a": 1, "why": "An animal: that."},
+    {"id": "t14", "t": "check", "d": 3, "tag": "that", "q": "The teacher that class I am in is very strict.", "a": 0, "why": "Possession: whose class I am in."},
+    {"id": "t15", "t": "spot", "d": 2, "tag": "that", "parts": ["The kite", "that", "my brother", "built it is blue."], "a": 3, "why": "“That” already stands for the kite; drop “it”: built is blue."},
+    {"id": "j13", "t": "pick", "d": 1, "tag": "join", "ask": "Join: The dog is barking. It belongs to my neighbour.", "o": ["The dog which is barking belongs to my neighbour.", "The dog who it is barking belongs to my neighbour.", "The dog which it is barking belongs to my neighbour."], "why": "Which replaces it."},
+    {"id": "j14", "t": "pick", "d": 3, "tag": "join", "ask": "Join: That is the stadium. The National Day Parade was held there.", "o": ["That is the stadium where the National Day Parade was held.", "That is the stadium which the National Day Parade was held.", "That is the stadium where the National Day Parade was held there."], "why": "Where replaces there."},
+    {"id": "j15", "t": "check", "d": 1, "tag": "join", "q": "The boy who lives next door plays the violin.", "a": 1, "why": "Who introduces the clause about the boy."},
+    {"id": "j16", "t": "check", "d": 2, "tag": "join", "q": "The shop where I bought it there has closed.", "a": 0, "why": "Where already means there: The shop where I bought it has closed."},
+    {"id": "j17", "t": "fill", "d": 2, "tag": "join", "q": "In “The ball which my brother found belongs to my friend”, the relative clause is ___.", "o": ["which my brother found", "belongs to my friend", "the ball"], "why": "The clause starts with the relative pronoun: which my brother found."},
+    {"id": "j18", "t": "spot", "d": 2, "tag": "join", "parts": ["The girl", "whom", "I met her", "is a swimmer."], "a": 2, "why": "Whom replaces her: whom I met."},
+    {"id": "w21", "t": "fill", "d": 1, "tag": "who", "q": "The postman ___ delivers our letters is very cheerful.", "o": ["who", "which", "where"], "why": "A person: who."},
+    {"id": "h20", "t": "fill", "d": 1, "tag": "which", "q": "The chair ___ broke has been thrown away.", "o": ["which", "who", "whom"], "why": "A thing: which."},
+    {"id": "s18", "t": "fill", "d": 2, "tag": "whose", "q": "The author ___ book I read is visiting our school.", "o": ["whose", "who", "which"], "why": "His/her book: whose."},
+    {"id": "p19", "t": "fill", "d": 3, "tag": "where", "q": "That is the clinic ___ Dr Lee works.", "o": ["where", "which", "whose"], "why": "Dr Lee works there: where."},
+    {"id": "t16", "t": "fill", "d": 3, "tag": "that", "q": "Everything ___ you need is in the box.", "o": ["that", "who", "where"], "why": "A thing: that."},
+    {"id": "t17", "t": "pick", "d": 1, "tag": "that", "ask": "Which relative pronoun is used ONLY for places?", "o": ["where", "that", "which", "whose"], "why": "Where is for places."},
+    {"id": "w22", "t": "check", "d": 3, "tag": "who", "q": "The players whom the coach chose were overjoyed.", "a": 1, "why": "The coach chose them: whom."},
+    {"id": "s19", "t": "check", "d": 3, "tag": "whose", "q": "The children who's kites flew highest won.", "a": 0, "why": "Their kites: whose."},
+  ];
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson) =================
+     Needs, defined above it: LESSON_KEY, TAGS, BANK.
+     Optional: QB_BANDS = [easy, medium, tricky] questions per attempt (default 7/7/6 = 20);
+     QB_TEXT = { ask: {...}, yn: [...], right: [...], wrong: '...', speak: true, summary: {...} }.
+     Each attempt draws BAND_SIZES questions (easy, medium, tricky). The draw builds many
+     candidate quizzes and keeps the best: every tag present, 3+ of each type, balanced
+     check answers, unseen questions first. Options are shuffled; ids seen are remembered. */
+  const BAND_SIZES = (typeof QB_BANDS !== 'undefined') ? QB_BANDS : [7, 7, 6];
+  const DRAW = BAND_SIZES.reduce((a, b) => a + b, 0);
+  const TYPE_TARGET = Math.max(1, Math.min(3, Math.floor(DRAW / new Set(BANK.map(q => q.t)).size)));   // e.g. 20 Qs → 3 of each type, 10 Qs with 4 types → 2
+  const QBT = (typeof QB_TEXT !== 'undefined') ? QB_TEXT : {};
+  const ASK = Object.assign({
+    check: 'Is this sentence correct?',
+    pick:  'Pick the correct sentence.',
+    fill:  'Which choice fills the gap correctly?',
+    spot:  'Tap the part with the mistake.'
+  }, QBT.ask || {});
+  const YN = QBT.yn || ['Needs fixing', 'Correct'];
+  const RIGHT = QBT.right || ['Correct!'];
+  const WRONG = QBT.wrong || 'Not quite.';
+  const SUM = Object.assign({
+    perfect: 'A perfect run! Try another set to make sure it sticks.',
+    high: 'Strong work. Have a quick look at the areas below, then try a fresh set.',
+    mid: 'Good progress. Re-read the parts below before your next attempt.',
+    low: 'Worth another look at the lesson. Start with the areas below, then try a fresh set.',
+    review: 'Areas to review'
+  }, QBT.summary || {});
+  const CAN_SPEAK = !!QBT.speak && typeof window !== 'undefined' && !!window.speechSynthesis &&
+    typeof window.speechSynthesis.speak === 'function' && typeof SpeechSynthesisUtterance !== 'undefined';
+  function speak(text) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* no speech on this device */ }
+  }
+
+  const store = {
+    get(k, fallback) { try { const v = localStorage.getItem(LESSON_KEY + ':' + k); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+    set(k, v) { try { localStorage.setItem(LESSON_KEY + ':' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable: quiz still works */ } }
+  };
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function buildCandidate(seen) {
+    const chosen = [], tagN = {}, typeN = {};
+    let fixN = 0, okN = 0;
+    for (let band = 1; band <= 3; band++) {
+      const picks = [];
+      for (let k = 0; k < BAND_SIZES[band - 1]; k++) {
+        let best = null, bestScore = -Infinity;
+        BANK.forEach(q => {
+          if (q.d !== band || picks.includes(q)) return;
+          let s = Math.random() * 3;
+          if (!seen.has(q.id)) s += 6;
+          if (!tagN[q.tag]) s += 12;
+          s -= (typeN[q.t] || 0) * 1.2;
+          if ((typeN[q.t] || 0) < TYPE_TARGET) s += 3;   // nudge every type up to its target
+          if (q.t === 'check') { const lean = q.a === 0 ? fixN - okN : okN - fixN; if (lean >= 1) s -= 4; }
+          if (s > bestScore) { bestScore = s; best = q; }
+        });
+        if (!best) break;
+        picks.push(best);
+        tagN[best.tag] = (tagN[best.tag] || 0) + 1;
+        typeN[best.t] = (typeN[best.t] || 0) + 1;
+        if (best.t === 'check') { if (best.a === 0) fixN++; else okN++; }
+      }
+      chosen.push(...shuffle(picks));
+    }
+    return chosen;
+  }
+
+  function rateCandidate(c, seen) {
+    const tags = new Set(c.map(q => q.tag)).size;
+    const types = {};
+    c.forEach(q => types[q.t] = (types[q.t] || 0) + 1);
+    const used = [...new Set(BANK.map(q => q.t))];
+    const minType = Math.min(...used.map(t => types[t] || 0));
+    const checks = c.filter(q => q.t === 'check');
+    const lean = Math.abs(checks.filter(q => q.a === 0).length * 2 - checks.length);
+    return (tags === Object.keys(TAGS).length ? 10000 : tags * 500)
+         + (c.length === DRAW ? 5000 : 0)
+         + Math.min(minType, TYPE_TARGET) * 300
+         + (lean <= 2 ? 200 : 0)
+         + c.filter(q => !seen.has(q.id)).length * 10;
+  }
+
+  function drawQuiz() {
+    let seen = new Set(store.get('seen', []));
+    if (BANK.length - seen.size < DRAW) seen = new Set(store.get('last', []));   // new cycle, but skip the last attempt
+    let chosen = null, bestRate = -1;
+    for (let tries = 0; tries < 200; tries++) {
+      const c = buildCandidate(seen), r = rateCandidate(c, seen);
+      if (r > bestRate) { bestRate = r; chosen = c; }
+    }
+    chosen.forEach(q => seen.add(q.id));
+    store.set('seen', [...seen]);
+    store.set('last', chosen.map(q => q.id));
+    return chosen.map(q => {
+      if (q.t === 'pick' || q.t === 'fill') {
+        const opts = shuffle(q.o.map((text, i) => ({ text, ok: i === 0 })));
+        return { q, opts, answer: opts.findIndex(o => o.ok) };
+      }
+      if (q.t === 'check') return { q, opts: YN.map(text => ({ text })), answer: q.a };
+      return { q, opts: null, answer: q.a };
+    });
+  }
+
+  const listEl = document.getElementById('qbList');
+  const scoreEl = document.getElementById('qbScore');
+  const progressEl = document.getElementById('qbProgress');
+  const summaryEl = document.getElementById('qbSummary');
+  let current = [], score = 0, done = 0, missed = [];
+
+  function updateScore() {
+    scoreEl.textContent = score + ' / ' + current.length;
+    progressEl.textContent = done + ' of ' + current.length + ' answered';
+  }
+
+  /* Small or empty options are hard to see on a button, so label them. */
+  function optLabel(text) {
+    const t = text.trim();
+    if (t === '') return '<span class="qb-note">(nothing)</span>';
+    if (t === ',') return '<span class="qb-punct">,</span> <span class="qb-note">(a comma)</span>';
+    if (t === '.') return '<span class="qb-punct">.</span> <span class="qb-note">(a full stop)</span>';
+    if (t === '?') return '<span class="qb-punct">?</span> <span class="qb-note">(a question mark)</span>';
+    if (t === '!') return '<span class="qb-punct">!</span> <span class="qb-note">(an exclamation mark)</span>';
+    return esc(text);
+  }
+  function plainLabel(text) {
+    const t = text.trim();
+    return t === '' ? 'nothing' : t === ',' ? 'a comma' : t === '.' ? 'a full stop'
+      : t === '?' ? 'a question mark' : t === '!' ? 'an exclamation mark' : '"' + t + '"';
+  }
+  function sentenceWithGap(q, text) {
+    let filler = '<span class="qb-blank">___</span>';
+    if (text !== undefined) {
+      filler = text.trim() === ''
+        ? '<span class="qb-blank qb-filled qb-none">(nothing)</span>'
+        : '<span class="qb-blank qb-filled">' + esc(text) + '</span>';
+    }
+    return esc(q.q).replace('___', filler);
+  }
+
+  function render() {
+    listEl.innerHTML = '';
+    summaryEl.hidden = true;
+    current.forEach((item, i) => {
+      const q = item.q;
+      const card = document.createElement('div');
+      card.className = 'qb-card';
+      card.dataset.type = q.t;
+      let body;
+      if (q.t === 'spot') {
+        body = '<div class="qb-spot">' + q.parts.map((p, k) =>
+          '<button type="button" class="qb-part" data-k="' + k + '">' + esc(p) + '</button>').join('') + '</div>';
+      } else if (q.t === 'fill') {
+        const cols = item.opts.length;
+        body = '<p class="qb-text">' + sentenceWithGap(q) + '</p><div class="qb-opts qb-row" style="--qb-cols:' + cols + '"></div>';
+      } else if (q.t === 'check') {
+        body = '<p class="qb-text">' + esc(q.q) + '</p><div class="qb-opts qb-row"></div>';
+      } else {
+        body = (q.q ? '<p class="qb-text">' + esc(q.q) + '</p>' : '') + '<div class="qb-opts"></div>';
+      }
+      card.innerHTML =
+        (CAN_SPEAK ? '<button type="button" class="qb-speak" aria-label="Read this question aloud">🔊 Read it to me</button>' : '') +
+        '<p class="qb-num">Question ' + (i + 1) + ' of ' + current.length + '</p>' +
+        '<p class="qb-ask">' + esc(q.ask || ASK[q.t]) + '</p>' + body +
+        '<div class="qb-feedback" role="status"></div>';
+      if (CAN_SPEAK) {
+        const bits = [q.ask || ASK[q.t]];
+        if (q.t === 'spot') bits.push(q.parts.join(' '));
+        else if (q.q) bits.push(q.q.replace('___', 'blank'));
+        const sayOpt = t => { const x = t.trim(); return x === '' ? 'nothing' : x === '.' ? 'full stop' : x === ',' ? 'comma' : x === '?' ? 'question mark' : x === '!' ? 'exclamation mark' : x; };
+        if (q.t === 'pick' || q.t === 'fill') item.opts.forEach((o, j) => bits.push((q.t === 'pick' ? String.fromCharCode(65 + j) + ': ' : '') + sayOpt(o.text)));
+        if (q.t === 'check') bits.push(YN.join(', or '));
+        const spoken = bits.map(t => t.trim().replace(/[.\s]+$/, '')).filter(Boolean)
+          .map(t => /[?!]$/.test(t) ? t : t + '.').join(' ');
+        card.querySelector('.qb-speak').addEventListener('click', () => speak(spoken));
+      }
+      if (q.t === 'spot') {
+        card.querySelectorAll('.qb-part').forEach(b => b.addEventListener('click', () => answer(i, +b.dataset.k, card)));
+      } else {
+        const opts = card.querySelector('.qb-opts');
+        item.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'qb-opt';
+          b.innerHTML = (q.t === 'pick' ? '<span class="qb-letter">' + String.fromCharCode(65 + j) + '</span>' : '') + optLabel(o.text);
+          b.addEventListener('click', () => answer(i, j, card));
+          opts.appendChild(b);
+        });
+      }
+      listEl.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function answer(i, j, card) {
+    const item = current[i];
+    if (item.done) return;
+    item.done = true; done++;
+    const q = item.q, ok = j === item.answer;
+    if (ok) score++; else missed.push(q.tag);
+    card.querySelectorAll(q.t === 'spot' ? '.qb-part' : '.qb-opt').forEach((b, k) => {
+      b.disabled = true;
+      if (k === j) b.classList.add(ok ? 'qb-correct' : 'qb-incorrect');
+      else if (k === item.answer && !ok) b.classList.add('qb-reveal');
+    });
+    if (q.t === 'fill') card.querySelector('.qb-text').innerHTML = sentenceWithGap(q, item.opts[j].text);
+    let right;
+    if (q.t === 'spot') right = 'The mistake is in "' + esc(q.parts[item.answer]) + '".';
+    else if (q.t === 'pick') right = 'The answer is ' + String.fromCharCode(65 + item.answer) + '.';
+    else right = 'The answer is ' + esc(plainLabel(item.opts[item.answer].text)) + '.';
+    const fb = card.querySelector('.qb-feedback');
+    fb.classList.add('qb-show', ok ? 'qb-fb-ok' : 'qb-fb-no');
+    fb.innerHTML = '<span class="qb-verdict">' + (ok ? RIGHT[Math.floor(Math.random() * RIGHT.length)] : WRONG + ' ' + right) + '</span>' + esc(q.why);
+    updateScore();
+    if (done === current.length) showSummary();
+  }
+
+  function showSummary() {
+    const best = Math.max(store.get('best', 0), score);
+    store.set('best', best);
+    const attempts = store.get('attempts', 0) + 1;
+    store.set('attempts', attempts);
+    const counts = {};
+    missed.forEach(t => counts[t] = (counts[t] || 0) + 1);
+    const areas = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const n = current.length;
+    let msg;
+    if (score === n) msg = SUM.perfect;
+    else if (score >= Math.ceil(n * 0.8)) msg = SUM.high;
+    else if (score >= Math.ceil(n * 0.6)) msg = SUM.mid;
+    else msg = SUM.low;
+    summaryEl.innerHTML =
+      '<h3>You scored ' + score + ' / ' + n + '</h3><p>' + msg + '</p>' +
+      (areas.length ? '<p class="qb-sum-label">' + esc(SUM.review) + '</p><ul class="qb-areas">' + areas.map(t =>
+        '<li><a href="' + TAGS[t].href + '">' + esc(TAGS[t].label) + '</a><span>' + counts[t] + ' wrong</span></li>').join('') + '</ul>' : '') +
+      '<p class="qb-meta">Attempts on this device: ' + attempts + ' · Best score: ' + best + ' / ' + n + '</p>' +
+      '<button type="button" class="qb-go" id="qbAgain">Try ' + n + ' new questions</button>';
+    summaryEl.hidden = false;
+    document.getElementById('qbAgain').addEventListener('click', () => { newQuiz(); listEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    summaryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function newQuiz() {
+    current = drawQuiz(); score = 0; done = 0; missed = [];
+    render();
+  }
+
+  const bankEl = document.getElementById('qbBank'), drawEl = document.getElementById('qbDraw');
+  if (bankEl) bankEl.textContent = BANK.length;
+  if (drawEl) drawEl.textContent = DRAW;
+  document.getElementById('qbNew').addEventListener('click', () => {
+    newQuiz();
+    listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  newQuiz();
+  } /* qb-end */
+})();
+</script>
+</body>
+</html>

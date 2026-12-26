@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wave, Point or Nothing? Articles</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👉</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #E8EAF7;            /* periwinkle */
+    --surface: #FFFFFF;
+    --ink: #1D2140;
+    --ink-soft: #565B7A;
+    --wave: #B54708;          /* a / an: orange */
+    --wave-soft: #FCE6D6;
+    --point: #1F4FB5;         /* the: blue */
+    --point-soft: #DCE6FA;
+    --none: #2F7D4F;          /* zero article: green */
+    --none-soft: #DCF0E3;
+    --right: #1F7A45;   --right-soft: #DDF1E4;
+    --wrong: #B3261E;   --wrong-soft: #F8DEDC;
+    --rule: rgba(29,33,64,0.14);
+    --font-display: 'Space Grotesk', 'Arial Black', sans-serif;
+    --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151729; --surface: #20233A; --ink: #ECEDF8; --ink-soft: #B1B4CC;
+      --wave: #FF9B5C; --wave-soft: #3D2416;
+      --point: #8FB0FF; --point-soft: #1C2A4D;
+      --none: #74D49B; --none-soft: #16321F;
+      --right: #6FD49A; --right-soft: #17321F;
+      --wrong: #F08A82; --wrong-soft: #3A1E1C;
+      --rule: rgba(236,237,248,0.15);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #151729; --surface: #20233A; --ink: #ECEDF8; --ink-soft: #B1B4CC;
+    --wave: #FF9B5C; --wave-soft: #3D2416;
+    --point: #8FB0FF; --point-soft: #1C2A4D;
+    --none: #74D49B; --none-soft: #16321F;
+    --right: #6FD49A; --right-soft: #17321F;
+    --wrong: #F08A82; --wrong-soft: #3A1E1C;
+    --rule: rgba(236,237,248,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16.5px; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 28px 18px 64px; }
+  section { margin-bottom: 52px; }
+  h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; }
+  h2 { font-size: 30px; line-height: 1.1; margin: 0 0 8px; }
+  h3 { font-family: var(--font-display); font-weight: 700; font-size: 18.5px; margin: 0 0 8px; }
+  p { line-height: 1.6; }
+  .sub { color: var(--ink-soft); margin: 0 0 20px; max-width: 60ch; }
+  :focus-visible { outline: 3px solid var(--point); outline-offset: 2px; }
+  .wv { color: var(--wave); font-weight: 900; }
+  .pt { color: var(--point); font-weight: 900; }
+  .nn { color: var(--none); font-weight: 900; }
+  .bad { color: var(--wrong); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .good { color: var(--right); font-weight: 700; }
+  .why { color: var(--ink-soft); font-size: 15px; }
+
+  .back-link { display: inline-block; margin: 0 0 22px; padding: 9px 16px; min-height: 40px; font-weight: 700; font-size: 14px; color: var(--ink); text-decoration: none; background: var(--surface); border-radius: 22px; }
+  .book-ref { display: inline-block; margin-left: 8px; font-size: 13px; color: var(--ink-soft); }
+
+  .card { background: var(--surface); border-radius: 16px; padding: 16px 18px; }
+  .card p { margin: 6px 0; }
+  .card.w { border-top: 6px solid var(--wave); }
+  .card.p { border-top: 6px solid var(--point); }
+  .card.n { border-top: 6px solid var(--none); }
+  .card.bad-c { border-left: 6px solid var(--wrong); }
+  .hand { font-size: 28px; line-height: 1; margin-right: 6px; vertical-align: -4px; }
+
+  /* ---------- Hero ---------- */
+  header.hero { margin-bottom: 52px; }
+  .hero h1 { font-size: clamp(40px, 11vw, 66px); line-height: 1; margin: 0 0 14px; }
+  .hero h1 .w { color: var(--wave); } .hero h1 .p { color: var(--point); } .hero h1 .n { color: var(--none); }
+  .lead { font-size: 17.5px; max-width: 60ch; margin: 0 0 22px; }
+  .game { background: var(--surface); border-radius: 20px; padding: 18px 16px; }
+  .g-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .05em; }
+  .g-sent { font-size: clamp(20px, 5.5vw, 24px); line-height: 1.45; margin: 12px 0 14px; font-weight: 700; }
+  .g-sent .gap { display: inline-block; min-width: 2.6em; border-bottom: 3px solid var(--ink); text-align: center; }
+  .g-sent .gap.ok { border-color: var(--right); color: var(--right); }
+  .g-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (max-width: 420px) { .g-opts { grid-template-columns: repeat(2, 1fr); } }
+  .gbtn { font: inherit; font-weight: 900; font-size: 17px; min-height: 58px; padding: 6px 4px; border-radius: 14px; cursor: pointer; border: 2px solid; background: var(--surface); color: var(--ink); line-height: 1.2; }
+  .gbtn small { display: block; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+  .gbtn.w { border-color: var(--wave); } .gbtn.p { border-color: var(--point); } .gbtn.n { border-color: var(--none); }
+  .gbtn:disabled { opacity: .4; cursor: default; }
+  .gbtn.ok { background: #1F7A45; border-color: #1F7A45; color: #fff; opacity: 1; }
+  .gbtn.ok small { color: #fff; }
+  .g-msg { margin: 12px 2px 6px; min-height: 76px; font-size: 15.5px; }
+  .g-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .g-count { font-size: 13px; color: var(--ink-soft); }
+  .next { font: inherit; font-weight: 900; font-size: 14.5px; min-height: 44px; padding: 10px 18px; border-radius: 22px; border: none; background: var(--ink); color: var(--bg); cursor: pointer; }
+
+  /* ---------- Layout ---------- */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 640px) { .three { grid-template-columns: 1fr; } }
+  .three .card ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; font-size: 15px; }
+  .stack { display: grid; gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+  .uses { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+  .uses li { background: var(--bg); border-radius: 12px; padding: 10px 12px; }
+  .uses b.k { display: block; font-family: var(--font-display); }
+  .tbl { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 15.5px; min-width: 420px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-size: 13.5px; color: var(--ink-soft); }
+  .passage { background: var(--bg); border-radius: 12px; padding: 12px 14px; line-height: 1.8; font-size: 15.5px; }
+  .passage .fx { color: var(--right); font-weight: 900; }
+  .passage s { color: var(--wrong); }
+
+  /* ---------- Pin This Up ---------- */
+  .summary ul { margin: 0 0 14px; padding-left: 18px; line-height: 1.7; }
+  .chant { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.35; margin: 0; }
+  footer { text-align: center; color: var(--ink-soft); font-size: 13px; margin-top: 30px; }
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson; qb- prefix avoids clashes) ================= */
+  .qb { --qb-cols: 2; }
+  .qb-bar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; margin: 0 0 18px; border-radius: var(--qb-radius);
+    background: var(--qb-bar); color: var(--qb-bar-ink);
+  }
+  .qb-label { font-size: 12.5px; opacity: 0.8; }
+  .qb-score { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 28px; line-height: 1.05; }
+  .qb-progress { font-size: 12.5px; opacity: 0.85; margin-top: 2px; }
+  .qb-new {
+    font: inherit; font-weight: 700; font-size: 14px; padding: 10px 16px; min-height: 44px;
+    border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer;
+  }
+  .qb-list, .qb-summary { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 96px); }
+  .qb-card {
+    background: var(--qb-card); border: var(--qb-card-border); box-shadow: var(--qb-card-shadow);
+    border-radius: var(--qb-radius); padding: 16px 16px 14px; margin: 0 0 14px; color: var(--qb-ink);
+  }
+  .qb-speak {
+    float: right; margin: -4px 0 6px 10px; font: inherit; font-size: 13.5px; font-weight: 700;
+    padding: 7px 12px; min-height: 38px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--qb-accent); background: var(--qb-accent-soft); color: var(--qb-ink);
+  }
+  .qb-num { font-size: 12.5px; color: var(--qb-soft); margin: 0 0 4px; }
+  .qb-ask { font-size: 13.5px; font-weight: 700; color: var(--qb-accent); margin: 0 0 6px; }
+  .qb-text { font-size: var(--qb-text-size, 16.5px); line-height: 1.6; margin: 0 0 14px; }
+  .qb-blank {
+    display: inline-block; min-width: 60px; padding: 0 3px; text-align: center;
+    border-bottom: 2.5px dashed var(--qb-soft); color: var(--qb-soft);
+  }
+  .qb-blank.qb-filled { border-bottom-style: solid; border-bottom-color: var(--qb-accent); color: var(--qb-accent); font-weight: 700; }
+  .qb-blank.qb-none { font-style: italic; font-weight: 400; }
+  .qb-opts { display: flex; flex-direction: column; gap: 9px; }
+  .qb-opts.qb-row { display: grid; grid-template-columns: repeat(var(--qb-cols), minmax(0, 1fr)); }
+  .qb-opt {
+    font: inherit; font-size: var(--qb-opt-size, 15.5px); line-height: 1.45; text-align: left; color: var(--qb-ink);
+    padding: 11px 14px; min-height: var(--qb-tap, 46px); border-radius: var(--qb-radius-opt);
+    border: 2px solid var(--qb-rule); background: var(--qb-page); cursor: pointer;
+  }
+  .qb-row .qb-opt { text-align: center; font-weight: 600; padding-left: 6px; padding-right: 6px; }
+  .qb-opt:not(:disabled):hover { border-color: var(--qb-accent); }
+  .qb-opt:disabled, .qb-part:disabled { cursor: default; }
+  .qb-letter { font-family: var(--qb-font); font-weight: var(--qb-font-weight); margin-right: 10px; color: var(--qb-accent); }
+  .qb-note { font-size: 12.5px; font-weight: 400; color: var(--qb-soft); }
+  .qb-punct { font-size: 22px; line-height: 0; font-weight: 700; }
+  .qb-spot { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 0 0 4px; }
+  .qb-part {
+    font: inherit; font-size: var(--qb-opt-size, 16px); line-height: 1.35; text-align: left; color: var(--qb-ink); cursor: pointer;
+    background: var(--qb-accent-soft); border: none; border-bottom: 3px dashed var(--qb-accent);
+    border-radius: 4px 4px 0 0; padding: 7px 9px; min-height: 40px;
+  }
+  .qb-opt.qb-correct, .qb-opt.qb-reveal { background: var(--qb-right-soft); border-color: var(--qb-right); }
+  .qb-opt.qb-incorrect { background: var(--qb-wrong-soft); border-color: var(--qb-wrong); }
+  .qb-part.qb-correct, .qb-part.qb-reveal { background: var(--qb-right-soft); border-bottom: 3px solid var(--qb-right); }
+  .qb-part.qb-incorrect { background: var(--qb-wrong-soft); border-bottom: 3px solid var(--qb-wrong); }
+  .qb-feedback { display: none; margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--qb-rule); font-size: 14px; line-height: 1.55; }
+  .qb-feedback.qb-show { display: block; }
+  .qb-verdict { display: block; font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 18px; margin-bottom: 2px; }
+  .qb-fb-ok .qb-verdict { color: var(--qb-right); }
+  .qb-fb-no .qb-verdict { color: var(--qb-wrong); }
+  .qb-summary {
+    background: var(--qb-card); color: var(--qb-ink); border: 3px solid var(--qb-accent);
+    border-radius: var(--qb-radius); padding: 18px 20px; margin-top: 8px;
+  }
+  .qb-summary h3 { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 30px; line-height: 1.1; margin: 0 0 6px; color: var(--qb-accent); }
+  .qb-summary p { margin: 0 0 10px; line-height: 1.55; }
+  .qb-sum-label { font-weight: 700; margin-top: 14px !important; }
+  .qb-areas { list-style: none; margin: 0 0 12px; padding: 0; }
+  .qb-areas li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--qb-rule); }
+  .qb-areas a { color: var(--qb-ink); font-weight: 600; }
+  .qb-areas span { color: var(--qb-wrong); font-weight: 700; white-space: nowrap; }
+  .qb-meta { font-size: 13px; color: var(--qb-soft); }
+  .qb-go {
+    font: inherit; font-weight: 700; font-size: 16px; width: 100%; min-height: 50px; margin-top: 4px; cursor: pointer;
+    border: none; border-radius: var(--qb-radius); background: var(--qb-accent); color: var(--qb-on-accent);
+  }
+
+  /* Theme the quiz engine through these tokens only. */
+  :root {
+    --qb-page: var(--bg);
+    --qb-card: var(--surface);
+    --qb-ink: var(--ink);
+    --qb-soft: var(--ink-soft);
+    --qb-accent: var(--point);
+    --qb-accent-soft: var(--point-soft);
+    --qb-on-accent: #FFFFFF;
+    --qb-right: var(--right);
+    --qb-right-soft: var(--right-soft);
+    --qb-wrong: var(--wrong);
+    --qb-wrong-soft: var(--wrong-soft);
+    --qb-rule: var(--rule);
+    --qb-bar: var(--ink);
+    --qb-bar-ink: var(--bg);
+    --qb-font: var(--font-display);
+    --qb-font-weight: 700;
+    --qb-radius: 16px;
+    --qb-radius-opt: 12px;
+    --qb-card-border: none;
+    --qb-card-shadow: none;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --qb-on-accent: #111A33; --qb-bar: #2B2F52; --qb-bar-ink: var(--ink); } }
+  :root[data-theme="dark"] { --qb-on-accent: #111A33; --qb-bar: #2B2F52; --qb-bar-ink: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index.html#upper">← Back to the shelf</a><span class="book-ref">Lesson 17 · Book 2A + 2B + 2C</span>
+
+  <!-- 1. HERO -->
+  <header class="hero">
+    <h1><span class="w">Wave</span>, <span class="p">Point</span><br>or <span class="n">Nothing</span>?</h1>
+    <p class="lead">Articles are like hand signals. When you mean <b>any one</b>, or you're mentioning something for the first time, you give a loose <span class="wv">👋 wave</span>: <b class="wv">a</b> or <b class="wv">an</b>. When you both know <b>exactly which one</b>, you <span class="pt">👉 point</span> at it: <b class="pt">the</b>. And when you're talking about a name, or about things <b>in general</b>, there's nothing to wave or point at, so you use <span class="nn">🙌 no article</span> at all.</p>
+    <div class="game" aria-live="polite">
+      <div class="g-top"><span>Pick the signal</span><span id="gCount"></span></div>
+      <p class="g-sent" id="gSent"></p>
+      <div class="g-opts" id="gOpts"></div>
+      <p class="g-msg" id="gMsg"></p>
+      <div class="g-foot"><span class="g-count">All sentences come from your book.</span><button class="next" type="button" id="gNext">Next →</button></div>
+    </div>
+  </header>
+
+  <!-- 2. THE RULE -->
+  <section id="rule">
+    <h2>Three signals</h2>
+    <p class="sub">Ask: any one, the one we know, or nothing to point at?</p>
+    <div class="three">
+      <div class="card w"><h3><span class="hand">👋</span><span class="wv">a / an</span></h3>
+        <p>The <b>indefinite article</b>: any one, or the first time you mention it. Only with <b>one countable</b> thing.</p>
+        <ul><li><b class="wv">a</b> before a consonant <b>sound</b>: a television, a mischievous child</li><li><b class="wv">an</b> before a vowel <b>sound</b>: an invitation, an onion</li></ul>
+      </div>
+      <div class="card p"><h3><span class="hand">👉</span><span class="pt">the</span></h3>
+        <p>The <b>definite article</b>: the one we both know. It works with countable and uncountable nouns.</p>
+        <ul><li>mentioned before</li><li>seas, rivers, oceans, mountain ranges, famous landmarks</li><li>superlatives</li><li>defined by a phrase</li><li>unique things</li></ul>
+      </div>
+      <div class="card n"><h3><span class="hand">🙌</span><span class="nn">no article</span></h3>
+        <p>The <b>zero article</b>: nothing to wave or point at.</p>
+        <ul><li>names of most people, cities, districts, countries</li><li>sports and games</li><li>uncountable and plural nouns in general</li><li>some special phrases</li></ul>
+      </div>
+    </div>
+
+    <div class="card w" id="sounds" style="margin-top:16px"><h3>a or an? Listen, don't look</h3>
+      <p>The choice depends on the <b>first sound</b>, not the first letter. Say the word out loud.</p>
+      <div class="tbl"><table>
+        <tr><th>Starts with…</th><th>Sounds like</th><th>Use</th><th>Examples</th></tr>
+        <tr><td>u, eu</td><td>"you"</td><td class="wv">a</td><td>a European nation, a uniform, a useful tip, a university</td></tr>
+        <tr><td>o</td><td>"won"</td><td class="wv">a</td><td>a one-sided opinion, a one-way street</td></tr>
+        <tr><td>silent h</td><td>a vowel</td><td class="wv">an</td><td>an hour, an honour, an honest girl</td></tr>
+        <tr><td>a short form said letter by letter</td><td>the letter's name</td><td class="wv">a / an</td><td>a U.F.O. ("you"), an MP ("em"), an SMS ("ess")</td></tr>
+      </table></div>
+      <p class="why">And the article goes with the very next word: <b class="wv">an</b> orange scarf, but <b class="wv">a</b> big orange scarf.</p>
+    </div>
+  </section>
+
+  <!-- 3. TRAPS -->
+  <section id="traps">
+    <h2>Wrong signals</h2>
+    <p class="sub">These three mistakes cost the most marks.</p>
+    <div class="stack">
+      <div class="card bad-c"><h3>Trap 1: Going by the letter, not the sound</h3>
+        <p><span class="bad">a hour</span> → <span class="good">an hour</span> · <span class="bad">an uniform</span> → <span class="good">a uniform</span> · <span class="bad">an European</span> → <span class="good">a European</span> · <span class="bad">a honest girl</span> → <span class="good">an honest girl</span></p>
+      </div>
+      <div class="card bad-c"><h3>Trap 2: a or an with uncountable or plural nouns</h3>
+        <p>Never use a or an before uncountable or plural nouns.</p>
+        <p><span class="bad">a rice</span> · <span class="bad">a money</span> · <span class="bad">an eggs</span> · <span class="bad">an inns</span> · <span class="bad">an advice</span> → <span class="good">some rice</span>, <span class="good">some advice</span>, <span class="good">an egg</span></p>
+      </div>
+      <div class="card bad-c"><h3>Trap 3: Waving when you should point</h3>
+        <p>A wave where a point is needed. Spot the fixes in this diary entry:</p>
+        <p class="passage">Last Saturday, my family took a boat ride along <s>a</s> <span class="fx">the</span> Singapore River. We passed <s>a</s> <span class="fx">the</span> Esplanade and saw <s>a</s> <span class="fx">the</span> Merlion. I took a photo of it. <s>A</s> <span class="fx">The</span> photo is now on my desk. It was <s>a</s> <span class="fx">the</span> best day of <s>a</s> <span class="fx">the</span> holidays, and <s>a</s> <span class="fx">the</span> sun shone all day!</p>
+        <p class="why">A river, a famous landmark, something already mentioned, a superlative, a phrase that says which holidays, and the only sun: each one needs <b class="pt">the</b>. Try the same check on your book's Practice 2.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CASES -->
+  <section id="cases">
+    <h2>When to point, when to do nothing</h2>
+    <p class="sub">Examples from your book.</p>
+    <div class="stack">
+      <div class="card p" id="the"><h3><span class="hand">👉</span>Use <span class="pt">the</span>…</h3>
+        <ul class="uses">
+          <li><b class="k">before a noun mentioned before</b>Our pet cat ate a fish. <b class="pt">The</b> fish was Mr Lee's dinner.</li>
+          <li><b class="k">before seas, rivers, oceans, mountain ranges and famous landmarks</b><b class="pt">The</b> Esplanade is near the mouth of <b class="pt">the</b> Singapore River. · <b class="pt">the</b> Arctic Ocean · <b class="pt">the</b> Himalayas · <b class="pt">the</b> Merlion</li>
+          <li><b class="k">before a superlative</b>He is <b class="pt">the</b> most outstanding singer in the choir. · <b class="pt">the</b> worst accident</li>
+          <li><b class="k">before a noun defined by a phrase</b><b class="pt">The</b> boys <u>in white shirts</u> are my classmates.</li>
+          <li><b class="k">before a unique noun</b><b class="pt">The</b> sun rises slowly. · <b class="pt">the</b> moon · <b class="pt">the</b> North Pole</li>
+        </ul>
+      </div>
+      <div class="card n" id="zero"><h3><span class="hand">🙌</span>Use <span class="nn">no article</span>…</h3>
+        <ul class="uses">
+          <li><b class="k">with names of most people, cities, districts and countries</b>Josh enjoys novels by Charles Dickens. · She is studying in Knightsbridge, London. · Japan is a popular tourist destination.</li>
+          <li><b class="k">with sports and games</b>Alexis and Aaron always play table tennis together. · My favourite game is Monopoly.</li>
+          <li><b class="k">with uncountable and plural nouns in general</b>We watch news for information. · Only witches and wizards can cast spells. · Porcupines can float on water.</li>
+          <li><b class="k">in some special phrases</b>go to bed · go to church · in hospital · in prison · have breakfast · have lunch · by bus · on foot</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SPECIAL CASES -->
+  <section id="specials">
+    <h2>Special signals</h2>
+    <p class="sub">The quiz checks these too.</p>
+    <div class="grid-2">
+      <div class="card p"><h3>General or specific?</h3>
+        <p>We usually don't use articles with uncountable nouns, but we use <b class="pt">the</b> when <b>of</b> or another phrase comes after the noun and makes it specific.</p>
+        <p>I am studying <b class="pt">the</b> history <u>of Thailand</u>.</p>
+        <p><span class="nn">Water</span> boils at 100°C. · <b class="pt">The</b> water <u>in this bottle</u> is cold.</p>
+      </div>
+      <div class="card w"><h3>a / an meaning "per"</h3>
+        <p>For speeds, prices and how often, a/an means "each" or "per":</p>
+        <p>130 kilometres <b class="wv">an</b> hour · once <b class="wv">a</b> week · $15 <b class="wv">a</b> kilogram</p>
+      </div>
+      <div class="card w"><h3>First wave, then point</h3>
+        <p>There is <b class="wv">a</b> hostel down the street. <b class="pt">The</b> hostel is cheap.</p>
+        <p>I saw <b class="wv">a</b> puppy. <b class="pt">The</b> puppy looked hungry.</p>
+      </div>
+      <div class="card n"><h3>"Most" countries</h3>
+        <p>Most country names take no article (Japan, Singapore, America), but a few always take <b class="pt">the</b>: <b class="pt">the</b> Philippines, <b class="pt">the</b> United States, <b class="pt">the</b> United Kingdom, <b class="pt">the</b> Netherlands.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRACTICE -->
+  <section id="practice">
+    <h2>Signal practice</h2>
+    <p class="sub">Each attempt draws <span id="qbDraw">20</span> questions from a bank of <span id="qbBank">126</span>, so every try is different. "(nothing)" means no article. Finish them all to see which signals to practise.</p>
+    <div class="qb" id="qb">
+      <div class="qb-bar">
+        <div><div class="qb-label">Your score</div><div class="qb-score" id="qbScore">0 / 20</div><div class="qb-progress" id="qbProgress">0 of 20 answered</div></div>
+        <button class="qb-new" id="qbNew" type="button">New quiz</button>
+      </div>
+      <div class="qb-list" id="qbList"></div>
+      <div class="qb-summary" id="qbSummary" hidden></div>
+    </div>
+  </section>
+
+  <!-- 7. PIN THIS UP -->
+  <section class="summary">
+    <h2>Pin This Up</h2>
+    <div class="card">
+      <ul>
+        <li><span class="wv">👋 a / an</span>: any one, first mention, one countable thing. Go by the <b>sound</b>: a uniform, a one-way street, an hour, an MP.</li>
+        <li><b>Never</b> a/an with uncountable or plural nouns: some rice, some advice.</li>
+        <li><span class="pt">👉 the</span>: mentioned before; seas, rivers, oceans, mountain ranges, landmarks; superlatives; defined by a phrase; unique things.</li>
+        <li><span class="nn">🙌 nothing</span>: most names of people, cities, districts, countries; sports and games; things in general; go to bed, by bus, in hospital.</li>
+        <li><b>Specific</b> uncountable nouns take the: the history of Thailand. <b>Per:</b> 130 km an hour.</li>
+      </ul>
+      <p class="chant"><span class="wv">Wave</span> at any one, <span class="pt">point</span> at the one you know,<br>and for names and "in general", let <span class="nn">nothing</span> go!</p>
+    </div>
+  </section>
+
+  <footer>My Grammar Shelf · Lesson 17 · Book 2A + 2B + 2C</footer>
+</div>
+
+<script>
+(function () {
+  /* ---------- Hero: pick the signal ---------- */
+  const SIG = [['a', 'w', '👋 wave'], ['an', 'w', '👋 wave'], ['the', 'p', '👉 point'], ['', 'n', '🙌 nothing']];
+  const ITEMS = [
+    { s: ['It is certainly', 'honour to be my sister\'s bridesmaid.'], a: 'an', m: 'The h in honour is silent, so it starts with a vowel sound: an.' },
+    { s: ['', 'sun rises slowly.'], a: 'the', m: 'There is only one sun. Point at it: the.' },
+    { s: ['Alexis and Aaron always play', 'table tennis together.'], a: '', m: 'Sports take no article.' },
+    { s: ['There is', 'hostel down the street.'], a: 'a', m: 'Any hostel, mentioned for the first time, and hostel starts with a sounded h: a.' },
+    { s: ['He is', 'most outstanding singer in the choir.'], a: 'the', m: 'Before a superlative, point: the.' },
+    { s: ['France is', 'European nation.'], a: 'a', m: 'European starts with a "you" sound, a consonant sound: a.' },
+    { s: ['Many tourists come to', 'Singapore every year.'], a: '', m: 'Most country names take no article.' },
+    { s: ['', 'boys in white shirts are my classmates.'], a: 'the', m: '"In white shirts" tells us exactly which boys: the.' },
+    { s: ['We watch', 'news for information.'], a: '', m: 'News is uncountable and general: no article.' },
+    { s: ['The driver was going at 130 kilometres', 'hour.'], a: 'an', m: 'A/an can mean "per", and hour has a silent h: an hour.' },
+    { s: ['Florence Nightingale was', 'dedicated nurse.'], a: 'a', m: 'One nurse, and dedicated starts with a consonant sound: a.' },
+    { s: ['The fishing boat sailed across', 'Pacific Ocean.'], a: 'the', m: 'Oceans take the.' }
+  ];
+  let gi = 0;
+  const sEl = document.getElementById('gSent'), oEl = document.getElementById('gOpts'), mEl = document.getElementById('gMsg'), cEl = document.getElementById('gCount');
+  function esc(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  function show() {
+    const it = ITEMS[gi];
+    cEl.textContent = (gi + 1) + ' of ' + ITEMS.length;
+    sEl.innerHTML = esc(it.s[0]) + (it.s[0] ? ' ' : '') + '<span class="gap" id="gGap">?</span> ' + esc(it.s[1]);
+    mEl.textContent = 'Wave at any one, point at the one we know, or nothing?';
+    oEl.innerHTML = '';
+    SIG.forEach(([word, cls, label]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'gbtn ' + cls;
+      b.innerHTML = esc(word || '(nothing)') + '<small>' + label + '</small>';
+      b.addEventListener('click', () => {
+        if (word === it.a) {
+          b.classList.add('ok'); oEl.querySelectorAll('button').forEach(x => x.disabled = true);
+          const g = document.getElementById('gGap'); g.textContent = word || '—'; g.classList.add('ok');
+          mEl.innerHTML = '<b>Right signal.</b> ' + esc(it.m);
+        } else {
+          b.disabled = true;
+          mEl.innerHTML = '<b>Not that signal.</b> Any one (wave), the one we know (point), or a name or "in general" (nothing)? For a or an, say the next word aloud.';
+        }
+      });
+      oEl.appendChild(b);
+    });
+  }
+  document.getElementById('gNext').addEventListener('click', () => { gi = (gi + 1) % ITEMS.length; show(); });
+  show();
+
+  { /* qb-start: quiz engine in its own scope, so its names can't clash with the lesson's */
+  /* ================= QUIZ: question bank (126 questions) ================= */
+  const LESSON_KEY = "shelf-l17";
+  const QB_TEXT = {"ask": {"check": "Is this sentence correct?", "pick": "Pick the correct sentence.", "fill": "Which article fills the gap?", "spot": "Tap the part with the mistake."}, "yn": ["Needs fixing", "Correct"], "summary": {"review": "Signals to practise"}};
+  const TAGS = {
+    aan: { label: "a or an: go by the sound", href: '#rule' },
+    sound: { label: "Special sounds: a uniform, an hour, an MP", href: '#sounds' },
+    noa: { label: "Trap 2: no a/an with uncountable or plural nouns", href: '#traps' },
+    mention: { label: "the: something mentioned before", href: '#the' },
+    names: { label: "the: oceans, rivers, landmarks, the sun", href: '#the' },
+    defined: { label: "the: superlatives and nouns defined by a phrase", href: '#the' },
+    zero: { label: "No article: names, sports and games", href: '#zero' },
+    general: { label: "No article: things in general", href: '#zero' },
+    phrases: { label: "Special phrases (by bus) and an hour = per hour", href: '#specials' },
+  };
+  const BANK = [
+    {"id": "a01", "t": "fill", "d": 1, "tag": "aan", "q": "Mum bought ___ new television.", "o": ["a", "an"], "why": "New starts with a consonant sound, so a."},
+    {"id": "a02", "t": "fill", "d": 1, "tag": "aan", "q": "We received ___ invitation to the wedding.", "o": ["an", "a"], "why": "Invitation starts with a vowel sound, so an."},
+    {"id": "a03", "t": "fill", "d": 1, "tag": "aan", "q": "Grandma chopped ___ onion for the curry.", "o": ["an", "a"], "why": "Onion starts with a vowel sound, so an."},
+    {"id": "a04", "t": "fill", "d": 1, "tag": "aan", "q": "He is ___ mischievous child.", "o": ["a", "an"], "why": "Mischievous starts with a consonant sound, so a."},
+    {"id": "a05", "t": "fill", "d": 1, "tag": "aan", "q": "Arjun ate ___ apple at recess.", "o": ["an", "a"], "why": "Apple starts with a vowel sound, so an."},
+    {"id": "a06", "t": "fill", "d": 2, "tag": "aan", "q": "There is ___ hostel down the street.", "o": ["a", "an"], "why": "The h in hostel is pronounced, so it starts with a consonant sound: a."},
+    {"id": "a07", "t": "fill", "d": 2, "tag": "aan", "q": "Florence Nightingale was ___ dedicated nurse.", "o": ["a", "an"], "why": "Dedicated starts with a consonant sound, so a."},
+    {"id": "a08", "t": "fill", "d": 2, "tag": "aan", "q": "She was also ___ advocate for better hospitals in Britain.", "o": ["an", "a"], "why": "Advocate starts with a vowel sound, so an."},
+    {"id": "a09", "t": "fill", "d": 2, "tag": "aan", "q": "The UFO landed briefly on ___ field.", "o": ["a", "an"], "why": "Field starts with a consonant sound, so a."},
+    {"id": "a10", "t": "fill", "d": 3, "tag": "aan", "q": "It was ___ exciting but exhausting day.", "o": ["an", "a"], "why": "The article goes with the next word, exciting, which starts with a vowel sound: an."},
+    {"id": "a11", "t": "fill", "d": 3, "tag": "aan", "q": "Nurul wore ___ orange scarf.", "o": ["an", "a"], "why": "The next word is orange, a vowel sound: an."},
+    {"id": "a12", "t": "fill", "d": 3, "tag": "aan", "q": "Ali has ___ old bicycle and ___ new helmet.", "o": ["an … a", "a … an", "an … an"], "why": "Old starts with a vowel sound (an); new starts with a consonant sound (a)."},
+    {"id": "a13", "t": "check", "d": 1, "tag": "aan", "q": "I saw an elephant at the zoo.", "a": 1, "why": "Elephant starts with a vowel sound, so an."},
+    {"id": "a14", "t": "check", "d": 1, "tag": "aan", "q": "She is a honest girl.", "a": 0, "why": "The h in honest is silent, so it starts with a vowel sound: an honest girl."},
+    {"id": "a15", "t": "check", "d": 2, "tag": "aan", "q": "Marcus is a excellent swimmer.", "a": 0, "why": "Excellent starts with a vowel sound: an excellent swimmer."},
+    {"id": "a16", "t": "spot", "d": 2, "tag": "aan", "parts": ["We waited", "a hour", "for the bus", "to arrive."], "a": 1, "why": "The h in hour is silent, so it's an hour."},
+    {"id": "a17", "t": "spot", "d": 3, "tag": "aan", "parts": ["Wei Ling bought", "a umbrella", "because it", "was raining."], "a": 1, "why": "Umbrella starts with an “uh” vowel sound, so an umbrella."},
+    {"id": "u01", "t": "fill", "d": 1, "tag": "sound", "q": "France is ___ European nation.", "o": ["a", "an"], "why": "European starts with a “you” sound, a consonant sound, so a."},
+    {"id": "u02", "t": "fill", "d": 1, "tag": "sound", "q": "Every pupil must wear ___ uniform.", "o": ["a", "an"], "why": "Uniform starts with a “you” sound, so a."},
+    {"id": "u03", "t": "fill", "d": 1, "tag": "sound", "q": "It was ___ hour before the doctor saw us.", "o": ["an", "a"], "why": "The h in hour is silent, so an."},
+    {"id": "u04", "t": "fill", "d": 2, "tag": "sound", "q": "It is certainly ___ honour to be my sister's bridesmaid.", "o": ["an", "a"], "why": "The h in honour is silent, so an."},
+    {"id": "u05", "t": "fill", "d": 2, "tag": "sound", "q": "That is ___ one-sided opinion.", "o": ["a", "an"], "why": "One starts with a “won” sound, a consonant sound, so a."},
+    {"id": "u06", "t": "fill", "d": 2, "tag": "sound", "q": "Anson Road is ___ one-way street.", "o": ["a", "an"], "why": "One-way starts with a “won” sound, so a."},
+    {"id": "u07", "t": "fill", "d": 2, "tag": "sound", "q": "Many residents spotted ___ U.F.O. landing on the field.", "o": ["a", "an"], "why": "U is said “you”, a consonant sound, so a."},
+    {"id": "u08", "t": "fill", "d": 3, "tag": "sound", "q": "The university is ___ hour away by bus.", "o": ["an", "a"], "why": "Hour has a silent h: an hour. (University itself starts with “you”.)"},
+    {"id": "u09", "t": "fill", "d": 3, "tag": "sound", "q": "He gave ___ honest answer and ___ useful tip.", "o": ["an … a", "a … an", "an … an"], "why": "Honest has a silent h (an); useful starts with “you” (a)."},
+    {"id": "u10", "t": "fill", "d": 3, "tag": "sound", "q": "Uncle Raju is ___ MP. (Say it: “em-pee”.)", "o": ["an", "a"], "why": "MP is said “em-pee”, starting with a vowel sound, so an."},
+    {"id": "u11", "t": "fill", "d": 3, "tag": "sound", "q": "I sent ___ SMS to my mother. (Say it: “ess-em-ess”.)", "o": ["an", "a"], "why": "SMS is said “ess”, a vowel sound, so an."},
+    {"id": "u12", "t": "check", "d": 1, "tag": "sound", "q": "A university student helped us.", "a": 1, "why": "University starts with a “you” sound, so a."},
+    {"id": "u13", "t": "check", "d": 2, "tag": "sound", "q": "He is an European tourist.", "a": 0, "why": "European starts with a “you” sound: a European tourist."},
+    {"id": "u14", "t": "check", "d": 2, "tag": "sound", "q": "We arrived half an hour early.", "a": 1, "why": "Hour has a silent h, so an."},
+    {"id": "u15", "t": "spot", "d": 3, "tag": "sound", "parts": ["It was", "an unique chance", "to meet", "the President."], "a": 1, "why": "Unique starts with a “you” sound: a unique chance."},
+    {"id": "u16", "t": "spot", "d": 3, "tag": "sound", "parts": ["Mr Tan", "is a honourable man", "who always", "keeps his word."], "a": 1, "why": "Honourable has a silent h: an honourable man."},
+    {"id": "u17", "t": "pick", "d": 2, "tag": "sound", "ask": "Which is correct?", "o": ["a useful tool and an hour", "an useful tool and a hour", "a useful tool and a hour"], "why": "Useful starts with “you” (a); hour has a silent h (an)."},
+    {"id": "n01", "t": "fill", "d": 1, "tag": "noa", "q": "Mum cooked ___ rice for dinner.", "o": ["some", "a"], "why": "Rice is uncountable, so never a rice."},
+    {"id": "n02", "t": "fill", "d": 1, "tag": "noa", "q": "Please buy ___ eggs on your way home.", "o": ["some", "an"], "why": "Eggs is plural, so never an eggs."},
+    {"id": "n03", "t": "check", "d": 1, "tag": "noa", "q": "I don't have a money with me.", "a": 0, "why": "Money is uncountable: I don't have any money with me."},
+    {"id": "n04", "t": "check", "d": 2, "tag": "noa", "q": "We stayed at several inns during the trip.", "a": 1, "why": "Inns is plural, so no a/an."},
+    {"id": "n05", "t": "check", "d": 2, "tag": "noa", "q": "The teacher gave me an advice.", "a": 0, "why": "Advice is uncountable: some advice, or a piece of advice."},
+    {"id": "n06", "t": "spot", "d": 2, "tag": "noa", "parts": ["The farmer", "sold us", "an eggs", "this morning."], "a": 2, "why": "Eggs is plural: some eggs, or an egg."},
+    {"id": "n07", "t": "spot", "d": 3, "tag": "noa", "parts": ["She asked", "for a information", "about", "the excursion."], "a": 1, "why": "Information is uncountable: some information."},
+    {"id": "n08", "t": "pick", "d": 2, "tag": "noa", "ask": "Pick the correct sentence.", "o": ["We bought furniture for the new flat.", "We bought a furniture for the new flat.", "We bought an furniture for the new flat."], "why": "Furniture is uncountable, so no a/an."},
+    {"id": "n09", "t": "fill", "d": 2, "tag": "noa", "q": "Dad gave me ___ good advice.", "o": ["some", "a"], "why": "Advice is uncountable, so never a."},
+    {"id": "n10", "t": "check", "d": 3, "tag": "noa", "q": "There is a sand in my shoe.", "a": 0, "why": "Sand is uncountable: there is some sand in my shoe."},
+    {"id": "n11", "t": "pick", "d": 3, "tag": "noa", "ask": "Pick the correct sentence.", "o": ["Grandpa drinks a glass of water every morning.", "Grandpa drinks a water every morning.", "Grandpa drinks an water every morning."], "why": "Water is uncountable; count it with a glass of."},
+    {"id": "n12", "t": "check", "d": 1, "tag": "noa", "q": "I need a pencil and an eraser.", "a": 1, "why": "Both are singular countable nouns, so a and an are correct."},
+    {"id": "m01", "t": "fill", "d": 1, "tag": "mention", "q": "Our pet cat ate a fish. ___ fish was Mr Lee's dinner.", "o": ["The", "A"], "why": "The fish has been mentioned before, so the."},
+    {"id": "m02", "t": "fill", "d": 1, "tag": "mention", "q": "I bought a book and a pen. ___ book cost $12.", "o": ["The", "A"], "why": "We already know which book: the one just mentioned."},
+    {"id": "m03", "t": "fill", "d": 2, "tag": "mention", "q": "The ship struck an iceberg. The captain had not seen ___ iceberg.", "o": ["the", "an"], "why": "The iceberg was mentioned before, so the."},
+    {"id": "m04", "t": "fill", "d": 2, "tag": "mention", "q": "A man and a woman walked in. ___ woman was carrying a baby.", "o": ["The", "A"], "why": "The woman has been mentioned, so the."},
+    {"id": "m05", "t": "fill", "d": 2, "tag": "mention", "q": "There is ___ hostel down the street. ___ hostel is cheap.", "o": ["a … The", "the … A", "a … A"], "why": "First mention: a hostel. Second mention: the hostel."},
+    {"id": "m06", "t": "fill", "d": 3, "tag": "mention", "q": "I saw ___ puppy at the void deck. ___ puppy looked hungry, so I fed it.", "o": ["a … The", "the … A", "a … A"], "why": "First mention a, then the."},
+    {"id": "m07", "t": "check", "d": 2, "tag": "mention", "q": "Mei received a parcel. The parcel was from her aunt.", "a": 1, "why": "First a parcel, then the parcel."},
+    {"id": "m08", "t": "check", "d": 3, "tag": "mention", "q": "Ahmad found a wallet. He took a wallet to the police station.", "a": 0, "why": "The wallet is now known: he took the wallet to the police station."},
+    {"id": "m09", "t": "spot", "d": 3, "tag": "mention", "parts": ["We watched a movie,", "but a movie", "was too long", "for my little sister."], "a": 1, "why": "The movie has been mentioned: the movie."},
+    {"id": "m10", "t": "pick", "d": 2, "tag": "mention", "ask": "Pick the correct sentence.", "o": ["I ordered a laksa and a kopi. The laksa was spicy.", "I ordered a laksa and a kopi. A laksa was spicy.", "I ordered the laksa and the kopi. A laksa was spicy."], "why": "First mention a, second mention the."},
+    {"id": "m11", "t": "check", "d": 1, "tag": "mention", "q": "We met a dog. The dog wagged its tail.", "a": 1, "why": "First a dog, then the dog."},
+    {"id": "m12", "t": "fill", "d": 3, "tag": "mention", "q": "The thief dropped a bag. The police found ___ bag in a drain.", "o": ["the", "a"], "why": "The bag is the one mentioned, so the."},
+    {"id": "t01", "t": "fill", "d": 1, "tag": "names", "q": "___ sun rises slowly.", "o": ["The", "A", ""], "why": "There is only one sun: a unique noun takes the."},
+    {"id": "t02", "t": "fill", "d": 1, "tag": "names", "q": "The Esplanade is near the mouth of ___ Singapore River.", "o": ["the", "a", ""], "why": "Rivers take the: the Singapore River."},
+    {"id": "t03", "t": "fill", "d": 1, "tag": "names", "q": "The ship sank in ___ Arctic Ocean.", "o": ["the", "an", ""], "why": "Oceans take the: the Arctic Ocean."},
+    {"id": "t04", "t": "fill", "d": 2, "tag": "names", "q": "Many tourists flock to visit ___ Merlion.", "o": ["the", ""], "why": "Famous landmarks take the: the Merlion."},
+    {"id": "t05", "t": "fill", "d": 2, "tag": "names", "q": "___ Himalayas are the highest mountains in the world.", "o": ["The", "A", ""], "why": "Mountain ranges take the: the Himalayas."},
+    {"id": "t06", "t": "fill", "d": 2, "tag": "names", "q": "We sailed across ___ South China Sea.", "o": ["the", "a", ""], "why": "Seas take the: the South China Sea."},
+    {"id": "t07", "t": "fill", "d": 2, "tag": "names", "q": "We watched a show at ___ Esplanade.", "o": ["the", "an", ""], "why": "Famous landmarks take the: the Esplanade."},
+    {"id": "t08", "t": "fill", "d": 3, "tag": "names", "q": "An intense glare from ___ sun blinded the captain.", "o": ["the", "a", ""], "why": "There is only one sun, so the."},
+    {"id": "t09", "t": "fill", "d": 3, "tag": "names", "q": "The iceberg was about eight degrees from ___ North Pole.", "o": ["the", "a", ""], "why": "There is only one North Pole: the."},
+    {"id": "t10", "t": "check", "d": 1, "tag": "names", "q": "The moon is bright tonight.", "a": 1, "why": "There is only one moon, so the."},
+    {"id": "t11", "t": "check", "d": 2, "tag": "names", "q": "We took a boat ride along Singapore River.", "a": 0, "why": "Rivers take the: the Singapore River."},
+    {"id": "t12", "t": "check", "d": 2, "tag": "names", "q": "The Pacific Ocean is the largest ocean.", "a": 1, "why": "Oceans take the."},
+    {"id": "t13", "t": "spot", "d": 3, "tag": "names", "parts": ["Queen Bee,", "a cruise liner,", "sank in an", "Arctic Ocean."], "a": 2, "why": "Oceans take the: sank in the Arctic Ocean."},
+    {"id": "t14", "t": "spot", "d": 3, "tag": "names", "parts": ["On a clear day,", "you can see", "Esplanade", "from the bridge."], "a": 2, "why": "A famous landmark takes the: the Esplanade."},
+    {"id": "t15", "t": "pick", "d": 3, "tag": "names", "ask": "Pick the correct sentence.", "o": ["The Nile is a river in Africa.", "Nile is a river in Africa.", "A Nile is a river in Africa."], "why": "Rivers take the, even when written without “River”: the Nile."},
+    {"id": "d01", "t": "fill", "d": 1, "tag": "defined", "q": "He is ___ most outstanding singer in the choir.", "o": ["the", "a", ""], "why": "Before a superlative, use the."},
+    {"id": "d02", "t": "fill", "d": 1, "tag": "defined", "q": "It was ___ best day of my life!", "o": ["the", "a", ""], "why": "Best is a superlative, so the."},
+    {"id": "d03", "t": "fill", "d": 2, "tag": "defined", "q": "___ boys in white shirts are my classmates.", "o": ["The", "A", ""], "why": "Which boys? The ones in white shirts: a noun defined by a phrase takes the."},
+    {"id": "d04", "t": "fill", "d": 2, "tag": "defined", "q": "It is reported to be ___ worst maritime accident in the past decade.", "o": ["the", "a", ""], "why": "Worst is a superlative, so the."},
+    {"id": "d05", "t": "fill", "d": 2, "tag": "defined", "q": "___ girl with the red bag is my cousin.", "o": ["The", "A", ""], "why": "The phrase “with the red bag” tells us exactly which girl."},
+    {"id": "d06", "t": "fill", "d": 3, "tag": "defined", "q": "I am studying ___ history of Thailand.", "o": ["the", "a", ""], "why": "History is uncountable, but “of Thailand” follows it, so the."},
+    {"id": "d07", "t": "fill", "d": 3, "tag": "defined", "q": "___ water in the swimming pool is very cold.", "o": ["The", "A", ""], "why": "“In the swimming pool” defines which water, so the."},
+    {"id": "d08", "t": "fill", "d": 3, "tag": "defined", "q": "Mount Everest is ___ tallest mountain in the world.", "o": ["the", "a", ""], "why": "Tallest is a superlative, so the."},
+    {"id": "d09", "t": "check", "d": 1, "tag": "defined", "q": "She is the fastest runner in our school.", "a": 1, "why": "Before a superlative, use the."},
+    {"id": "d10", "t": "check", "d": 2, "tag": "defined", "q": "That was a worst movie I have ever watched.", "a": 0, "why": "Worst is a superlative: the worst movie."},
+    {"id": "d11", "t": "spot", "d": 2, "tag": "defined", "parts": ["Ms Goh", "is a kindest teacher", "I have", "ever had."], "a": 1, "why": "Kindest is a superlative: the kindest teacher."},
+    {"id": "d12", "t": "spot", "d": 3, "tag": "defined", "parts": ["Casualty rates", "are high", "as it is a worst accident", "in the past decade."], "a": 2, "why": "Worst is a superlative: the worst accident."},
+    {"id": "d13", "t": "pick", "d": 3, "tag": "defined", "ask": "Pick the correct sentence.", "o": ["The cake on the table is for you.", "A cake on the table is for you.", "Cake on the table is for you."], "why": "“On the table” tells us exactly which cake, so the."},
+    {"id": "z01", "t": "fill", "d": 1, "tag": "zero", "q": "Josh enjoys reading novels by ___ Charles Dickens.", "o": ["", "the", "a"], "why": "Names of most people take no article."},
+    {"id": "z02", "t": "fill", "d": 1, "tag": "zero", "q": "___ Japan is a popular tourist destination.", "o": ["", "The", "A"], "why": "Names of most countries take no article."},
+    {"id": "z03", "t": "fill", "d": 1, "tag": "zero", "q": "Alexis and Aaron always play ___ table tennis together.", "o": ["", "the", "a"], "why": "Sports take no article."},
+    {"id": "z04", "t": "fill", "d": 1, "tag": "zero", "q": "My favourite game is ___ Monopoly.", "o": ["", "the", "a"], "why": "Names of games take no article."},
+    {"id": "z05", "t": "fill", "d": 2, "tag": "zero", "q": "Many tourists visit the Merlion when they come to ___ Singapore.", "o": ["", "the", "a"], "why": "Names of most countries and cities take no article."},
+    {"id": "z06", "t": "fill", "d": 2, "tag": "zero", "q": "Our favourite game is ___ Scrabble.", "o": ["", "the", "a"], "why": "Names of games take no article."},
+    {"id": "z07", "t": "fill", "d": 2, "tag": "zero", "q": "Emily Dickinson was a writer from ___ America.", "o": ["", "the", "an"], "why": "America, like most country names, takes no article."},
+    {"id": "z08", "t": "fill", "d": 2, "tag": "zero", "q": "She is studying in ___ Knightsbridge, London.", "o": ["", "the", "a"], "why": "Names of districts and cities take no article."},
+    {"id": "z09", "t": "fill", "d": 3, "tag": "zero", "q": "Chloe and Caleb are representing Singapore in ___ badminton.", "o": ["", "the", "a"], "why": "Sports take no article."},
+    {"id": "z10", "t": "fill", "d": 3, "tag": "zero", "q": "My cousin lives in ___ Tampines.", "o": ["", "the", "a"], "why": "Districts take no article."},
+    {"id": "z11", "t": "check", "d": 1, "tag": "zero", "q": "We play the football every Saturday.", "a": 0, "why": "Sports take no article: we play football."},
+    {"id": "z12", "t": "check", "d": 2, "tag": "zero", "q": "The Japan is famous for its cherry blossoms.", "a": 0, "why": "Most country names take no article: Japan."},
+    {"id": "z13", "t": "spot", "d": 2, "tag": "zero", "parts": ["After school,", "we played", "the chess", "in the library."], "a": 2, "why": "Games take no article: we played chess."},
+    {"id": "z14", "t": "spot", "d": 3, "tag": "zero", "parts": ["My uncle", "flew to", "the London", "for a meeting."], "a": 2, "why": "City names take no article: to London."},
+    {"id": "z15", "t": "pick", "d": 3, "tag": "zero", "ask": "Pick the correct sentence.", "o": ["We travelled to Malaysia and the Philippines.", "We travelled to the Malaysia and Philippines.", "We travelled to the Malaysia and the Philippines."], "why": "Most countries take no article, but a few, like the Philippines, do."},
+    {"id": "g01", "t": "fill", "d": 1, "tag": "general", "q": "We watch ___ news for information.", "o": ["", "a", "an"], "why": "Uncountable nouns in general take no article."},
+    {"id": "g02", "t": "fill", "d": 1, "tag": "general", "q": "Only ___ witches and wizards can cast spells.", "o": ["", "a", "an"], "why": "Plural nouns in general take no article."},
+    {"id": "g03", "t": "fill", "d": 1, "tag": "general", "q": "___ porcupines can float on water.", "o": ["", "A", "An"], "why": "Porcupines in general: a plural noun with no article."},
+    {"id": "g04", "t": "fill", "d": 2, "tag": "general", "q": "Porcupines can float on ___ water.", "o": ["", "a", "an"], "why": "Water in general is uncountable, so no article."},
+    {"id": "g05", "t": "fill", "d": 2, "tag": "general", "q": "Did you know that ___ owls have three eyelids?", "o": ["", "an", "a"], "why": "Owls in general: plural, no article."},
+    {"id": "g06", "t": "fill", "d": 2, "tag": "general", "q": "___ milk is good for your bones.", "o": ["", "A", "An"], "why": "Milk in general is uncountable, so no article."},
+    {"id": "g07", "t": "fill", "d": 3, "tag": "general", "q": "Emily enjoys snacking on ___ home-baked bread.", "o": ["", "a", "an"], "why": "Bread is uncountable, so no a/an."},
+    {"id": "g08", "t": "check", "d": 1, "tag": "general", "q": "Dogs make loyal pets.", "a": 1, "why": "Dogs in general: plural, no article."},
+    {"id": "g09", "t": "check", "d": 2, "tag": "general", "q": "A honesty is the best policy.", "a": 0, "why": "Honesty is uncountable and general: Honesty is the best policy."},
+    {"id": "g10", "t": "check", "d": 3, "tag": "general", "q": "The water in this bottle is cold, but water boils at 100°C.", "a": 1, "why": "Specific water (in this bottle) takes the; water in general takes none."},
+    {"id": "g11", "t": "fill", "d": 3, "tag": "general", "q": "___ computers have changed the way we work.", "o": ["", "A", "An"], "why": "Computers in general: plural, no article."},
+    {"id": "g12", "t": "pick", "d": 3, "tag": "general", "ask": "Pick the correct sentence.", "o": ["Rice is the main food in many Asian countries.", "A rice is the main food in many Asian countries.", "The rice is the main food in many Asian countries."], "why": "Rice in general: uncountable, no article."},
+    {"id": "p01", "t": "fill", "d": 1, "tag": "phrases", "q": "I usually go to ___ bed at ten o'clock.", "o": ["", "the", "a"], "why": "“Go to bed” is a special phrase with no article."},
+    {"id": "p02", "t": "fill", "d": 1, "tag": "phrases", "q": "We go to school by ___ bus.", "o": ["", "the", "a"], "why": "“By bus” is a special phrase with no article."},
+    {"id": "p03", "t": "fill", "d": 1, "tag": "phrases", "q": "Let's have ___ lunch at the food court.", "o": ["", "the", "an"], "why": "“Have lunch” takes no article."},
+    {"id": "p04", "t": "check", "d": 2, "tag": "phrases", "q": "Grandpa is still in hospital after his fall.", "a": 1, "why": "“In hospital” is one of the special phrases with no article."},
+    {"id": "p05", "t": "fill", "d": 2, "tag": "phrases", "q": "My neighbours go to ___ church every Sunday.", "o": ["", "an"], "why": "“Go to church” takes no article."},
+    {"id": "p06", "t": "fill", "d": 2, "tag": "phrases", "q": "We walked to the MRT station on ___ foot.", "o": ["", "the", "a"], "why": "“On foot” takes no article."},
+    {"id": "p07", "t": "fill", "d": 2, "tag": "phrases", "q": "The robber is now in ___ prison.", "o": ["", "an"], "why": "“In prison” takes no article."},
+    {"id": "p08", "t": "fill", "d": 3, "tag": "phrases", "q": "The driver is going at 130 kilometres ___ hour.", "o": ["an", "a", "the"], "why": "For a rate, a/an means “per”: 130 kilometres an hour (silent h)."},
+    {"id": "p09", "t": "fill", "d": 3, "tag": "phrases", "q": "We play board games at least once ___ week.", "o": ["a", "an", "the"], "why": "For how often, a means “per”: once a week."},
+    {"id": "p10", "t": "check", "d": 1, "tag": "phrases", "q": "We had breakfast at the hawker centre.", "a": 1, "why": "“Have breakfast” takes no article."},
+    {"id": "p11", "t": "check", "d": 2, "tag": "phrases", "q": "I went to the bed early because I was tired.", "a": 0, "why": "“Go to bed” (to sleep) takes no article: I went to bed early."},
+    {"id": "p12", "t": "spot", "d": 3, "tag": "phrases", "parts": ["Every morning,", "my cousins", "go to school", "by the bus."], "a": 3, "why": "“By bus” takes no article."},
+    {"id": "p13", "t": "check", "d": 3, "tag": "phrases", "q": "Durians cost $15 a kilogram at that stall.", "a": 1, "why": "For a price, a means “per”: $15 a kilogram."},
+  ];
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson) =================
+     Needs, defined above it: LESSON_KEY, TAGS, BANK.
+     Optional: QB_BANDS = [easy, medium, tricky] questions per attempt (default 7/7/6 = 20);
+     QB_TEXT = { ask: {...}, yn: [...], right: [...], wrong: '...', speak: true, summary: {...} }.
+     Each attempt draws BAND_SIZES questions (easy, medium, tricky). The draw builds many
+     candidate quizzes and keeps the best: every tag present, 3+ of each type, balanced
+     check answers, unseen questions first. Options are shuffled; ids seen are remembered. */
+  const BAND_SIZES = (typeof QB_BANDS !== 'undefined') ? QB_BANDS : [7, 7, 6];
+  const DRAW = BAND_SIZES.reduce((a, b) => a + b, 0);
+  const TYPE_TARGET = Math.max(1, Math.min(3, Math.floor(DRAW / new Set(BANK.map(q => q.t)).size)));   // e.g. 20 Qs → 3 of each type, 10 Qs with 4 types → 2
+  const QBT = (typeof QB_TEXT !== 'undefined') ? QB_TEXT : {};
+  const ASK = Object.assign({
+    check: 'Is this sentence correct?',
+    pick:  'Pick the correct sentence.',
+    fill:  'Which choice fills the gap correctly?',
+    spot:  'Tap the part with the mistake.'
+  }, QBT.ask || {});
+  const YN = QBT.yn || ['Needs fixing', 'Correct'];
+  const RIGHT = QBT.right || ['Correct!'];
+  const WRONG = QBT.wrong || 'Not quite.';
+  const SUM = Object.assign({
+    perfect: 'A perfect run! Try another set to make sure it sticks.',
+    high: 'Strong work. Have a quick look at the areas below, then try a fresh set.',
+    mid: 'Good progress. Re-read the parts below before your next attempt.',
+    low: 'Worth another look at the lesson. Start with the areas below, then try a fresh set.',
+    review: 'Areas to review'
+  }, QBT.summary || {});
+  const CAN_SPEAK = !!QBT.speak && typeof window !== 'undefined' && !!window.speechSynthesis &&
+    typeof window.speechSynthesis.speak === 'function' && typeof SpeechSynthesisUtterance !== 'undefined';
+  function speak(text) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* no speech on this device */ }
+  }
+
+  const store = {
+    get(k, fallback) { try { const v = localStorage.getItem(LESSON_KEY + ':' + k); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+    set(k, v) { try { localStorage.setItem(LESSON_KEY + ':' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable: quiz still works */ } }
+  };
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function buildCandidate(seen) {
+    const chosen = [], tagN = {}, typeN = {};
+    let fixN = 0, okN = 0;
+    for (let band = 1; band <= 3; band++) {
+      const picks = [];
+      for (let k = 0; k < BAND_SIZES[band - 1]; k++) {
+        let best = null, bestScore = -Infinity;
+        BANK.forEach(q => {
+          if (q.d !== band || picks.includes(q)) return;
+          let s = Math.random() * 3;
+          if (!seen.has(q.id)) s += 6;
+          if (!tagN[q.tag]) s += 12;
+          s -= (typeN[q.t] || 0) * 1.2;
+          if ((typeN[q.t] || 0) < TYPE_TARGET) s += 3;   // nudge every type up to its target
+          if (q.t === 'check') { const lean = q.a === 0 ? fixN - okN : okN - fixN; if (lean >= 1) s -= 4; }
+          if (s > bestScore) { bestScore = s; best = q; }
+        });
+        if (!best) break;
+        picks.push(best);
+        tagN[best.tag] = (tagN[best.tag] || 0) + 1;
+        typeN[best.t] = (typeN[best.t] || 0) + 1;
+        if (best.t === 'check') { if (best.a === 0) fixN++; else okN++; }
+      }
+      chosen.push(...shuffle(picks));
+    }
+    return chosen;
+  }
+
+  function rateCandidate(c, seen) {
+    const tags = new Set(c.map(q => q.tag)).size;
+    const types = {};
+    c.forEach(q => types[q.t] = (types[q.t] || 0) + 1);
+    const used = [...new Set(BANK.map(q => q.t))];
+    const minType = Math.min(...used.map(t => types[t] || 0));
+    const checks = c.filter(q => q.t === 'check');
+    const lean = Math.abs(checks.filter(q => q.a === 0).length * 2 - checks.length);
+    return (tags === Object.keys(TAGS).length ? 10000 : tags * 500)
+         + (c.length === DRAW ? 5000 : 0)
+         + Math.min(minType, TYPE_TARGET) * 300
+         + (lean <= 2 ? 200 : 0)
+         + c.filter(q => !seen.has(q.id)).length * 10;
+  }
+
+  function drawQuiz() {
+    let seen = new Set(store.get('seen', []));
+    if (BANK.length - seen.size < DRAW) seen = new Set(store.get('last', []));   // new cycle, but skip the last attempt
+    let chosen = null, bestRate = -1;
+    for (let tries = 0; tries < 200; tries++) {
+      const c = buildCandidate(seen), r = rateCandidate(c, seen);
+      if (r > bestRate) { bestRate = r; chosen = c; }
+    }
+    chosen.forEach(q => seen.add(q.id));
+    store.set('seen', [...seen]);
+    store.set('last', chosen.map(q => q.id));
+    return chosen.map(q => {
+      if (q.t === 'pick' || q.t === 'fill') {
+        const opts = shuffle(q.o.map((text, i) => ({ text, ok: i === 0 })));
+        return { q, opts, answer: opts.findIndex(o => o.ok) };
+      }
+      if (q.t === 'check') return { q, opts: YN.map(text => ({ text })), answer: q.a };
+      return { q, opts: null, answer: q.a };
+    });
+  }
+
+  const listEl = document.getElementById('qbList');
+  const scoreEl = document.getElementById('qbScore');
+  const progressEl = document.getElementById('qbProgress');
+  const summaryEl = document.getElementById('qbSummary');
+  let current = [], score = 0, done = 0, missed = [];
+
+  function updateScore() {
+    scoreEl.textContent = score + ' / ' + current.length;
+    progressEl.textContent = done + ' of ' + current.length + ' answered';
+  }
+
+  /* Small or empty options are hard to see on a button, so label them. */
+  function optLabel(text) {
+    const t = text.trim();
+    if (t === '') return '<span class="qb-note">(nothing)</span>';
+    if (t === ',') return '<span class="qb-punct">,</span> <span class="qb-note">(a comma)</span>';
+    if (t === '.') return '<span class="qb-punct">.</span> <span class="qb-note">(a full stop)</span>';
+    if (t === '?') return '<span class="qb-punct">?</span> <span class="qb-note">(a question mark)</span>';
+    if (t === '!') return '<span class="qb-punct">!</span> <span class="qb-note">(an exclamation mark)</span>';
+    return esc(text);
+  }
+  function plainLabel(text) {
+    const t = text.trim();
+    return t === '' ? 'nothing' : t === ',' ? 'a comma' : t === '.' ? 'a full stop'
+      : t === '?' ? 'a question mark' : t === '!' ? 'an exclamation mark' : '"' + t + '"';
+  }
+  function sentenceWithGap(q, text) {
+    let filler = '<span class="qb-blank">___</span>';
+    if (text !== undefined) {
+      filler = text.trim() === ''
+        ? '<span class="qb-blank qb-filled qb-none">(nothing)</span>'
+        : '<span class="qb-blank qb-filled">' + esc(text) + '</span>';
+    }
+    return esc(q.q).replace('___', filler);
+  }
+
+  function render() {
+    listEl.innerHTML = '';
+    summaryEl.hidden = true;
+    current.forEach((item, i) => {
+      const q = item.q;
+      const card = document.createElement('div');
+      card.className = 'qb-card';
+      card.dataset.type = q.t;
+      let body;
+      if (q.t === 'spot') {
+        body = '<div class="qb-spot">' + q.parts.map((p, k) =>
+          '<button type="button" class="qb-part" data-k="' + k + '">' + esc(p) + '</button>').join('') + '</div>';
+      } else if (q.t === 'fill') {
+        const cols = item.opts.length;
+        body = '<p class="qb-text">' + sentenceWithGap(q) + '</p><div class="qb-opts qb-row" style="--qb-cols:' + cols + '"></div>';
+      } else if (q.t === 'check') {
+        body = '<p class="qb-text">' + esc(q.q) + '</p><div class="qb-opts qb-row"></div>';
+      } else {
+        body = (q.q ? '<p class="qb-text">' + esc(q.q) + '</p>' : '') + '<div class="qb-opts"></div>';
+      }
+      card.innerHTML =
+        (CAN_SPEAK ? '<button type="button" class="qb-speak" aria-label="Read this question aloud">🔊 Read it to me</button>' : '') +
+        '<p class="qb-num">Question ' + (i + 1) + ' of ' + current.length + '</p>' +
+        '<p class="qb-ask">' + esc(q.ask || ASK[q.t]) + '</p>' + body +
+        '<div class="qb-feedback" role="status"></div>';
+      if (CAN_SPEAK) {
+        const bits = [q.ask || ASK[q.t]];
+        if (q.t === 'spot') bits.push(q.parts.join(' '));
+        else if (q.q) bits.push(q.q.replace('___', 'blank'));
+        const sayOpt = t => { const x = t.trim(); return x === '' ? 'nothing' : x === '.' ? 'full stop' : x === ',' ? 'comma' : x === '?' ? 'question mark' : x === '!' ? 'exclamation mark' : x; };
+        if (q.t === 'pick' || q.t === 'fill') item.opts.forEach((o, j) => bits.push((q.t === 'pick' ? String.fromCharCode(65 + j) + ': ' : '') + sayOpt(o.text)));
+        if (q.t === 'check') bits.push(YN.join(', or '));
+        const spoken = bits.map(t => t.trim().replace(/[.\s]+$/, '')).filter(Boolean)
+          .map(t => /[?!]$/.test(t) ? t : t + '.').join(' ');
+        card.querySelector('.qb-speak').addEventListener('click', () => speak(spoken));
+      }
+      if (q.t === 'spot') {
+        card.querySelectorAll('.qb-part').forEach(b => b.addEventListener('click', () => answer(i, +b.dataset.k, card)));
+      } else {
+        const opts = card.querySelector('.qb-opts');
+        item.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'qb-opt';
+          b.innerHTML = (q.t === 'pick' ? '<span class="qb-letter">' + String.fromCharCode(65 + j) + '</span>' : '') + optLabel(o.text);
+          b.addEventListener('click', () => answer(i, j, card));
+          opts.appendChild(b);
+        });
+      }
+      listEl.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function answer(i, j, card) {
+    const item = current[i];
+    if (item.done) return;
+    item.done = true; done++;
+    const q = item.q, ok = j === item.answer;
+    if (ok) score++; else missed.push(q.tag);
+    card.querySelectorAll(q.t === 'spot' ? '.qb-part' : '.qb-opt').forEach((b, k) => {
+      b.disabled = true;
+      if (k === j) b.classList.add(ok ? 'qb-correct' : 'qb-incorrect');
+      else if (k === item.answer && !ok) b.classList.add('qb-reveal');
+    });
+    if (q.t === 'fill') card.querySelector('.qb-text').innerHTML = sentenceWithGap(q, item.opts[j].text);
+    let right;
+    if (q.t === 'spot') right = 'The mistake is in "' + esc(q.parts[item.answer]) + '".';
+    else if (q.t === 'pick') right = 'The answer is ' + String.fromCharCode(65 + item.answer) + '.';
+    else right = 'The answer is ' + esc(plainLabel(item.opts[item.answer].text)) + '.';
+    const fb = card.querySelector('.qb-feedback');
+    fb.classList.add('qb-show', ok ? 'qb-fb-ok' : 'qb-fb-no');
+    fb.innerHTML = '<span class="qb-verdict">' + (ok ? RIGHT[Math.floor(Math.random() * RIGHT.length)] : WRONG + ' ' + right) + '</span>' + esc(q.why);
+    updateScore();
+    if (done === current.length) showSummary();
+  }
+
+  function showSummary() {
+    const best = Math.max(store.get('best', 0), score);
+    store.set('best', best);
+    const attempts = store.get('attempts', 0) + 1;
+    store.set('attempts', attempts);
+    const counts = {};
+    missed.forEach(t => counts[t] = (counts[t] || 0) + 1);
+    const areas = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const n = current.length;
+    let msg;
+    if (score === n) msg = SUM.perfect;
+    else if (score >= Math.ceil(n * 0.8)) msg = SUM.high;
+    else if (score >= Math.ceil(n * 0.6)) msg = SUM.mid;
+    else msg = SUM.low;
+    summaryEl.innerHTML =
+      '<h3>You scored ' + score + ' / ' + n + '</h3><p>' + msg + '</p>' +
+      (areas.length ? '<p class="qb-sum-label">' + esc(SUM.review) + '</p><ul class="qb-areas">' + areas.map(t =>
+        '<li><a href="' + TAGS[t].href + '">' + esc(TAGS[t].label) + '</a><span>' + counts[t] + ' wrong</span></li>').join('') + '</ul>' : '') +
+      '<p class="qb-meta">Attempts on this device: ' + attempts + ' · Best score: ' + best + ' / ' + n + '</p>' +
+      '<button type="button" class="qb-go" id="qbAgain">Try ' + n + ' new questions</button>';
+    summaryEl.hidden = false;
+    document.getElementById('qbAgain').addEventListener('click', () => { newQuiz(); listEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    summaryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function newQuiz() {
+    current = drawQuiz(); score = 0; done = 0; missed = [];
+    render();
+  }
+
+  const bankEl = document.getElementById('qbBank'), drawEl = document.getElementById('qbDraw');
+  if (bankEl) bankEl.textContent = BANK.length;
+  if (drawEl) drawEl.textContent = DRAW;
+  document.getElementById('qbNew').addEventListener('click', () => {
+    newQuiz();
+    listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  newQuiz();
+  } /* qb-end */
+})();
+</script>
+</body>
+</html>

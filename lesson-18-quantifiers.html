@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Much Treasure? Quantifiers</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@800&family=Alegreya+Sans:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #DDEAF3;            /* shallow sea */
+    --surface: #FFFFFF;
+    --ink: #172433;
+    --ink-soft: #52627A;
+    --gold: #9A6100;          /* treasure gold */
+    --gold-soft: #FBEBC8;
+    --coin: #B42318;          /* countable: crimson coins */
+    --coin-soft: #FBE1DE;
+    --dust: #0B6E74;          /* uncountable: teal gold dust */
+    --dust-soft: #D4EEEF;
+    --both: #5E3AA8;          /* both kinds: purple */
+    --both-soft: #E8E0F7;
+    --wood: #6B4426;
+    --right: #1F7A45;   --right-soft: #DDF1E4;
+    --wrong: #B3261E;   --wrong-soft: #F8DEDC;
+    --rule: rgba(23,36,51,0.14);
+    --font-display: 'Alegreya SC', Georgia, serif;
+    --font-body: 'Alegreya Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0F1B26; --surface: #182836; --ink: #E8EFF5; --ink-soft: #A9B8C8;
+      --gold: #F2C14E; --gold-soft: #3A2D0F;
+      --coin: #FF8A80; --coin-soft: #3D1A18;
+      --dust: #5DD3D8; --dust-soft: #12343A;
+      --both: #BBA3F5; --both-soft: #2A2244;
+      --wood: #C48A5A;
+      --right: #6FD49A; --right-soft: #17321F;
+      --wrong: #F08A82; --wrong-soft: #3A1E1C;
+      --rule: rgba(232,239,245,0.15);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F1B26; --surface: #182836; --ink: #E8EFF5; --ink-soft: #A9B8C8;
+    --gold: #F2C14E; --gold-soft: #3A2D0F;
+    --coin: #FF8A80; --coin-soft: #3D1A18;
+    --dust: #5DD3D8; --dust-soft: #12343A;
+    --both: #BBA3F5; --both-soft: #2A2244;
+    --wood: #C48A5A;
+    --right: #6FD49A; --right-soft: #17321F;
+    --wrong: #F08A82; --wrong-soft: #3A1E1C;
+    --rule: rgba(232,239,245,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17.5px; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 28px 18px 64px; }
+  section { margin-bottom: 52px; }
+  h1, h2 { font-family: var(--font-display); font-weight: 800; }
+  h2 { font-size: 32px; line-height: 1.1; margin: 0 0 8px; }
+  h3 { font-weight: 800; font-size: 19px; margin: 0 0 8px; }
+  p { line-height: 1.55; }
+  .sub { color: var(--ink-soft); margin: 0 0 20px; max-width: 60ch; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .cn { color: var(--coin); font-weight: 800; }
+  .du { color: var(--dust); font-weight: 800; }
+  .bo { color: var(--both); font-weight: 800; }
+  .gd { color: var(--gold); font-weight: 800; }
+  .bad { color: var(--wrong); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .good { color: var(--right); font-weight: 700; }
+  .why { color: var(--ink-soft); font-size: 16px; }
+
+  .back-link { display: inline-block; margin: 0 0 22px; padding: 9px 16px; min-height: 40px; font-weight: 800; font-size: 15px; color: var(--ink); text-decoration: none; background: var(--surface); border-radius: 8px; border: 2px solid var(--wood); }
+  .book-ref { display: inline-block; margin-left: 8px; font-size: 14px; color: var(--ink-soft); }
+
+  /* Chest card: wooden lid on top */
+  .chest { background: var(--surface); border-radius: 6px 6px 12px 12px; padding: 16px 18px; border: 2px solid var(--wood); border-top: 12px solid var(--wood); position: relative; }
+  .chest::before { content: ""; position: absolute; top: -12px; left: 50%; width: 24px; height: 18px; margin-left: -12px; background: var(--gold); border-radius: 0 0 6px 6px; }
+  .chest p { margin: 6px 0; }
+  .chest.c { border-color: var(--coin); } .chest.d { border-color: var(--dust); } .chest.b { border-color: var(--both); }
+  .card { background: var(--surface); border-radius: 12px; padding: 16px 18px; }
+  .card p { margin: 6px 0; }
+  .card.bad-c { border-left: 6px solid var(--wrong); }
+
+  /* ---------- Hero ---------- */
+  header.hero { margin-bottom: 52px; }
+  .hero h1 { font-size: clamp(40px, 11vw, 66px); line-height: 1; margin: 0 0 14px; }
+  .hero h1 span { color: var(--gold); }
+  .lead { font-size: 18px; max-width: 60ch; margin: 0 0 22px; }
+  .gauge { background: var(--surface); border-radius: 16px; padding: 16px; border: 2px solid var(--wood); }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .mbtn { font: inherit; font-weight: 800; font-size: 16px; min-height: 48px; border-radius: 10px; border: 2px solid; background: var(--surface); color: var(--ink); cursor: pointer; }
+  .mbtn.c { border-color: var(--coin); } .mbtn.d { border-color: var(--dust); }
+  .mbtn[aria-pressed="true"].c { background: var(--coin-soft); } .mbtn[aria-pressed="true"].d { background: var(--dust-soft); }
+  .box { position: relative; height: 120px; border-radius: 6px 6px 14px 14px; border: 4px solid var(--wood); border-top-width: 14px; background: var(--bg); overflow: hidden; }
+  .coins { position: absolute; inset: 6px; display: grid; grid-template-columns: repeat(10, 1fr); align-content: end; gap: 2px; font-size: 18px; line-height: 1; }
+  .dustfill { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: repeating-linear-gradient(45deg, var(--gold) 0 3px, var(--gold-soft) 3px 6px); transition: height .3s; }
+  .readout { margin: 12px 0 4px; font-size: 20px; font-weight: 800; min-height: 54px; }
+  .readout .q { color: var(--gold); }
+  .slider { width: 100%; margin: 8px 0 2px; accent-color: var(--wood); height: 32px; }
+  .scale { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-soft); }
+  .note { font-size: 15px; color: var(--ink-soft); margin: 10px 0 0; }
+  @media (prefers-reduced-motion: reduce) { .dustfill { transition: none; } }
+
+  /* ---------- Tables ---------- */
+  .stack { display: grid; gap: 18px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+  .tbl { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; min-width: 420px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-size: 14px; color: var(--ink-soft); }
+  td:first-child { font-weight: 800; white-space: nowrap; }
+  .c td:first-child { color: var(--coin); } .d td:first-child { color: var(--dust); } .b td:first-child { color: var(--both); }
+
+  /* ---------- Pin This Up ---------- */
+  .summary ul { margin: 0 0 14px; padding-left: 18px; line-height: 1.7; }
+  .chant { font-family: var(--font-display); font-weight: 800; font-size: 21px; line-height: 1.35; margin: 0; color: var(--gold); }
+  footer { text-align: center; color: var(--ink-soft); font-size: 13px; margin-top: 30px; }
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson; qb- prefix avoids clashes) ================= */
+  .qb { --qb-cols: 2; }
+  .qb-bar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; margin: 0 0 18px; border-radius: var(--qb-radius);
+    background: var(--qb-bar); color: var(--qb-bar-ink);
+  }
+  .qb-label { font-size: 12.5px; opacity: 0.8; }
+  .qb-score { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 28px; line-height: 1.05; }
+  .qb-progress { font-size: 12.5px; opacity: 0.85; margin-top: 2px; }
+  .qb-new {
+    font: inherit; font-weight: 700; font-size: 14px; padding: 10px 16px; min-height: 44px;
+    border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer;
+  }
+  .qb-list, .qb-summary { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 96px); }
+  .qb-card {
+    background: var(--qb-card); border: var(--qb-card-border); box-shadow: var(--qb-card-shadow);
+    border-radius: var(--qb-radius); padding: 16px 16px 14px; margin: 0 0 14px; color: var(--qb-ink);
+  }
+  .qb-speak {
+    float: right; margin: -4px 0 6px 10px; font: inherit; font-size: 13.5px; font-weight: 700;
+    padding: 7px 12px; min-height: 38px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--qb-accent); background: var(--qb-accent-soft); color: var(--qb-ink);
+  }
+  .qb-num { font-size: 12.5px; color: var(--qb-soft); margin: 0 0 4px; }
+  .qb-ask { font-size: 13.5px; font-weight: 700; color: var(--qb-accent); margin: 0 0 6px; }
+  .qb-text { font-size: var(--qb-text-size, 16.5px); line-height: 1.6; margin: 0 0 14px; }
+  .qb-blank {
+    display: inline-block; min-width: 60px; padding: 0 3px; text-align: center;
+    border-bottom: 2.5px dashed var(--qb-soft); color: var(--qb-soft);
+  }
+  .qb-blank.qb-filled { border-bottom-style: solid; border-bottom-color: var(--qb-accent); color: var(--qb-accent); font-weight: 700; }
+  .qb-blank.qb-none { font-style: italic; font-weight: 400; }
+  .qb-opts { display: flex; flex-direction: column; gap: 9px; }
+  .qb-opts.qb-row { display: grid; grid-template-columns: repeat(var(--qb-cols), minmax(0, 1fr)); }
+  .qb-opt {
+    font: inherit; font-size: var(--qb-opt-size, 15.5px); line-height: 1.45; text-align: left; color: var(--qb-ink);
+    padding: 11px 14px; min-height: var(--qb-tap, 46px); border-radius: var(--qb-radius-opt);
+    border: 2px solid var(--qb-rule); background: var(--qb-page); cursor: pointer;
+  }
+  .qb-row .qb-opt { text-align: center; font-weight: 600; padding-left: 6px; padding-right: 6px; }
+  .qb-opt:not(:disabled):hover { border-color: var(--qb-accent); }
+  .qb-opt:disabled, .qb-part:disabled { cursor: default; }
+  .qb-letter { font-family: var(--qb-font); font-weight: var(--qb-font-weight); margin-right: 10px; color: var(--qb-accent); }
+  .qb-note { font-size: 12.5px; font-weight: 400; color: var(--qb-soft); }
+  .qb-punct { font-size: 22px; line-height: 0; font-weight: 700; }
+  .qb-spot { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 0 0 4px; }
+  .qb-part {
+    font: inherit; font-size: var(--qb-opt-size, 16px); line-height: 1.35; text-align: left; color: var(--qb-ink); cursor: pointer;
+    background: var(--qb-accent-soft); border: none; border-bottom: 3px dashed var(--qb-accent);
+    border-radius: 4px 4px 0 0; padding: 7px 9px; min-height: 40px;
+  }
+  .qb-opt.qb-correct, .qb-opt.qb-reveal { background: var(--qb-right-soft); border-color: var(--qb-right); }
+  .qb-opt.qb-incorrect { background: var(--qb-wrong-soft); border-color: var(--qb-wrong); }
+  .qb-part.qb-correct, .qb-part.qb-reveal { background: var(--qb-right-soft); border-bottom: 3px solid var(--qb-right); }
+  .qb-part.qb-incorrect { background: var(--qb-wrong-soft); border-bottom: 3px solid var(--qb-wrong); }
+  .qb-feedback { display: none; margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--qb-rule); font-size: 14px; line-height: 1.55; }
+  .qb-feedback.qb-show { display: block; }
+  .qb-verdict { display: block; font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 18px; margin-bottom: 2px; }
+  .qb-fb-ok .qb-verdict { color: var(--qb-right); }
+  .qb-fb-no .qb-verdict { color: var(--qb-wrong); }
+  .qb-summary {
+    background: var(--qb-card); color: var(--qb-ink); border: 3px solid var(--qb-accent);
+    border-radius: var(--qb-radius); padding: 18px 20px; margin-top: 8px;
+  }
+  .qb-summary h3 { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 30px; line-height: 1.1; margin: 0 0 6px; color: var(--qb-accent); }
+  .qb-summary p { margin: 0 0 10px; line-height: 1.55; }
+  .qb-sum-label { font-weight: 700; margin-top: 14px !important; }
+  .qb-areas { list-style: none; margin: 0 0 12px; padding: 0; }
+  .qb-areas li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--qb-rule); }
+  .qb-areas a { color: var(--qb-ink); font-weight: 600; }
+  .qb-areas span { color: var(--qb-wrong); font-weight: 700; white-space: nowrap; }
+  .qb-meta { font-size: 13px; color: var(--qb-soft); }
+  .qb-go {
+    font: inherit; font-weight: 700; font-size: 16px; width: 100%; min-height: 50px; margin-top: 4px; cursor: pointer;
+    border: none; border-radius: var(--qb-radius); background: var(--qb-accent); color: var(--qb-on-accent);
+  }
+
+  /* Theme the quiz engine through these tokens only. */
+  :root {
+    --qb-page: var(--bg);
+    --qb-card: var(--surface);
+    --qb-ink: var(--ink);
+    --qb-soft: var(--ink-soft);
+    --qb-accent: var(--dust);
+    --qb-accent-soft: var(--dust-soft);
+    --qb-on-accent: #FFFFFF;
+    --qb-right: var(--right);
+    --qb-right-soft: var(--right-soft);
+    --qb-wrong: var(--wrong);
+    --qb-wrong-soft: var(--wrong-soft);
+    --qb-rule: var(--rule);
+    --qb-bar: var(--wood);
+    --qb-bar-ink: #FFFFFF;
+    --qb-font: var(--font-display);
+    --qb-font-weight: 800;
+    --qb-radius: 12px;
+    --qb-radius-opt: 10px;
+    --qb-card-border: none;
+    --qb-card-shadow: none;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --qb-on-accent: #0B2A2D; --qb-bar: #4A2F1A; } }
+  :root[data-theme="dark"] { --qb-on-accent: #0B2A2D; --qb-bar: #4A2F1A; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index.html#upper">← Back to the shelf</a><span class="book-ref">Lesson 18 · Book 2D</span>
+
+  <!-- 1. HERO -->
+  <header class="hero">
+    <h1>How Much <span>Treasure</span>?</h1>
+    <p class="lead">The pirates have found a chest. Some of the loot is <b class="cn">coins</b>, which you can count one by one. Some of it is <b class="du">gold dust</b>, which you can't. Words that tell you <b>how much</b> or <b>how many</b> are <b class="gd">quantifiers</b> (adjectives of quantity). They go before the noun. Some only work with coins (countable nouns), some only with dust (uncountable nouns), and some work with both. Slide the gauge to fill the chest.</p>
+    <div class="gauge">
+      <div class="modes">
+        <button class="mbtn c" type="button" id="mCoins" aria-pressed="true">🪙 Coins (countable)</button>
+        <button class="mbtn d" type="button" id="mDust" aria-pressed="false">✨ Gold dust (uncountable)</button>
+      </div>
+      <div class="box" aria-hidden="true"><div class="dustfill" id="dustFill"></div><div class="coins" id="coins"></div></div>
+      <p class="readout" aria-live="polite" id="readout"></p>
+      <label for="amt" class="why">How full is the chest?</label>
+      <input class="slider" type="range" id="amt" min="0" max="6" step="1" value="3">
+      <div class="scale"><span>empty</span><span>full</span></div>
+      <p class="note" id="gNote"></p>
+    </div>
+  </header>
+
+  <!-- 2. THE RULE -->
+  <section id="rule">
+    <h2>Three chests</h2>
+    <p class="sub">First ask: can I count this noun? Then choose from the right chest. These tables are from your book.</p>
+    <div class="stack">
+      <div class="chest c"><h3>🪙 Countable nouns only</h3>
+        <div class="tbl"><table class="c">
+          <tr><td>several</td><td>Several people fainted as the stadium was crowded.</td></tr>
+          <tr><td>many</td><td>There were so many bargain-hunters at the sale!</td></tr>
+          <tr><td>(a) few</td><td>Few people are here today. · Add a few drops of lemon juice.</td></tr>
+          <tr><td>each / every</td><td>Each household is given a copy. · Every pupil is expected to comply.</td></tr>
+          <tr><td>both</td><td>Both Andrew and Andrea were disappointed.</td></tr>
+          <tr><td>another</td><td>Do you have another DVD?</td></tr>
+          <tr><td>either / neither</td><td>Either Team A or Team B will qualify. · Neither Ted nor I thought Tim would win.</td></tr>
+          <tr><td>fewer</td><td>There are fewer children in this school than in that school.</td></tr>
+          <tr><td>none of</td><td>None of their drawings were selected for the art exhibition.</td></tr>
+          <tr><td>a / the whole</td><td>Harry ate a whole watermelon. · I have read the whole manuscript.</td></tr>
+        </table></div>
+      </div>
+      <div class="chest d"><h3>✨ Uncountable nouns only</h3>
+        <div class="tbl"><table class="d">
+          <tr><td>much</td><td>Why do you spend so much time in front of the mirror?</td></tr>
+          <tr><td>(a) little</td><td>There was very little time to be lost. · Add a little salt into the soup.</td></tr>
+          <tr><td>less</td><td>I would like less sugar in my coffee, please.</td></tr>
+        </table></div>
+      </div>
+      <div class="chest b"><h3>🪙✨ Both kinds</h3>
+        <div class="tbl"><table class="b">
+          <tr><th></th><th>Countable</th><th>Uncountable</th></tr>
+          <tr><td>a lot of</td><td>a lot of brownies</td><td>a lot of time</td></tr>
+          <tr><td>some / any</td><td>some babies · any packets</td><td>some oil · any idea</td></tr>
+          <tr><td>all (the)</td><td>all camels · all the children</td><td>all expenses · all the milk</td></tr>
+          <tr><td>half of the</td><td>half of the cookies</td><td>half of the mango juice</td></tr>
+          <tr><td>no</td><td>no animals</td><td>no water</td></tr>
+          <tr><td>the other</td><td>the other school</td><td>the other paint</td></tr>
+          <tr><td>plenty of</td><td>plenty of eggs</td><td>plenty of action</td></tr>
+          <tr><td>enough</td><td>enough board games</td><td>enough suspense</td></tr>
+          <tr><td>more</td><td>more children</td><td>more soup</td></tr>
+          <tr><td>most (of the)</td><td>most of the cases · most classes</td><td>most of the ice cream · most snow</td></tr>
+        </table></div>
+        <p class="why">Numbers are quantifiers too: one, 100, 1 000, first, tenth. There were <b>380</b> people queuing for the concert.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TRAPS -->
+  <section id="traps">
+    <h2>Four ways to drop the loot</h2>
+    <p class="sub">The quantifier mistakes that come up most in PSLE editing and grammar MCQ.</p>
+    <div class="stack">
+      <div class="card bad-c"><h3>Trap 1: Using the wrong chest</h3>
+        <p><span class="bad">less people</span> → <span class="good">fewer people</span> · <span class="bad">much homeworks</span> → <span class="good">much homework</span> · <span class="bad">How much durians?</span> → <span class="good">How many durians?</span></p>
+        <p class="why">Count first. Coins take many / few / fewer. Dust takes much / little / less.</p>
+      </div>
+      <div class="card bad-c" id="afew"><h3>Trap 2: few or a few? little or a little?</h3>
+        <p><b>few / little</b> = hardly any (a <i>negative</i> feeling): The hall was almost empty. <span class="good">Few</span> people came.</p>
+        <p><b>a few / a little</b> = some (a <i>positive</i> feeling): Don't rush. We still have <span class="good">a few</span> minutes. · Add <span class="good">a little</span> salt.</p>
+        <p class="why">Look for clue words: "almost empty", "hardly", "worried" point to <b>few / little</b>; "still", "enough to", "don't rush" point to <b>a few / a little</b>.</p>
+      </div>
+      <div class="card bad-c" id="each"><h3>Trap 3: each and every are singular</h3>
+        <p><span class="bad">Every pupils are</span> → <span class="good">Every pupil is</span> expected to comply. · <span class="bad">Each household are</span> → <span class="good">Each household is</span> given a copy.</p>
+        <p class="why">Each and every look at things <b>one at a time</b>, so they take a singular noun and a singular verb. Compare <b>all</b>: all pupils <b>are</b>.</p>
+      </div>
+      <div class="card bad-c" id="someany"><h3>Trap 4: some or any?</h3>
+        <p><b>some</b> in positive statements, requests and offers: Please add <span class="good">some</span> oil. Would you like <span class="good">some</span> tea?</p>
+        <p><b>any</b> in negative sentences, including ones with <i>hardly</i>, <i>nobody</i>, <i>never</i>: There isn't <span class="good">any</span> milk. Nobody gave me <span class="good">any</span> help.</p>
+        <p class="why">Questions can use any, as in your book: Do you have any packets of candies left?</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CASES -->
+  <section id="cases">
+    <h2>Sharing the loot</h2>
+    <p class="sub">More quantifiers from your book, and how they behave.</p>
+    <div class="stack">
+      <div class="chest c" id="pairs"><h3>Two people or things: both, either, neither</h3>
+        <p><b>Both … and</b> = the two together, with a plural verb: <span class="good">Both Andrew and Andrea were</span> disappointed.</p>
+        <p><b>Either … or</b> = one of the two: <span class="good">Either Team A or Team B</span> will qualify.</p>
+        <p><b>Neither … nor</b> = not one and not the other: <span class="good">Neither Ted nor I</span> thought Tim would win.</p>
+        <p class="why">Never mix the partners: <span class="bad">neither … or</span>, <span class="bad">either … nor</span>. On its own, either + a singular noun: either side.</p>
+      </div>
+      <div class="chest b" id="another"><h3>another or the other?</h3>
+        <p><b>another</b> = one more, any one, with a singular noun: Do you have <span class="good">another DVD</span>? <span class="bad">another pencils</span></p>
+        <p><b>the other</b> = the remaining one we both know about: I have two cousins. One lives in Bedok, and <span class="good">the other</span> lives in Yishun.</p>
+      </div>
+      <div class="chest b" id="ofthe"><h3>all, half, most (of the): look after "of"</h3>
+        <p>With <b>half of the</b> or <b>most of the</b>, the verb agrees with the noun after <b>of</b>:</p>
+        <p>Most of the <b>ice cream</b> <span class="good">was</span> eaten. · Most of the <b>cases</b> <span class="good">were</span> solved.</p>
+        <p>Half of the <b>cookies</b> <span class="good">were</span> eaten. · Half of the <b>mango juice</b> <span class="good">has</span> been drunk.</p>
+        <p><b>all</b> + plural or uncountable noun: All camels can go without water. Paul finished all the milk.</p>
+      </div>
+      <div class="chest b" id="more"><h3>whole, enough, plenty of, no, more</h3>
+        <p><b>a / the whole</b> + singular noun: a whole watermelon, the whole manuscript.</p>
+        <p><b>enough</b> goes <i>before</i> the noun: enough board games, <span class="bad">suspense enough</span>.</p>
+        <p><b>plenty of</b> and <b>a lot of</b> need "of": plenty <b>of</b> eggs. <b>no</b> + noun: no water, <span class="bad">not water</span>.</p>
+        <p><b>more</b> works with both: more children, more soup.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SPECIAL CASES -->
+  <section id="specials">
+    <h2>Captain's notes</h2>
+    <p class="sub">The quiz checks these too.</p>
+    <div class="grid-2">
+      <div class="card"><h3>another + a number</h3>
+        <p>Another can come before a number and a plural noun, meaning "that many more": We need <span class="good">another two chairs</span> for the guests.</p>
+      </div>
+      <div class="card"><h3>every one of</h3>
+        <p>"Every one of" and "each of" still mean one at a time, so the verb stays singular: <span class="good">Every one of the cakes was</span> sold.</p>
+      </div>
+      <div class="card"><h3>many vs much in statements</h3>
+        <p>Much is most common in questions, negatives and with <i>so / too / how</i>: so much time, not much traffic, How much money? In other positive statements, a lot of sounds more natural: a lot of time.</p>
+      </div>
+      <div class="card"><h3>every vs all</h3>
+        <p>Every + singular countable noun: every student. All + plural or uncountable noun: all students, all the milk. <span class="bad">every milk</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRACTICE -->
+  <section id="practice">
+    <h2>Count the loot</h2>
+    <p class="sub">Each attempt draws <span id="qbDraw">20</span> questions from a bank of <span id="qbBank">120</span>, so every try is different. Finish them all to see which chests to check again.</p>
+    <div class="qb" id="qb">
+      <div class="qb-bar">
+        <div><div class="qb-label">Your score</div><div class="qb-score" id="qbScore">0 / 20</div><div class="qb-progress" id="qbProgress">0 of 20 answered</div></div>
+        <button class="qb-new" id="qbNew" type="button">New quiz</button>
+      </div>
+      <div class="qb-list" id="qbList"></div>
+      <div class="qb-summary" id="qbSummary" hidden></div>
+    </div>
+  </section>
+
+  <!-- 7. PIN THIS UP -->
+  <section class="summary">
+    <h2>Pin This Up</h2>
+    <div class="chest">
+      <ul>
+        <li><b class="cn">Coins (countable):</b> several, many, (a) few, fewer, each, every, both, another, either, neither, none of, a/the whole.</li>
+        <li><b class="du">Dust (uncountable):</b> much, (a) little, less.</li>
+        <li><b class="bo">Both:</b> a lot of, some, any, all (the), half of the, no, the other, plenty of, enough, more, most (of the).</li>
+        <li><b>few / little</b> = hardly any; <b>a few / a little</b> = some. <b>each / every</b> + singular noun + singular verb.</li>
+        <li><b>some</b> in positive sentences, <b>any</b> in negatives. <b>Most of the …</b>: the verb follows the noun after "of".</li>
+      </ul>
+      <p class="chant">Count the coins with many and few,<br>but much and little for the gold dust too!</p>
+    </div>
+  </section>
+
+  <footer>My Grammar Shelf · Lesson 18 · Book 2D</footer>
+</div>
+
+<script>
+(function () {
+  /* ---------- Hero: the treasure gauge ---------- */
+  const COIN_WORDS = [
+    ['no', 'There are <span class="q">no</span> coins in the chest.', 'No works with both kinds.'],
+    ['few', 'There are <span class="q">few</span> coins in the chest.', 'Few (no "a") = hardly any. It sounds disappointed.'],
+    ['a few', 'There are <span class="q">a few</span> coins in the chest.', 'A few = some. It sounds hopeful.'],
+    ['several', 'There are <span class="q">several</span> coins in the chest.', 'Several = more than a few. Countable only.'],
+    ['many', 'There are <span class="q">many</span> coins in the chest.', 'Many is for countable nouns only.'],
+    ['most of the', '<span class="q">Most of the</span> coins are in the chest.', 'The verb follows "coins": most of the coins are.'],
+    ['all the', '<span class="q">All the</span> coins are in the chest!', 'All works with both kinds.']
+  ];
+  const DUST_WORDS = [
+    ['no', 'There is <span class="q">no</span> gold dust in the chest.', 'No works with both kinds.'],
+    ['little', 'There is <span class="q">little</span> gold dust in the chest.', 'Little (no "a") = hardly any.'],
+    ['a little', 'There is <span class="q">a little</span> gold dust in the chest.', 'A little = some.'],
+    ['some', 'There is <span class="q">some</span> gold dust in the chest.', 'Some works with both kinds.'],
+    ['much', 'There isn\'t <span class="q">much</span> room left: so <span class="q">much</span> gold dust!', 'Much is for uncountable nouns, often with so, too, how or not.'],
+    ['most of the', '<span class="q">Most of the</span> gold dust is in the chest.', 'The verb follows "gold dust": most of the gold dust is.'],
+    ['all the', '<span class="q">All the</span> gold dust is in the chest!', 'All works with both kinds.']
+  ];
+  const COUNTS = [0, 2, 6, 14, 28, 42, 50];
+  const FILL = [0, 8, 22, 40, 62, 80, 100];
+  let mode = 'coins';
+  const amt = document.getElementById('amt'), coins = document.getElementById('coins'), fill = document.getElementById('dustFill');
+  const out = document.getElementById('readout'), note = document.getElementById('gNote');
+  const bC = document.getElementById('mCoins'), bD = document.getElementById('mDust');
+  function draw() {
+    const v = +amt.value;
+    if (mode === 'coins') {
+      coins.innerHTML = '<span>🪙</span>'.repeat(COUNTS[v]); fill.style.height = '0';
+      out.innerHTML = COIN_WORDS[v][1]; note.textContent = COIN_WORDS[v][2];
+    } else {
+      coins.textContent = ''; fill.style.height = FILL[v] + '%';
+      out.innerHTML = DUST_WORDS[v][1]; note.textContent = DUST_WORDS[v][2];
+    }
+  }
+  function setMode(m) { mode = m; bC.setAttribute('aria-pressed', m === 'coins'); bD.setAttribute('aria-pressed', m === 'dust'); draw(); }
+  bC.addEventListener('click', () => setMode('coins'));
+  bD.addEventListener('click', () => setMode('dust'));
+  amt.addEventListener('input', draw);
+  draw();
+
+  { /* qb-start: quiz engine in its own scope, so its names can't clash with the lesson's */
+  /* ================= QUIZ: question bank (120 questions) ================= */
+  const LESSON_KEY = "shelf-l18";
+  const QB_TEXT = {"ask": {"check": "Is this sentence correct?", "pick": "Pick the correct sentence.", "fill": "Which choice fills the gap?", "spot": "Tap the part with the mistake."}, "yn": ["Needs fixing", "Correct"], "summary": {"review": "Chests to check again"}};
+  const TAGS = {
+    kind: { label: "Trap 1: the right chest (many/much, fewer/less)", href: '#rule' },
+    afew: { label: "Trap 2: few or a few, little or a little", href: '#afew' },
+    each: { label: "Trap 3: each and every are singular", href: '#each' },
+    someany: { label: "Trap 4: some or any", href: '#someany' },
+    pair: { label: "both, either, neither", href: '#pairs' },
+    another: { label: "another or the other", href: '#another' },
+    ofthe: { label: "all, half, most of the: the verb follows the noun", href: '#ofthe' },
+    more: { label: "whole, enough, plenty of, no, more, numbers", href: '#more' },
+  };
+  const BANK = [
+    {"id": "k01", "t": "fill", "d": 1, "tag": "kind", "q": "There were so ___ bargain-hunters at the sale!", "o": ["many", "much"], "why": "Bargain-hunters can be counted, so many."},
+    {"id": "k02", "t": "fill", "d": 1, "tag": "kind", "q": "Why do you spend so ___ time in front of the mirror?", "o": ["much", "many"], "why": "Time is uncountable, so much."},
+    {"id": "k03", "t": "fill", "d": 1, "tag": "kind", "q": "I would like ___ sugar in my coffee, please.", "o": ["less", "fewer"], "why": "Sugar is uncountable, so less."},
+    {"id": "k04", "t": "fill", "d": 1, "tag": "kind", "q": "There are ___ children in this school than in that school.", "o": ["fewer", "less"], "why": "Children can be counted, so fewer."},
+    {"id": "k05", "t": "fill", "d": 1, "tag": "kind", "q": "Add ___ salt to the soup.", "o": ["a little", "a few"], "why": "Salt is uncountable, so a little."},
+    {"id": "k06", "t": "fill", "d": 1, "tag": "kind", "q": "Add ___ drops of lemon juice to the water.", "o": ["a few", "a little"], "why": "Drops can be counted, so a few."},
+    {"id": "k07", "t": "fill", "d": 2, "tag": "kind", "q": "___ people fainted because the stadium was crowded.", "o": ["Several", "Much"], "why": "People can be counted, so several."},
+    {"id": "k08", "t": "fill", "d": 2, "tag": "kind", "q": "How ___ money do you have left?", "o": ["much", "many"], "why": "Money is uncountable, so much."},
+    {"id": "k09", "t": "fill", "d": 2, "tag": "kind", "q": "How ___ marbles do you have?", "o": ["many", "much"], "why": "Marbles can be counted, so many."},
+    {"id": "k10", "t": "fill", "d": 2, "tag": "kind", "q": "There was very ___ time to be lost.", "o": ["little", "few"], "why": "Time is uncountable, so little."},
+    {"id": "k11", "t": "fill", "d": 3, "tag": "kind", "q": "We should use ___ plastic bags to protect the environment.", "o": ["fewer", "less"], "why": "Bags can be counted, so fewer."},
+    {"id": "k12", "t": "fill", "d": 3, "tag": "kind", "q": "We should use ___ plastic to protect the environment.", "o": ["less", "fewer"], "why": "Plastic (the material) is uncountable, so less."},
+    {"id": "k13", "t": "check", "d": 1, "tag": "kind", "q": "There were less people at the market today.", "a": 0, "why": "People can be counted: fewer people."},
+    {"id": "k14", "t": "check", "d": 2, "tag": "kind", "q": "There isn't much traffic on Sunday mornings.", "a": 1, "why": "Traffic is uncountable, so much."},
+    {"id": "k15", "t": "check", "d": 2, "tag": "kind", "q": "I don't have many homework today.", "a": 0, "why": "Homework is uncountable: much homework."},
+    {"id": "k16", "t": "spot", "d": 2, "tag": "kind", "parts": ["The canteen", "sold", "less curry puffs", "than usual today."], "a": 2, "why": "Curry puffs can be counted: fewer curry puffs."},
+    {"id": "k17", "t": "spot", "d": 3, "tag": "kind", "parts": ["How much", "durians", "did Dad buy", "at the stall?"], "a": 0, "why": "Durians can be counted: How many durians."},
+    {"id": "k18", "t": "pick", "d": 3, "tag": "kind", "ask": "Pick the correct sentence.", "o": ["There are fewer cars and less noise on our street now.", "There are less cars and fewer noise on our street now.", "There are fewer cars and fewer noise on our street now."], "why": "Cars can be counted (fewer); noise can't (less)."},
+    {"id": "f01", "t": "fill", "d": 1, "tag": "afew", "q": "The hall was almost empty. ___ people came to the talk.", "o": ["Few", "A few"], "why": "Few means hardly any, which matches “almost empty”."},
+    {"id": "f02", "t": "fill", "d": 1, "tag": "afew", "q": "Don't rush. We still have ___ minutes left.", "o": ["a few", "few"], "why": "A few means some, enough to not rush."},
+    {"id": "f03", "t": "fill", "d": 2, "tag": "afew", "q": "There was ___ hope of finding the lost dog after a week. Everyone was worried.", "o": ["little", "a little"], "why": "Little means hardly any, which fits “everyone was worried”."},
+    {"id": "f04", "t": "fill", "d": 2, "tag": "afew", "q": "I have ___ money left, so I can buy you a drink.", "o": ["a little", "little"], "why": "A little means some, enough to buy a drink."},
+    {"id": "f05", "t": "fill", "d": 2, "tag": "afew", "q": "Add ___ drops of lemon juice to give the water some flavour.", "o": ["a few", "few"], "why": "You want some drops, so a few."},
+    {"id": "f06", "t": "fill", "d": 3, "tag": "afew", "q": "Ali is very shy, so he has ___ friends. He often sits alone.", "o": ["few", "a few"], "why": "Few means not many, which fits “often sits alone”."},
+    {"id": "f07", "t": "fill", "d": 3, "tag": "afew", "q": "The test was hard, but ___ pupils still scored full marks.", "o": ["a few", "few"], "why": "“Still” shows a positive surprise: some pupils did, so a few."},
+    {"id": "f08", "t": "check", "d": 1, "tag": "afew", "q": "“A few friends” means some friends.", "a": 1, "why": "With a, it means some."},
+    {"id": "f09", "t": "check", "d": 2, "tag": "afew", "q": "“Few friends” means a lot of friends.", "a": 0, "why": "Without a, few means hardly any."},
+    {"id": "f10", "t": "check", "d": 2, "tag": "afew", "q": "There's little milk left. Please buy some more.", "a": 1, "why": "Little means hardly any, so you need to buy more."},
+    {"id": "f11", "t": "check", "d": 3, "tag": "afew", "q": "There are a few biscuits left, so you can have one.", "a": 1, "why": "A few means some, so there are enough to share."},
+    {"id": "f12", "t": "pick", "d": 3, "tag": "afew", "ask": "Which sentence means there was hardly any rice left?", "o": ["There was little rice left.", "There was a little rice left.", "There was a lot of rice left."], "why": "Little without a means hardly any."},
+    {"id": "e01", "t": "fill", "d": 1, "tag": "each", "q": "Every ___ is expected to follow the school rules.", "o": ["pupil", "pupils"], "why": "Every is followed by a singular noun."},
+    {"id": "e02", "t": "fill", "d": 1, "tag": "each", "q": "Each household ___ given a copy of the guidelines.", "o": ["is", "are"], "why": "Each + singular noun takes a singular verb."},
+    {"id": "e03", "t": "fill", "d": 2, "tag": "each", "q": "Every pupil ___ expected to comply with the school rules.", "o": ["is", "are"], "why": "Every + singular noun takes a singular verb."},
+    {"id": "e04", "t": "fill", "d": 2, "tag": "each", "q": "Each ___ received a medal at the prize-giving.", "o": ["winner", "winners"], "why": "Each is followed by a singular noun."},
+    {"id": "e05", "t": "fill", "d": 2, "tag": "each", "q": "Every classroom ___ a fan and a whiteboard.", "o": ["has", "have"], "why": "Every classroom is singular, so has."},
+    {"id": "e06", "t": "check", "d": 1, "tag": "each", "q": "Every child loves ice cream.", "a": 1, "why": "Every + singular noun + singular verb."},
+    {"id": "e07", "t": "check", "d": 2, "tag": "each", "q": "Each students has a locker.", "a": 0, "why": "Each takes a singular noun: each student."},
+    {"id": "e08", "t": "check", "d": 2, "tag": "each", "q": "Every players were given a jersey.", "a": 0, "why": "Every player was given a jersey."},
+    {"id": "e09", "t": "spot", "d": 2, "tag": "each", "parts": ["Each", "of the boxes", "contain", "a surprise gift."], "a": 2, "why": "Each (one box) takes a singular verb: contains."},
+    {"id": "e10", "t": "spot", "d": 3, "tag": "each", "parts": ["Each", "pupil", "have to", "wear a name tag."], "a": 2, "why": "Each + singular noun takes a singular verb: has to."},
+    {"id": "e11", "t": "pick", "d": 3, "tag": "each", "ask": "Pick the correct sentence.", "o": ["Each team has five players.", "Each teams has five players.", "Each team have five players."], "why": "Each + singular noun + singular verb."},
+    {"id": "e12", "t": "fill", "d": 3, "tag": "each", "q": "Every one of the cakes ___ sold before noon.", "o": ["was", "were"], "why": "Every one = each single one, so the verb is singular."},
+    {"id": "b01", "t": "fill", "d": 1, "tag": "pair", "q": "___ Andrew and Andrea were disappointed with the results.", "o": ["Both", "Either"], "why": "Both = the two of them together: both … and."},
+    {"id": "b02", "t": "fill", "d": 1, "tag": "pair", "q": "___ Team A or Team B will qualify for the finals.", "o": ["Either", "Neither"], "why": "Either … or: one of the two."},
+    {"id": "b03", "t": "fill", "d": 1, "tag": "pair", "q": "___ Ted nor I thought that Tim would win.", "o": ["Neither", "Either"], "why": "Neither … nor: not one and not the other."},
+    {"id": "b04", "t": "fill", "d": 2, "tag": "pair", "q": "Neither Ted ___ I thought that Tim would win.", "o": ["nor", "or"], "why": "Neither goes with nor."},
+    {"id": "b05", "t": "fill", "d": 2, "tag": "pair", "q": "Either Team A ___ Team B will qualify.", "o": ["or", "nor"], "why": "Either goes with or."},
+    {"id": "b06", "t": "fill", "d": 2, "tag": "pair", "q": "Both of my parents ___ teachers.", "o": ["are", "is"], "why": "Both means two, so the verb is plural."},
+    {"id": "b07", "t": "fill", "d": 2, "tag": "pair", "q": "You can sit on either ___.", "o": ["side", "sides"], "why": "Either (one of two) is followed by a singular noun."},
+    {"id": "b08", "t": "check", "d": 1, "tag": "pair", "q": "Both Mei and Ali are in the choir.", "a": 1, "why": "Both … and with a plural verb."},
+    {"id": "b09", "t": "check", "d": 2, "tag": "pair", "q": "Neither Ahmad or Wei Ling came to the party.", "a": 0, "why": "Neither goes with nor: Neither Ahmad nor Wei Ling."},
+    {"id": "b10", "t": "check", "d": 2, "tag": "pair", "q": "Either you or your brother must clean the room.", "a": 1, "why": "Either … or is correct."},
+    {"id": "b11", "t": "spot", "d": 3, "tag": "pair", "parts": ["Both", "the boy", "and his sister", "was late."], "a": 3, "why": "Both … and means two people: were late."},
+    {"id": "b12", "t": "spot", "d": 3, "tag": "pair", "parts": ["Either", "the red bag", "nor the blue one", "will do."], "a": 2, "why": "Either goes with or: or the blue one."},
+    {"id": "b13", "t": "pick", "d": 3, "tag": "pair", "ask": "Pick the correct sentence.", "o": ["Neither of the twins likes durians.", "Neither of the twin likes durians.", "Neither of the twins nor likes durians."], "why": "Neither of + plural noun; neither means not one, not the other."},
+    {"id": "b14", "t": "check", "d": 3, "tag": "pair", "q": "Both girls has finished their projects.", "a": 0, "why": "Both girls = two, so the verb is plural: have finished."},
+    {"id": "a01", "t": "fill", "d": 1, "tag": "another", "q": "Do you have ___ DVD?", "o": ["another", "other"], "why": "Another (one more) + singular noun."},
+    {"id": "a02", "t": "fill", "d": 1, "tag": "another", "q": "Can I have ___ slice of cake, please?", "o": ["another", "the other"], "why": "One more slice, any one: another."},
+    {"id": "a03", "t": "fill", "d": 2, "tag": "another", "q": "In ___ school, there are more male teachers. (There are only two schools.)", "o": ["the other", "another"], "why": "The remaining one of two: the other."},
+    {"id": "a04", "t": "fill", "d": 2, "tag": "another", "q": "___ paint has dried up, so use this one.", "o": ["The other", "Another"], "why": "The remaining, specific paint: the other."},
+    {"id": "a05", "t": "check", "d": 1, "tag": "another", "q": "May I borrow another pencils?", "a": 0, "why": "Another is followed by a singular noun: another pencil."},
+    {"id": "a06", "t": "check", "d": 2, "tag": "another", "q": "One shoe is under the bed and the other shoe is in the cupboard.", "a": 1, "why": "There are two shoes, so the remaining one is the other."},
+    {"id": "a07", "t": "spot", "d": 2, "tag": "another", "parts": ["Mum bought", "another", "new bags", "for school."], "a": 2, "why": "Another takes a singular noun: another new bag."},
+    {"id": "a08", "t": "pick", "d": 3, "tag": "another", "ask": "Pick the correct sentence.", "o": ["I have two cousins. One lives in Bedok, and the other lives in Yishun.", "I have two cousins. One lives in Bedok, and another lives in Yishun.", "I have two cousins. One lives in Bedok, and other lives in Yishun."], "why": "With only two, the second one is the other."},
+    {"id": "a09", "t": "fill", "d": 3, "tag": "another", "q": "This pen doesn't work. Can you lend me ___ one?", "o": ["another", "other"], "why": "Any one more pen: another one."},
+    {"id": "a10", "t": "check", "d": 3, "tag": "another", "q": "We need another two chairs for the guests.", "a": 1, "why": "Another + a number + plural noun means two more chairs."},
+    {"id": "s01", "t": "fill", "d": 1, "tag": "someany", "q": "Please add ___ oil to the pot.", "o": ["some", "any"], "why": "In a positive request or statement, use some."},
+    {"id": "s02", "t": "fill", "d": 1, "tag": "someany", "q": "There isn't ___ milk in the fridge.", "o": ["any", "some"], "why": "In a negative sentence, use any."},
+    {"id": "s03", "t": "fill", "d": 1, "tag": "someany", "q": "___ babies are crying in the baby room.", "o": ["Some", "Any"], "why": "In a positive statement, use some."},
+    {"id": "s04", "t": "fill", "d": 2, "tag": "someany", "q": "I don't have ___ packets of candies left.", "o": ["any", "some"], "why": "In a negative sentence, use any."},
+    {"id": "s05", "t": "fill", "d": 2, "tag": "someany", "q": "We bought ___ curry puffs for tea.", "o": ["some", "any"], "why": "Positive statement: some."},
+    {"id": "s06", "t": "fill", "d": 2, "tag": "someany", "q": "She didn't make ___ mistakes in her spelling test.", "o": ["any", "some"], "why": "Negative sentence: any."},
+    {"id": "s07", "t": "check", "d": 1, "tag": "someany", "q": "I haven't got any idea how to soothe the baby.", "a": 1, "why": "Negative sentence: any."},
+    {"id": "s08", "t": "check", "d": 2, "tag": "someany", "q": "There are any apples in the basket.", "a": 0, "why": "Positive statement: some apples."},
+    {"id": "s09", "t": "check", "d": 2, "tag": "someany", "q": "We don't have some time to waste.", "a": 0, "why": "Negative sentence: any time."},
+    {"id": "s10", "t": "spot", "d": 3, "tag": "someany", "parts": ["Nobody", "gave me", "some", "help with my project."], "a": 2, "why": "Nobody makes the sentence negative: any help."},
+    {"id": "s11", "t": "pick", "d": 3, "tag": "someany", "ask": "Pick the correct sentence.", "o": ["I need some stamps, but the shop doesn't sell any.", "I need any stamps, but the shop doesn't sell some.", "I need some stamps, but the shop doesn't sell some."], "why": "Positive: some; negative: any."},
+    {"id": "s12", "t": "fill", "d": 3, "tag": "someany", "q": "There was hardly ___ food left after the party.", "o": ["any", "some"], "why": "Hardly makes it almost negative, so any."},
+    {"id": "o01", "t": "fill", "d": 1, "tag": "ofthe", "q": "___ camels can go without water for a long time.", "o": ["All", "Every"], "why": "All + plural noun (camels in general)."},
+    {"id": "o02", "t": "fill", "d": 1, "tag": "ofthe", "q": "Paul finished all the ___.", "o": ["milk", "milks"], "why": "All the + uncountable noun: milk has no plural."},
+    {"id": "o03", "t": "fill", "d": 2, "tag": "ofthe", "q": "Most of the ice cream ___ eaten by Jerry!", "o": ["was", "were"], "why": "After “most of”, the verb follows the noun: ice cream is uncountable, so was."},
+    {"id": "o04", "t": "fill", "d": 2, "tag": "ofthe", "q": "Most of the cases ___ solved quickly.", "o": ["were", "was"], "why": "After “most of”, the verb follows the noun: cases is plural, so were."},
+    {"id": "o05", "t": "fill", "d": 2, "tag": "ofthe", "q": "Half of the cookies ___ eaten.", "o": ["were", "was"], "why": "Cookies is plural, so were."},
+    {"id": "o06", "t": "fill", "d": 3, "tag": "ofthe", "q": "Half of the mango juice ___ been drunk.", "o": ["has", "have"], "why": "Juice is uncountable, so has."},
+    {"id": "o07", "t": "fill", "d": 3, "tag": "ofthe", "q": "The children ate half ___ the cookies in the jar.", "o": ["of", "from"], "why": "The book's quantifier is “half of the”."},
+    {"id": "o08", "t": "check", "d": 1, "tag": "ofthe", "q": "All the children wanted a slice of cake.", "a": 1, "why": "All the + plural noun."},
+    {"id": "o09", "t": "check", "d": 2, "tag": "ofthe", "q": "Most of the water in the tank were dirty.", "a": 0, "why": "Water is uncountable: most of the water was dirty."},
+    {"id": "o10", "t": "check", "d": 2, "tag": "ofthe", "q": "In most classes, the pupils are quiet.", "a": 1, "why": "Most + plural noun, in general."},
+    {"id": "o11", "t": "spot", "d": 3, "tag": "ofthe", "parts": ["Most of", "the furniture", "were damaged", "in the flood."], "a": 2, "why": "Furniture is uncountable: was damaged."},
+    {"id": "o12", "t": "spot", "d": 3, "tag": "ofthe", "parts": ["Half of", "the pupils", "has handed in", "their consent forms."], "a": 2, "why": "Pupils is plural: have handed in."},
+    {"id": "o13", "t": "pick", "d": 3, "tag": "ofthe", "ask": "Pick the correct sentence.", "o": ["All the expenses for the trip have been paid.", "All the expenses for the trip has been paid.", "All the expense for the trips have been paid."], "why": "Expenses is plural, so have been paid."},
+    {"id": "o14", "t": "check", "d": 1, "tag": "ofthe", "q": "None of their drawings were selected for the exhibition.", "a": 1, "why": "None of + a specific plural noun (their drawings), as in your book."},
+    {"id": "w01", "t": "fill", "d": 1, "tag": "more", "q": "Harry ate ___ watermelon by himself.", "o": ["a whole", "a whole of"], "why": "A whole + singular countable noun."},
+    {"id": "w02", "t": "fill", "d": 1, "tag": "more", "q": "There are ___ board games to keep the children entertained.", "o": ["enough", "enough of"], "why": "Enough goes straight before the noun."},
+    {"id": "w03", "t": "fill", "d": 1, "tag": "more", "q": "There is ___ water left in the flask.", "o": ["no", "not"], "why": "No + noun: no water."},
+    {"id": "w04", "t": "fill", "d": 2, "tag": "more", "q": "I have read ___ manuscript.", "o": ["the whole", "all whole"], "why": "The whole + singular noun: the whole manuscript."},
+    {"id": "w05", "t": "fill", "d": 2, "tag": "more", "q": "There are ___ eggs in the kitchen, so we can bake a cake.", "o": ["plenty of", "plenty"], "why": "Plenty of + noun."},
+    {"id": "w06", "t": "fill", "d": 2, "tag": "more", "q": "I would like ___ soup in my bowl, please.", "o": ["more", "many"], "why": "More works with uncountable nouns; many doesn't."},
+    {"id": "w07", "t": "fill", "d": 2, "tag": "more", "q": "There are ___ brownies left in the oven.", "o": ["a lot of", "much"], "why": "A lot of works with countable nouns; much doesn't."},
+    {"id": "w08", "t": "check", "d": 1, "tag": "more", "q": "There isn't a lot of time left. Hurry!", "a": 1, "why": "A lot of works with uncountable nouns too."},
+    {"id": "w09", "t": "check", "d": 2, "tag": "more", "q": "There are not animals left in the wild.", "a": 0, "why": "Use no + noun: there are no animals left."},
+    {"id": "w10", "t": "spot", "d": 2, "tag": "more", "parts": ["The movie", "has", "plenty action", "and great songs."], "a": 2, "why": "Plenty needs of: plenty of action."},
+    {"id": "w11", "t": "spot", "d": 3, "tag": "more", "parts": ["There is", "suspense enough", "in the book", "to make it a bestseller."], "a": 1, "why": "Enough goes before the noun: enough suspense."},
+    {"id": "w12", "t": "pick", "d": 3, "tag": "more", "ask": "Pick the correct sentence.", "o": ["There were 380 people queuing for the concert.", "There were 380 peoples queuing for the concert.", "There was 380 people queuing for the concert."], "why": "Numbers are quantifiers too; 380 + plural noun + plural verb."},
+    {"id": "w13", "t": "check", "d": 3, "tag": "more", "q": "More children were sick yesterday.", "a": 1, "why": "More works with countable nouns."},
+    {"id": "w14", "t": "check", "d": 3, "tag": "more", "q": "He ate the whole cakes.", "a": 0, "why": "The whole + singular noun: the whole cake."},
+    {"id": "a11", "t": "fill", "d": 1, "tag": "another", "q": "I finished my sandwich and asked for ___ one.", "o": ["another", "other"], "why": "One more, any one: another."},
+    {"id": "a12", "t": "check", "d": 2, "tag": "another", "q": "Can I have other cookie, please?", "a": 0, "why": "One more cookie: another cookie."},
+    {"id": "s13", "t": "check", "d": 1, "tag": "someany", "q": "Would you like some tea?", "a": 1, "why": "When offering something, use some."},
+    {"id": "s14", "t": "spot", "d": 2, "tag": "someany", "parts": ["My little brother", "doesn't", "have some", "toy cars."], "a": 2, "why": "Negative sentence: any toy cars."},
+    {"id": "w15", "t": "fill", "d": 1, "tag": "more", "q": "We have ___ chairs for everyone, so nobody needs to stand.", "o": ["enough", "few"], "why": "Everyone can sit, so there are enough chairs."},
+    {"id": "w16", "t": "check", "d": 2, "tag": "more", "q": "We have plenty of time, so let's walk slowly.", "a": 1, "why": "Plenty of works with uncountable nouns like time."},
+    {"id": "w17", "t": "fill", "d": 2, "tag": "more", "q": "There were ___ seats left, so we had to stand.", "o": ["no", "not"], "why": "No + noun: no seats."},
+    {"id": "e13", "t": "check", "d": 1, "tag": "each", "q": "Each pupil has a library card.", "a": 1, "why": "Each + singular noun + singular verb."},
+    {"id": "e14", "t": "fill", "d": 1, "tag": "each", "q": "___ student must bring a pencil case.", "o": ["Every", "All"], "why": "Every + singular noun. (All would need students.)"},
+    {"id": "b15", "t": "fill", "d": 1, "tag": "pair", "q": "I like ___ durians and mangoes.", "o": ["both", "either"], "why": "Both … and: the two together."},
+    {"id": "k19", "t": "check", "d": 1, "tag": "kind", "q": "I have much friends in my class.", "a": 0, "why": "Friends can be counted: many friends."},
+    {"id": "k20", "t": "fill", "d": 2, "tag": "kind", "q": "There were ___ cars on the road than usual, so we arrived early.", "o": ["fewer", "less"], "why": "Cars can be counted, so fewer."},
+    {"id": "o15", "t": "fill", "d": 1, "tag": "ofthe", "q": "___ of the pupils were absent because of the flu.", "o": ["Most", "Much"], "why": "Pupils can be counted, so most of, not much of."},
+    {"id": "o16", "t": "fill", "d": 2, "tag": "ofthe", "q": "___ the milk has gone sour.", "o": ["All", "Every"], "why": "Every needs a singular countable noun; milk is uncountable, so all."},
+  ];
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson) =================
+     Needs, defined above it: LESSON_KEY, TAGS, BANK.
+     Optional: QB_BANDS = [easy, medium, tricky] questions per attempt (default 7/7/6 = 20);
+     QB_TEXT = { ask: {...}, yn: [...], right: [...], wrong: '...', speak: true, summary: {...} }.
+     Each attempt draws BAND_SIZES questions (easy, medium, tricky). The draw builds many
+     candidate quizzes and keeps the best: every tag present, 3+ of each type, balanced
+     check answers, unseen questions first. Options are shuffled; ids seen are remembered. */
+  const BAND_SIZES = (typeof QB_BANDS !== 'undefined') ? QB_BANDS : [7, 7, 6];
+  const DRAW = BAND_SIZES.reduce((a, b) => a + b, 0);
+  const TYPE_TARGET = Math.max(1, Math.min(3, Math.floor(DRAW / new Set(BANK.map(q => q.t)).size)));   // e.g. 20 Qs → 3 of each type, 10 Qs with 4 types → 2
+  const QBT = (typeof QB_TEXT !== 'undefined') ? QB_TEXT : {};
+  const ASK = Object.assign({
+    check: 'Is this sentence correct?',
+    pick:  'Pick the correct sentence.',
+    fill:  'Which choice fills the gap correctly?',
+    spot:  'Tap the part with the mistake.'
+  }, QBT.ask || {});
+  const YN = QBT.yn || ['Needs fixing', 'Correct'];
+  const RIGHT = QBT.right || ['Correct!'];
+  const WRONG = QBT.wrong || 'Not quite.';
+  const SUM = Object.assign({
+    perfect: 'A perfect run! Try another set to make sure it sticks.',
+    high: 'Strong work. Have a quick look at the areas below, then try a fresh set.',
+    mid: 'Good progress. Re-read the parts below before your next attempt.',
+    low: 'Worth another look at the lesson. Start with the areas below, then try a fresh set.',
+    review: 'Areas to review'
+  }, QBT.summary || {});
+  const CAN_SPEAK = !!QBT.speak && typeof window !== 'undefined' && !!window.speechSynthesis &&
+    typeof window.speechSynthesis.speak === 'function' && typeof SpeechSynthesisUtterance !== 'undefined';
+  function speak(text) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* no speech on this device */ }
+  }
+
+  const store = {
+    get(k, fallback) { try { const v = localStorage.getItem(LESSON_KEY + ':' + k); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+    set(k, v) { try { localStorage.setItem(LESSON_KEY + ':' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable: quiz still works */ } }
+  };
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function buildCandidate(seen) {
+    const chosen = [], tagN = {}, typeN = {};
+    let fixN = 0, okN = 0;
+    for (let band = 1; band <= 3; band++) {
+      const picks = [];
+      for (let k = 0; k < BAND_SIZES[band - 1]; k++) {
+        let best = null, bestScore = -Infinity;
+        BANK.forEach(q => {
+          if (q.d !== band || picks.includes(q)) return;
+          let s = Math.random() * 3;
+          if (!seen.has(q.id)) s += 6;
+          if (!tagN[q.tag]) s += 12;
+          s -= (typeN[q.t] || 0) * 1.2;
+          if ((typeN[q.t] || 0) < TYPE_TARGET) s += 3;   // nudge every type up to its target
+          if (q.t === 'check') { const lean = q.a === 0 ? fixN - okN : okN - fixN; if (lean >= 1) s -= 4; }
+          if (s > bestScore) { bestScore = s; best = q; }
+        });
+        if (!best) break;
+        picks.push(best);
+        tagN[best.tag] = (tagN[best.tag] || 0) + 1;
+        typeN[best.t] = (typeN[best.t] || 0) + 1;
+        if (best.t === 'check') { if (best.a === 0) fixN++; else okN++; }
+      }
+      chosen.push(...shuffle(picks));
+    }
+    return chosen;
+  }
+
+  function rateCandidate(c, seen) {
+    const tags = new Set(c.map(q => q.tag)).size;
+    const types = {};
+    c.forEach(q => types[q.t] = (types[q.t] || 0) + 1);
+    const used = [...new Set(BANK.map(q => q.t))];
+    const minType = Math.min(...used.map(t => types[t] || 0));
+    const checks = c.filter(q => q.t === 'check');
+    const lean = Math.abs(checks.filter(q => q.a === 0).length * 2 - checks.length);
+    return (tags === Object.keys(TAGS).length ? 10000 : tags * 500)
+         + (c.length === DRAW ? 5000 : 0)
+         + Math.min(minType, TYPE_TARGET) * 300
+         + (lean <= 2 ? 200 : 0)
+         + c.filter(q => !seen.has(q.id)).length * 10;
+  }
+
+  function drawQuiz() {
+    let seen = new Set(store.get('seen', []));
+    if (BANK.length - seen.size < DRAW) seen = new Set(store.get('last', []));   // new cycle, but skip the last attempt
+    let chosen = null, bestRate = -1;
+    for (let tries = 0; tries < 200; tries++) {
+      const c = buildCandidate(seen), r = rateCandidate(c, seen);
+      if (r > bestRate) { bestRate = r; chosen = c; }
+    }
+    chosen.forEach(q => seen.add(q.id));
+    store.set('seen', [...seen]);
+    store.set('last', chosen.map(q => q.id));
+    return chosen.map(q => {
+      if (q.t === 'pick' || q.t === 'fill') {
+        const opts = shuffle(q.o.map((text, i) => ({ text, ok: i === 0 })));
+        return { q, opts, answer: opts.findIndex(o => o.ok) };
+      }
+      if (q.t === 'check') return { q, opts: YN.map(text => ({ text })), answer: q.a };
+      return { q, opts: null, answer: q.a };
+    });
+  }
+
+  const listEl = document.getElementById('qbList');
+  const scoreEl = document.getElementById('qbScore');
+  const progressEl = document.getElementById('qbProgress');
+  const summaryEl = document.getElementById('qbSummary');
+  let current = [], score = 0, done = 0, missed = [];
+
+  function updateScore() {
+    scoreEl.textContent = score + ' / ' + current.length;
+    progressEl.textContent = done + ' of ' + current.length + ' answered';
+  }
+
+  /* Small or empty options are hard to see on a button, so label them. */
+  function optLabel(text) {
+    const t = text.trim();
+    if (t === '') return '<span class="qb-note">(nothing)</span>';
+    if (t === ',') return '<span class="qb-punct">,</span> <span class="qb-note">(a comma)</span>';
+    if (t === '.') return '<span class="qb-punct">.</span> <span class="qb-note">(a full stop)</span>';
+    if (t === '?') return '<span class="qb-punct">?</span> <span class="qb-note">(a question mark)</span>';
+    if (t === '!') return '<span class="qb-punct">!</span> <span class="qb-note">(an exclamation mark)</span>';
+    return esc(text);
+  }
+  function plainLabel(text) {
+    const t = text.trim();
+    return t === '' ? 'nothing' : t === ',' ? 'a comma' : t === '.' ? 'a full stop'
+      : t === '?' ? 'a question mark' : t === '!' ? 'an exclamation mark' : '"' + t + '"';
+  }
+  function sentenceWithGap(q, text) {
+    let filler = '<span class="qb-blank">___</span>';
+    if (text !== undefined) {
+      filler = text.trim() === ''
+        ? '<span class="qb-blank qb-filled qb-none">(nothing)</span>'
+        : '<span class="qb-blank qb-filled">' + esc(text) + '</span>';
+    }
+    return esc(q.q).replace('___', filler);
+  }
+
+  function render() {
+    listEl.innerHTML = '';
+    summaryEl.hidden = true;
+    current.forEach((item, i) => {
+      const q = item.q;
+      const card = document.createElement('div');
+      card.className = 'qb-card';
+      card.dataset.type = q.t;
+      let body;
+      if (q.t === 'spot') {
+        body = '<div class="qb-spot">' + q.parts.map((p, k) =>
+          '<button type="button" class="qb-part" data-k="' + k + '">' + esc(p) + '</button>').join('') + '</div>';
+      } else if (q.t === 'fill') {
+        const cols = item.opts.length;
+        body = '<p class="qb-text">' + sentenceWithGap(q) + '</p><div class="qb-opts qb-row" style="--qb-cols:' + cols + '"></div>';
+      } else if (q.t === 'check') {
+        body = '<p class="qb-text">' + esc(q.q) + '</p><div class="qb-opts qb-row"></div>';
+      } else {
+        body = (q.q ? '<p class="qb-text">' + esc(q.q) + '</p>' : '') + '<div class="qb-opts"></div>';
+      }
+      card.innerHTML =
+        (CAN_SPEAK ? '<button type="button" class="qb-speak" aria-label="Read this question aloud">🔊 Read it to me</button>' : '') +
+        '<p class="qb-num">Question ' + (i + 1) + ' of ' + current.length + '</p>' +
+        '<p class="qb-ask">' + esc(q.ask || ASK[q.t]) + '</p>' + body +
+        '<div class="qb-feedback" role="status"></div>';
+      if (CAN_SPEAK) {
+        const bits = [q.ask || ASK[q.t]];
+        if (q.t === 'spot') bits.push(q.parts.join(' '));
+        else if (q.q) bits.push(q.q.replace('___', 'blank'));
+        const sayOpt = t => { const x = t.trim(); return x === '' ? 'nothing' : x === '.' ? 'full stop' : x === ',' ? 'comma' : x === '?' ? 'question mark' : x === '!' ? 'exclamation mark' : x; };
+        if (q.t === 'pick' || q.t === 'fill') item.opts.forEach((o, j) => bits.push((q.t === 'pick' ? String.fromCharCode(65 + j) + ': ' : '') + sayOpt(o.text)));
+        if (q.t === 'check') bits.push(YN.join(', or '));
+        const spoken = bits.map(t => t.trim().replace(/[.\s]+$/, '')).filter(Boolean)
+          .map(t => /[?!]$/.test(t) ? t : t + '.').join(' ');
+        card.querySelector('.qb-speak').addEventListener('click', () => speak(spoken));
+      }
+      if (q.t === 'spot') {
+        card.querySelectorAll('.qb-part').forEach(b => b.addEventListener('click', () => answer(i, +b.dataset.k, card)));
+      } else {
+        const opts = card.querySelector('.qb-opts');
+        item.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'qb-opt';
+          b.innerHTML = (q.t === 'pick' ? '<span class="qb-letter">' + String.fromCharCode(65 + j) + '</span>' : '') + optLabel(o.text);
+          b.addEventListener('click', () => answer(i, j, card));
+          opts.appendChild(b);
+        });
+      }
+      listEl.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function answer(i, j, card) {
+    const item = current[i];
+    if (item.done) return;
+    item.done = true; done++;
+    const q = item.q, ok = j === item.answer;
+    if (ok) score++; else missed.push(q.tag);
+    card.querySelectorAll(q.t === 'spot' ? '.qb-part' : '.qb-opt').forEach((b, k) => {
+      b.disabled = true;
+      if (k === j) b.classList.add(ok ? 'qb-correct' : 'qb-incorrect');
+      else if (k === item.answer && !ok) b.classList.add('qb-reveal');
+    });
+    if (q.t === 'fill') card.querySelector('.qb-text').innerHTML = sentenceWithGap(q, item.opts[j].text);
+    let right;
+    if (q.t === 'spot') right = 'The mistake is in "' + esc(q.parts[item.answer]) + '".';
+    else if (q.t === 'pick') right = 'The answer is ' + String.fromCharCode(65 + item.answer) + '.';
+    else right = 'The answer is ' + esc(plainLabel(item.opts[item.answer].text)) + '.';
+    const fb = card.querySelector('.qb-feedback');
+    fb.classList.add('qb-show', ok ? 'qb-fb-ok' : 'qb-fb-no');
+    fb.innerHTML = '<span class="qb-verdict">' + (ok ? RIGHT[Math.floor(Math.random() * RIGHT.length)] : WRONG + ' ' + right) + '</span>' + esc(q.why);
+    updateScore();
+    if (done === current.length) showSummary();
+  }
+
+  function showSummary() {
+    const best = Math.max(store.get('best', 0), score);
+    store.set('best', best);
+    const attempts = store.get('attempts', 0) + 1;
+    store.set('attempts', attempts);
+    const counts = {};
+    missed.forEach(t => counts[t] = (counts[t] || 0) + 1);
+    const areas = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const n = current.length;
+    let msg;
+    if (score === n) msg = SUM.perfect;
+    else if (score >= Math.ceil(n * 0.8)) msg = SUM.high;
+    else if (score >= Math.ceil(n * 0.6)) msg = SUM.mid;
+    else msg = SUM.low;
+    summaryEl.innerHTML =
+      '<h3>You scored ' + score + ' / ' + n + '</h3><p>' + msg + '</p>' +
+      (areas.length ? '<p class="qb-sum-label">' + esc(SUM.review) + '</p><ul class="qb-areas">' + areas.map(t =>
+        '<li><a href="' + TAGS[t].href + '">' + esc(TAGS[t].label) + '</a><span>' + counts[t] + ' wrong</span></li>').join('') + '</ul>' : '') +
+      '<p class="qb-meta">Attempts on this device: ' + attempts + ' · Best score: ' + best + ' / ' + n + '</p>' +
+      '<button type="button" class="qb-go" id="qbAgain">Try ' + n + ' new questions</button>';
+    summaryEl.hidden = false;
+    document.getElementById('qbAgain').addEventListener('click', () => { newQuiz(); listEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    summaryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function newQuiz() {
+    current = drawQuiz(); score = 0; done = 0; missed = [];
+    render();
+  }
+
+  const bankEl = document.getElementById('qbBank'), drawEl = document.getElementById('qbDraw');
+  if (bankEl) bankEl.textContent = BANK.length;
+  if (drawEl) drawEl.textContent = DRAW;
+  document.getElementById('qbNew').addEventListener('click', () => {
+    newQuiz();
+    listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  newQuiz();
+  } /* qb-end */
+})();
+</script>
+</body>
+</html>

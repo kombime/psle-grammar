@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tandem or Solo? Possessive Determiners and Pronouns</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚲</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@1,700;1,800&family=Commissioner:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EAF3EE;            /* park green-grey */
+    --surface: #FFFFFF;
+    --ink: #13241C;
+    --ink-soft: #4A5D53;
+    --tan: #C2410C;           /* TANDEM: determiner + noun */
+    --tan-soft: #FDE4D4;
+    --solo: #0F6B4F;          /* SOLO: pronoun alone */
+    --solo-soft: #D5EFE4;
+    --lane: #2B3A34;          /* cycling lane */
+    --paint: #F2C230;         /* lane paint */
+    --right: #1F7A45;   --right-soft: #DDF1E4;
+    --wrong: #B3261E;   --wrong-soft: #F8DEDC;
+    --rule: rgba(19,36,28,0.14);
+    --font-display: 'Kanit', 'Arial Black', sans-serif;
+    --font-body: 'Commissioner', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0F1713; --surface: #18241E; --ink: #E8F2EC; --ink-soft: #A7BBB0;
+      --tan: #FB9A62; --tan-soft: #3D2114;
+      --solo: #5FD3A6; --solo-soft: #133227;
+      --lane: #0A0F0C; --paint: #F2C230;
+      --right: #6FD49A; --right-soft: #17321F;
+      --wrong: #F08A82; --wrong-soft: #3A1E1C;
+      --rule: rgba(232,242,236,0.15);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F1713; --surface: #18241E; --ink: #E8F2EC; --ink-soft: #A7BBB0;
+    --tan: #FB9A62; --tan-soft: #3D2114;
+    --solo: #5FD3A6; --solo-soft: #133227;
+    --lane: #0A0F0C; --paint: #F2C230;
+    --right: #6FD49A; --right-soft: #17321F;
+    --wrong: #F08A82; --wrong-soft: #3A1E1C;
+    --rule: rgba(232,242,236,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 28px 18px 64px; }
+  section { margin-bottom: 52px; }
+  h1, h2 { font-family: var(--font-display); font-style: italic; font-weight: 800; letter-spacing: -.01em; }
+  h2 { font-size: 32px; line-height: 1.05; margin: 0 0 8px; }
+  h3 { font-weight: 700; font-size: 18px; margin: 0 0 8px; }
+  p { line-height: 1.6; }
+  .sub { color: var(--ink-soft); margin: 0 0 20px; max-width: 60ch; }
+  :focus-visible { outline: 3px solid var(--paint); outline-offset: 2px; }
+  .tn { color: var(--tan); font-weight: 700; }
+  .so { color: var(--solo); font-weight: 700; }
+  .bad { color: var(--wrong); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .good { color: var(--right); font-weight: 700; }
+  .why { color: var(--ink-soft); font-size: 15.5px; }
+  u { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  .back-link { display: inline-block; margin: 0 0 22px; padding: 9px 16px; min-height: 40px; font-weight: 700; font-size: 14px; color: #fff; text-decoration: none; background: var(--lane); border-radius: 4px; }
+  .book-ref { display: inline-block; margin-left: 8px; font-size: 13px; color: var(--ink-soft); }
+
+  /* Lane stripe: the lesson's motif (a cycling lane with dashed paint) */
+  .lane { height: 12px; border-radius: 10px 10px 0 0; background: var(--lane) linear-gradient(90deg, var(--paint) 0 18px, transparent 18px 34px) 0 50% / 34px 2px repeat-x; }
+  .card { background: var(--surface); border-radius: 0 0 10px 10px; padding: 16px 18px; border: 1px solid var(--rule); border-top: none; }
+  .card p { margin: 6px 0; }
+  .badge { display: inline-block; font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: 14px; letter-spacing: .04em; padding: 1px 10px; border-radius: 20px; color: #fff; }
+  .b-tan { background: var(--tan); } .b-solo { background: var(--solo); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .badge { color: #0F1713; } }
+  :root[data-theme="dark"] .badge { color: #0F1713; }
+
+  /* ---------- Hero ---------- */
+  header.hero { margin-bottom: 52px; }
+  .hero h1 { font-size: clamp(46px, 13vw, 78px); line-height: .95; margin: 0 0 14px; }
+  .hero h1 .t1 { color: var(--tan); } .hero h1 .t2 { color: var(--solo); }
+  .lead { font-size: 18px; max-width: 60ch; margin: 0 0 22px; }
+  .ride { background: var(--surface); border-radius: 0 0 14px 14px; padding: 16px; border: 1px solid var(--rule); border-top: none; }
+  .r-top { display: flex; justify-content: space-between; font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: 15px; color: var(--ink-soft); }
+  .bike { display: flex; align-items: center; gap: 0; margin: 14px 0 8px; }
+  .seat { min-width: 92px; min-height: 46px; padding: 8px 12px; border-radius: 10px; border: 2px dashed var(--ink-soft); display: grid; place-items: center; font-weight: 700; font-size: 19px; text-align: center; }
+  .seat.front { border-style: solid; border-color: var(--ink); }
+  .seat.back.full { border-style: solid; border-color: var(--tan); background: var(--tan-soft); color: var(--tan); }
+  .seat.back.empty { color: var(--ink-soft); font-weight: 400; font-style: italic; font-size: 15px; }
+  .frame { width: 34px; height: 4px; background: var(--ink-soft); }
+  .frame.off { background: repeating-linear-gradient(90deg, var(--ink-soft) 0 4px, transparent 4px 8px); opacity: .5; }
+  .wheel { font-size: 28px; margin: 0 6px; }
+  .r-line { font-size: clamp(19px, 5.2vw, 23px); line-height: 1.45; margin: 8px 0 4px; font-weight: 600; }
+  .r-line .gap { display: inline-block; min-width: 2.8em; border-bottom: 3px solid var(--ink); text-align: center; }
+  .r-line .gap.ok { border-color: var(--right); color: var(--right); }
+  .r-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .rbtn { font: inherit; font-weight: 700; font-size: 19px; min-height: 54px; border-radius: 10px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; }
+  .rbtn:disabled { opacity: .4; cursor: default; }
+  .rbtn.ok { background: #1F7A45; border-color: #1F7A45; color: #fff; opacity: 1; }
+  .r-msg { margin: 12px 2px 6px; min-height: 76px; font-size: 16px; }
+  .r-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .r-count { font-size: 13px; color: var(--ink-soft); }
+  .next { font: inherit; font-weight: 700; font-size: 15px; min-height: 44px; padding: 10px 18px; border-radius: 22px; border: none; background: var(--lane); color: #fff; cursor: pointer; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .next, :root:not([data-theme="light"]) .back-link { background: var(--paint); color: #0F1713; } }
+  :root[data-theme="dark"] .next, :root[data-theme="dark"] .back-link { background: var(--paint); color: #0F1713; }
+
+  /* ---------- Tables ---------- */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
+  .tbl { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 16.5px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--rule); }
+  th { font-size: 13.5px; color: var(--ink-soft); font-weight: 700; }
+  .ct td:nth-child(2) { color: var(--tan); font-weight: 700; }
+  .ct td:nth-child(3) { color: var(--solo); font-weight: 700; }
+  .pairs td:first-child b { color: var(--tan); }
+  .pairs td:last-child b { color: var(--solo); }
+  .stack { display: grid; gap: 18px; }
+  .ex { margin: 4px 0; }
+
+  /* ---------- Pin This Up ---------- */
+  .summary ul { margin: 0 0 14px; padding-left: 18px; line-height: 1.7; }
+  .chant { font-family: var(--font-display); font-style: italic; font-weight: 800; font-size: 24px; line-height: 1.25; margin: 0; }
+  footer { text-align: center; color: var(--ink-soft); font-size: 13px; margin-top: 30px; }
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson; qb- prefix avoids clashes) ================= */
+  .qb { --qb-cols: 2; }
+  .qb-bar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; margin: 0 0 18px; border-radius: var(--qb-radius);
+    background: var(--qb-bar); color: var(--qb-bar-ink);
+  }
+  .qb-label { font-size: 12.5px; opacity: 0.8; }
+  .qb-score { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 28px; line-height: 1.05; }
+  .qb-progress { font-size: 12.5px; opacity: 0.85; margin-top: 2px; }
+  .qb-new {
+    font: inherit; font-weight: 700; font-size: 14px; padding: 10px 16px; min-height: 44px;
+    border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer;
+  }
+  .qb-list, .qb-summary { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 96px); }
+  .qb-card {
+    background: var(--qb-card); border: var(--qb-card-border); box-shadow: var(--qb-card-shadow);
+    border-radius: var(--qb-radius); padding: 16px 16px 14px; margin: 0 0 14px; color: var(--qb-ink);
+  }
+  .qb-speak {
+    float: right; margin: -4px 0 6px 10px; font: inherit; font-size: 13.5px; font-weight: 700;
+    padding: 7px 12px; min-height: 38px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--qb-accent); background: var(--qb-accent-soft); color: var(--qb-ink);
+  }
+  .qb-num { font-size: 12.5px; color: var(--qb-soft); margin: 0 0 4px; }
+  .qb-ask { font-size: 13.5px; font-weight: 700; color: var(--qb-accent); margin: 0 0 6px; }
+  .qb-text { font-size: var(--qb-text-size, 16.5px); line-height: 1.6; margin: 0 0 14px; }
+  .qb-blank {
+    display: inline-block; min-width: 60px; padding: 0 3px; text-align: center;
+    border-bottom: 2.5px dashed var(--qb-soft); color: var(--qb-soft);
+  }
+  .qb-blank.qb-filled { border-bottom-style: solid; border-bottom-color: var(--qb-accent); color: var(--qb-accent); font-weight: 700; }
+  .qb-blank.qb-none { font-style: italic; font-weight: 400; }
+  .qb-opts { display: flex; flex-direction: column; gap: 9px; }
+  .qb-opts.qb-row { display: grid; grid-template-columns: repeat(var(--qb-cols), minmax(0, 1fr)); }
+  .qb-opt {
+    font: inherit; font-size: var(--qb-opt-size, 15.5px); line-height: 1.45; text-align: left; color: var(--qb-ink);
+    padding: 11px 14px; min-height: var(--qb-tap, 46px); border-radius: var(--qb-radius-opt);
+    border: 2px solid var(--qb-rule); background: var(--qb-page); cursor: pointer;
+  }
+  .qb-row .qb-opt { text-align: center; font-weight: 600; padding-left: 6px; padding-right: 6px; }
+  .qb-opt:not(:disabled):hover { border-color: var(--qb-accent); }
+  .qb-opt:disabled, .qb-part:disabled { cursor: default; }
+  .qb-letter { font-family: var(--qb-font); font-weight: var(--qb-font-weight); margin-right: 10px; color: var(--qb-accent); }
+  .qb-note { font-size: 12.5px; font-weight: 400; color: var(--qb-soft); }
+  .qb-punct { font-size: 22px; line-height: 0; font-weight: 700; }
+  .qb-spot { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 0 0 4px; }
+  .qb-part {
+    font: inherit; font-size: var(--qb-opt-size, 16px); line-height: 1.35; text-align: left; color: var(--qb-ink); cursor: pointer;
+    background: var(--qb-accent-soft); border: none; border-bottom: 3px dashed var(--qb-accent);
+    border-radius: 4px 4px 0 0; padding: 7px 9px; min-height: 40px;
+  }
+  .qb-opt.qb-correct, .qb-opt.qb-reveal { background: var(--qb-right-soft); border-color: var(--qb-right); }
+  .qb-opt.qb-incorrect { background: var(--qb-wrong-soft); border-color: var(--qb-wrong); }
+  .qb-part.qb-correct, .qb-part.qb-reveal { background: var(--qb-right-soft); border-bottom: 3px solid var(--qb-right); }
+  .qb-part.qb-incorrect { background: var(--qb-wrong-soft); border-bottom: 3px solid var(--qb-wrong); }
+  .qb-feedback { display: none; margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--qb-rule); font-size: 14px; line-height: 1.55; }
+  .qb-feedback.qb-show { display: block; }
+  .qb-verdict { display: block; font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 18px; margin-bottom: 2px; }
+  .qb-fb-ok .qb-verdict { color: var(--qb-right); }
+  .qb-fb-no .qb-verdict { color: var(--qb-wrong); }
+  .qb-summary {
+    background: var(--qb-card); color: var(--qb-ink); border: 3px solid var(--qb-accent);
+    border-radius: var(--qb-radius); padding: 18px 20px; margin-top: 8px;
+  }
+  .qb-summary h3 { font-family: var(--qb-font); font-weight: var(--qb-font-weight); font-size: 30px; line-height: 1.1; margin: 0 0 6px; color: var(--qb-accent); }
+  .qb-summary p { margin: 0 0 10px; line-height: 1.55; }
+  .qb-sum-label { font-weight: 700; margin-top: 14px !important; }
+  .qb-areas { list-style: none; margin: 0 0 12px; padding: 0; }
+  .qb-areas li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--qb-rule); }
+  .qb-areas a { color: var(--qb-ink); font-weight: 600; }
+  .qb-areas span { color: var(--qb-wrong); font-weight: 700; white-space: nowrap; }
+  .qb-meta { font-size: 13px; color: var(--qb-soft); }
+  .qb-go {
+    font: inherit; font-weight: 700; font-size: 16px; width: 100%; min-height: 50px; margin-top: 4px; cursor: pointer;
+    border: none; border-radius: var(--qb-radius); background: var(--qb-accent); color: var(--qb-on-accent);
+  }
+
+  /* Theme the quiz engine through these tokens only. */
+  :root {
+    --qb-page: var(--bg);
+    --qb-card: var(--surface);
+    --qb-ink: var(--ink);
+    --qb-soft: var(--ink-soft);
+    --qb-accent: var(--solo);
+    --qb-accent-soft: var(--solo-soft);
+    --qb-on-accent: #FFFFFF;
+    --qb-right: var(--right);
+    --qb-right-soft: var(--right-soft);
+    --qb-wrong: var(--wrong);
+    --qb-wrong-soft: var(--wrong-soft);
+    --qb-rule: var(--rule);
+    --qb-bar: var(--lane);
+    --qb-bar-ink: #FFFFFF;
+    --qb-font: var(--font-display);
+    --qb-font-weight: 700;
+    --qb-radius: 12px;
+    --qb-radius-opt: 10px;
+    --qb-card-border: 1px solid var(--rule);
+    --qb-card-shadow: none;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --qb-on-accent: #0F1713; } }
+  :root[data-theme="dark"] { --qb-on-accent: #0F1713; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index.html#upper">← Back to the shelf</a><span class="book-ref">Lesson 22 · Book 3D + 2E</span>
+
+  <!-- 1. HERO -->
+  <header class="hero">
+    <h1><span class="t1">Tandem</span> or <span class="t2">Solo?</span></h1>
+    <p class="lead">Rent a bike at East Coast Park and you get a choice. A <b class="tn">tandem</b> has two seats: it never rides without someone behind. A <b class="so">solo</b> bike carries one rider only. Possessive words work the same way. <b class="tn">My, your, his, her, its, our, their</b> are tandem riders: a <b>noun</b> always sits behind them (<i>my book</i>). <b class="so">Mine, yours, his, hers, ours, theirs</b> ride solo: nothing comes after them (<i>the book is mine</i>).</p>
+    <div class="lane" aria-hidden="true"></div>
+    <div class="ride" aria-live="polite">
+      <div class="r-top"><span>Ride <span id="rNo">1</span></span><span id="rCount"></span></div>
+      <div class="bike" aria-hidden="true"><span class="wheel">⚪</span><span class="seat front" id="rFront">?</span><span class="frame" id="rFrame"></span><span class="seat back" id="rBack"></span><span class="wheel">⚪</span></div>
+      <p class="r-line" id="rLine"></p>
+      <div class="r-opts" id="rOpts"></div>
+      <p class="r-msg" id="rMsg"></p>
+      <div class="r-foot"><span class="r-count">Look at the back seat: is a noun riding behind the gap?</span><button class="next" type="button" id="rNext">Next ride →</button></div>
+    </div>
+  </header>
+
+  <!-- 2. THE RULE -->
+  <section id="rule">
+    <h2>Check the back seat</h2>
+    <p class="sub">Both kinds show ownership. One question tells them apart: does a noun come right after the word?</p>
+    <div class="two">
+      <div id="det"><div class="lane" aria-hidden="true"></div><div class="card"><h3><span class="badge b-tan">TANDEM</span> Possessive determiners</h3>
+        <p>Placed <b>before a noun</b>. Also called <b>possessive adjectives</b>.</p>
+        <p class="ex"><span class="tn">My</span> <u>brother</u> hurt <span class="tn">his</span> <u>wrist</u> while playing basketball.</p>
+        <p class="ex">Shall we discuss the project at <span class="tn">your</span> <u>house</u>?</p>
+        <p class="ex">The puppy came out of <span class="tn">its</span> <u>cage</u>.</p>
+        <p class="ex"><span class="tn">Our</span> <u>parents</u> are going to Shanghai. This is <span class="tn">their</span> first overseas <u>trip</u> in 12 years!</p>
+      </div></div>
+      <div id="pro"><div class="lane" aria-hidden="true"></div><div class="card"><h3><span class="badge b-solo">SOLO</span> Possessive pronouns</h3>
+        <p>They <b>stand by themselves</b>. Nothing rides behind.</p>
+        <p class="ex">This is <span class="so">hers</span> and this parcel is <span class="so">mine</span>.</p>
+        <p class="ex">How do you know it's <span class="so">yours</span>? It could be <span class="so">mine</span>.</p>
+        <p class="ex">These desks are <span class="so">ours</span>.</p>
+        <p class="ex">Those sandwiches are <span class="so">theirs</span>.</p>
+      </div></div>
+    </div>
+
+    <div id="test" style="margin-top:18px"><div class="lane" aria-hidden="true"></div><div class="card">
+      <h3>The two sets, side by side</h3>
+      <div class="tbl"><table class="ct">
+        <tr><th>Group</th><th>Tandem (determiner)</th><th>Solo (pronoun)</th></tr>
+        <tr><td>First person</td><td>my, our</td><td>mine, ours</td></tr>
+        <tr><td>Second person</td><td>your</td><td>yours</td></tr>
+        <tr><td>Third person</td><td>his, her, its, their</td><td>his, hers, theirs</td></tr>
+      </table></div>
+      <div class="tbl" style="margin-top:14px"><table class="pairs">
+        <tr><td>This is <b>my</b> book.</td><td>This book is <b>mine</b>.</td></tr>
+        <tr><td>That is <b>your</b> coffee.</td><td>That coffee is <b>yours</b>.</td></tr>
+        <tr><td>These are <b>her</b> dolls.</td><td>These dolls are <b>hers</b>.</td></tr>
+        <tr><td>Those are <b>his</b> kites.</td><td>Those kites are <b>his</b>.</td></tr>
+        <tr><td>These are <b>our</b> desks.</td><td>These desks are <b>ours</b>.</td></tr>
+        <tr><td>Those are <b>their</b> sandwiches.</td><td>Those sandwiches are <b>theirs</b>.</td></tr>
+      </table></div>
+      <p class="why"><b>His</b> rides both bikes: <i>his kites</i> / <i>the kites are his</i>. Check the back seat to tell which job it is doing.</p>
+    </div></div>
+  </section>
+
+  <!-- 3. TRAPS -->
+  <section id="traps">
+    <h2>Three crashes</h2>
+    <p class="sub">The mistakes that cost the most marks in editing.</p>
+    <div class="stack">
+      <div id="apos"><div class="lane" aria-hidden="true"></div><div class="card"><h3>Crash 1: No apostrophes, no "mines"</h3>
+        <p><span class="bad">your's</span> → <span class="good">yours</span> · <span class="bad">her's</span> → <span class="good">hers</span> · <span class="bad">our's</span> → <span class="good">ours</span> · <span class="bad">their's</span> → <span class="good">theirs</span></p>
+        <p><span class="bad">That ball is mines!</span> → <span class="good">That ball is mine!</span></p>
+        <p class="why">Possessive pronouns already show ownership, so they never take an apostrophe. <b>Mine</b> has no -s.</p>
+      </div></div>
+      <div id="its"><div class="lane" aria-hidden="true"></div><div class="card"><h3>Crash 2: Its or it's? (and your / you're, their / they're)</h3>
+        <p><b>its</b> = belonging to it: <i>The cat licked <span class="tn">its</span> paws.</i></p>
+        <p><b>it's</b> = it is / it has: <i>It's raining. It's been a long day.</i></p>
+        <p><span class="bad">The dog wagged it's tail.</span> → <span class="good">The dog wagged its tail.</span></p>
+        <p><span class="bad">Your going to love it.</span> → <span class="good">You're going to love it.</span> · <span class="bad">Their going home.</span> → <span class="good">They're going home.</span></p>
+        <p class="why"><b>Test:</b> say "it is", "you are" or "they are" in the gap. If it makes sense, use the short form with the apostrophe. If not, it shows ownership: its, your, their.</p>
+      </div></div>
+      <div id="owner"><div class="lane" aria-hidden="true"></div><div class="card"><h3>Crash 3: Match the owner, not the thing</h3>
+        <p>Choose the word by <b>who owns it</b>: one boy → <span class="tn">his</span>, one girl → <span class="tn">her</span>, one animal or thing → <span class="tn">its</span>, more than one → <span class="tn">their</span>.</p>
+        <p><span class="bad">Samuel forgot her homework.</span> → <span class="good">Samuel forgot his homework.</span></p>
+        <p><span class="bad">Mr and Mrs Koh invited us to his home.</span> → <span class="good">… to their home.</span></p>
+        <p><span class="bad">The bird built their nest.</span> → <span class="good">The bird built its nest.</span></p>
+        <p class="why">Don't confuse <b>their</b> (owning) with <b>there</b> (a place): <i>They looked for <span class="good">their</span> jackets over <span class="good">there</span>.</i></p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 4. CASES -->
+  <section id="cases">
+    <h2>Every rider, every owner</h2>
+    <p class="sub">The same owner in both jobs. Tandem first, then solo.</p>
+    <div class="tbl"><div class="lane" aria-hidden="true"></div><div class="card"><table class="ct">
+      <tr><th>Owner</th><th>Tandem + noun</th><th>Solo</th></tr>
+      <tr><td>I</td><td>my bag</td><td>The bag is mine.</td></tr>
+      <tr><td>you</td><td>your seat</td><td>Is this seat yours?</td></tr>
+      <tr><td>he (Jun Hao)</td><td>his kites</td><td>The kites are his.</td></tr>
+      <tr><td>she (Aisha)</td><td>her project</td><td>The project is hers.</td></tr>
+      <tr><td>it (the puppy)</td><td>its cage</td><td><i>none</i></td></tr>
+      <tr><td>we</td><td>our flat</td><td>The flat is ours.</td></tr>
+      <tr><td>they (the twins)</td><td>their bottles</td><td>The bottles are theirs.</td></tr>
+    </table></div></div>
+  </section>
+
+  <!-- 5. SPECIAL CASES -->
+  <section id="specials">
+    <h2>Riding tips</h2>
+    <p class="sub">The quiz checks these too.</p>
+    <div class="two">
+      <div id="solo"><div class="lane" aria-hidden="true"></div><div class="card"><h3>Solo riders can lead the sentence</h3>
+        <p>A possessive pronoun can begin a sentence.</p>
+        <p class="ex">Your handwriting is neat. <span class="so">Mine</span> is untidy.</p>
+        <p class="ex">Her cupcakes are delicious. <span class="so">His</span> are burnt!</p>
+        <p class="why">The verb agrees with the hidden noun: <i>Mine</i> = my handwriting → <b>is</b>; <i>His</i> = his cupcakes → <b>are</b>.</p>
+      </div></div>
+      <div><div class="lane" aria-hidden="true"></div><div class="card"><h3>"It" has no solo bike</h3>
+        <p><b>It</b> has no possessive pronoun. Only the determiner <b>its</b> exists.</p>
+        <p><span class="bad">The basket is its.</span> → <span class="good">The basket is its own.</span> or <span class="good">The basket is the kitten's.</span></p>
+        <p class="why">And never <span class="bad">its'</span>: that word doesn't exist.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 6. PRACTICE -->
+  <section id="practice">
+    <h2>Time trial</h2>
+    <p class="sub">Each attempt draws <span id="qbDraw">20</span> questions from a bank of <span id="qbBank">118</span>, so every try is different. Finish them all to see which stretches to ride again.</p>
+    <div class="qb" id="qb">
+      <div class="qb-bar">
+        <div><div class="qb-label">Your score</div><div class="qb-score" id="qbScore">0 / 20</div><div class="qb-progress" id="qbProgress">0 of 20 answered</div></div>
+        <button class="qb-new" id="qbNew" type="button">New quiz</button>
+      </div>
+      <div class="qb-list" id="qbList"></div>
+      <div class="qb-summary" id="qbSummary" hidden></div>
+    </div>
+  </section>
+
+  <!-- 7. PIN THIS UP -->
+  <section class="summary">
+    <h2>Pin This Up</h2>
+    <div class="lane" aria-hidden="true"></div>
+    <div class="card">
+      <ul>
+        <li><span class="badge b-tan">TANDEM</span> a noun follows: <b>my, your, his, her, its, our, their</b> + noun.</li>
+        <li><span class="badge b-solo">SOLO</span> nothing follows: <b>mine, yours, his, hers, ours, theirs</b>.</li>
+        <li>No apostrophes: <b>yours, hers, ours, theirs</b>. <b>Mine</b>, never mines.</li>
+        <li><b>its</b> = belonging to it · <b>it's</b> = it is / it has. Same test for your / you're, their / they're.</li>
+        <li>Match the owner: Samuel → <b>his</b>, the bird → <b>its</b>, Mr and Mrs Koh → <b>their</b>.</li>
+        <li>It has no solo form. <b>Mine is / mine are</b> follows the hidden noun.</li>
+      </ul>
+      <p class="chant">Noun behind? Tandem time!<br>Riding alone? Yours and mine!</p>
+    </div>
+  </section>
+
+  <footer>My Grammar Shelf · Lesson 22 · Book 3D + 2E</footer>
+</div>
+
+<script>
+(function () {
+  /* ---------- Hero: tandem or solo ---------- */
+  const RIDES = [
+    { a: 'This is', back: 'book', b: 'book.', o: ['my', 'mine'] },
+    { a: 'This book is', back: '', b: '.', o: ['mine', 'my'] },
+    { a: 'That is', back: 'coffee', b: 'coffee.', o: ['your', 'yours'] },
+    { a: 'That coffee is', back: '', b: '.', o: ['yours', 'your'] },
+    { a: 'These dolls are', back: '', b: '.', o: ['hers', 'her'] },
+    { a: '', back: 'desks', b: 'desks are by the window.', o: ['Our', 'Ours'] },
+    { a: 'The desks by the window are', back: '', b: '.', o: ['ours', 'our'] },
+    { a: 'Those are', back: 'sandwiches', b: 'sandwiches.', o: ['their', 'theirs'] },
+    { a: 'The puppy came out of', back: 'cage', b: 'cage.', o: ['its', "it's"], m: 'A noun (cage) rides behind, so <b>its</b>. No apostrophe: it\'s means "it is".' },
+    { a: 'Your handwriting is neat.', back: '', b: 'is untidy.', o: ['Mine', 'My'], m: 'Nothing sits between the gap and "is": no noun rides behind, so solo <b>Mine</b> (= my handwriting).' }
+  ];
+  let ri = 0;
+  const line = document.getElementById('rLine'), opts = document.getElementById('rOpts'), msg = document.getElementById('rMsg');
+  const front = document.getElementById('rFront'), back = document.getElementById('rBack'), frame = document.getElementById('rFrame');
+  const no = document.getElementById('rNo'), cnt = document.getElementById('rCount');
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  function show() {
+    const R = RIDES[ri];
+    no.textContent = ri + 1; cnt.textContent = (ri + 1) + ' of ' + RIDES.length;
+    front.textContent = '?';
+    if (R.back) { back.textContent = R.back; back.className = 'seat back full'; frame.className = 'frame'; }
+    else { back.textContent = 'nobody'; back.className = 'seat back empty'; frame.className = 'frame off'; }
+    line.innerHTML = (R.a ? esc(R.a) + ' ' : '') + '<span class="gap" id="rGap">?</span>' + (R.b.startsWith('.') ? '' : ' ') + esc(R.b);
+    msg.textContent = R.back ? 'Someone is on the back seat…' : 'The back seat is empty…';
+    opts.innerHTML = '';
+    shuffle(R.o).forEach(o => {
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'rbtn'; btn.textContent = o;
+      btn.addEventListener('click', () => {
+        if (o === R.o[0]) {
+          btn.classList.add('ok'); opts.querySelectorAll('button').forEach(x => x.disabled = true);
+          const g = document.getElementById('rGap'); g.textContent = o; g.classList.add('ok'); front.textContent = o;
+          msg.innerHTML = '<b>Smooth ride!</b> ' + (R.m || (R.back ? 'The noun <b>' + esc(R.back) + '</b> rides behind, so it\'s a tandem: the determiner <b>' + esc(o) + '</b>.' : 'Nothing rides behind, so it\'s solo: the pronoun <b>' + esc(o) + '</b>.'));
+        } else {
+          btn.disabled = true;
+          msg.innerHTML = R.back ? '<b>Wobble!</b> A noun is riding behind, so you need the tandem word (the determiner).' : '<b>Wobble!</b> No noun comes after the gap, so you need the solo word (the pronoun).';
+        }
+      });
+      opts.appendChild(btn);
+    });
+  }
+  document.getElementById('rNext').addEventListener('click', () => { ri = (ri + 1) % RIDES.length; show(); });
+  show();
+
+  { /* qb-start: quiz engine in its own scope, so its names can't clash with the lesson's */
+  /* ================= QUIZ: question bank (118 questions) ================= */
+  const LESSON_KEY = "shelf-l22";
+  const QB_TEXT = {"ask": {"check": "Is this correct?", "pick": "Pick the correct answer.", "fill": "Which word fills the gap?", "spot": "Tap the part with the mistake."}, "yn": ["Needs fixing", "Correct"], "summary": {"review": "Stretches to ride again"}};
+  const TAGS = {
+    det: { label: "Tandem: possessive determiners + noun", href: '#det' },
+    pro: { label: "Solo: possessive pronouns stand alone", href: '#pro' },
+    test: { label: "Determiner or pronoun? (check the back seat)", href: '#test' },
+    apos: { label: "Crash 1: no apostrophes, no \u201cmines\u201d", href: '#apos' },
+    its: { label: "Crash 2: its / it's, your / you're, their / they're", href: '#its' },
+    owner: { label: "Crash 3: match the owner", href: '#owner' },
+    solo: { label: "Pronouns that lead the sentence; no solo \u201cits\u201d", href: '#solo' },
+  };
+  const BANK = [
+    {"id": "d01", "t": "fill", "d": 1, "tag": "det", "q": "My brother hurt ___ wrist while playing basketball.", "o": ["his", "her", "its"], "why": "The owner is my brother (one boy): his."},
+    {"id": "d02", "t": "fill", "d": 1, "tag": "det", "q": "Shall we discuss the project at ___ house, Ravi?", "o": ["your", "yours", "you"], "why": "Ravi is the one spoken to, and a noun follows: your house."},
+    {"id": "d03", "t": "fill", "d": 1, "tag": "det", "q": "Mrs Wong is looking for ___ spectacles again.", "o": ["her", "hers", "his"], "why": "Mrs Wong owns them, and a noun follows: her."},
+    {"id": "d04", "t": "fill", "d": 1, "tag": "det", "q": "Our parents are going to Shanghai. This is ___ first trip overseas in years!", "o": ["their", "there", "theirs"], "why": "Our parents (more than one) own the trip: their."},
+    {"id": "d05", "t": "fill", "d": 1, "tag": "det", "q": "“Who is going to pick up ___ dress?” Mei asked.", "o": ["my", "mine", "me"], "why": "Mei is speaking, and a noun follows: my dress."},
+    {"id": "d06", "t": "fill", "d": 2, "tag": "det", "q": "The puppy came out of ___ cage, wagging its tail.", "o": ["its", "it's", "their"], "why": "One puppy owns the cage: its, with no apostrophe."},
+    {"id": "d07", "t": "fill", "d": 2, "tag": "det", "q": "We cleaned ___ classroom before the holidays.", "o": ["our", "ours", "us"], "why": "We own the classroom, and a noun follows: our."},
+    {"id": "d08", "t": "fill", "d": 2, "tag": "det", "q": "Daniel, please help ___ sister to carry the groceries.", "o": ["your", "his", "yours"], "why": "We are speaking to Daniel, so it is your sister."},
+    {"id": "d09", "t": "fill", "d": 2, "tag": "det", "q": "The twins have lost ___ water bottles at the playground.", "o": ["their", "his", "theirs"], "why": "The twins (two owners) + noun: their."},
+    {"id": "d10", "t": "fill", "d": 3, "tag": "det", "q": "Mum can't find ___ car keys. Have you seen them, Dad?", "o": ["her", "his", "hers"], "why": "Mum owns the keys: her."},
+    {"id": "d11", "t": "check", "d": 1, "tag": "det", "q": "Marianne could hardly contain her excitement.", "a": 1, "why": "Marianne owns the excitement: her."},
+    {"id": "d12", "t": "check", "d": 2, "tag": "det", "q": "Please hand in yours worksheets by Friday.", "a": 0, "why": "A noun follows, so use the determiner: your worksheets."},
+    {"id": "d13", "t": "spot", "d": 2, "tag": "det", "parts": ["The players", "thanked", "theirs coach", "after the match."], "a": 2, "why": "A noun follows: their coach."},
+    {"id": "d14", "t": "pick", "d": 3, "tag": "det", "ask": "Pick the correct sentence.", "o": ["We packed our bags and left.", "We packed ours bags and left.", "We packed us bags and left."], "why": "Before a noun: our."},
+    {"id": "p01", "t": "fill", "d": 1, "tag": "pro", "q": "This parcel is ___. My name is on it.", "o": ["mine", "my", "me"], "why": "No noun after it: mine."},
+    {"id": "p02", "t": "fill", "d": 1, "tag": "pro", "q": "That coffee is ___, Mr Lim. I made it for you.", "o": ["yours", "your", "you"], "why": "No noun after it, and we speak to Mr Lim: yours."},
+    {"id": "p03", "t": "fill", "d": 1, "tag": "pro", "q": "These dolls are ___. They belong to my sister.", "o": ["hers", "her", "his"], "why": "One girl owns them, nothing follows: hers."},
+    {"id": "p04", "t": "fill", "d": 1, "tag": "pro", "q": "Those kites are ___. Ask Jun Hao if you can fly one.", "o": ["his", "hers", "him"], "why": "Jun Hao owns them: his."},
+    {"id": "p05", "t": "fill", "d": 2, "tag": "pro", "q": "These desks are ___. We sit here every day.", "o": ["ours", "our", "us"], "why": "We own them, and nothing follows: ours."},
+    {"id": "p06", "t": "fill", "d": 2, "tag": "pro", "q": "Those sandwiches are ___. The two boys brought them from home.", "o": ["theirs", "their", "them"], "why": "The boys own them, nothing follows: theirs."},
+    {"id": "p07", "t": "fill", "d": 2, "tag": "pro", "q": "I like my rice soft, but Grandpa prefers ___ a little harder.", "o": ["his", "him", "hers"], "why": "His rice, with “rice” left out: his."},
+    {"id": "p08", "t": "fill", "d": 2, "tag": "pro", "q": "You have your umbrella, and I have ___.", "o": ["mine", "my", "mines"], "why": "My umbrella, with the noun left out: mine."},
+    {"id": "p09", "t": "fill", "d": 3, "tag": "pro", "q": "Grandma left this flat to us. It is ___ to keep.", "o": ["ours", "our", "us"], "why": "Nothing follows the gap (“to keep” is not a noun): ours."},
+    {"id": "p10", "t": "fill", "d": 3, "tag": "pro", "q": "Mei Ling finished her project. Has Aisha finished ___?", "o": ["hers", "her", "she"], "why": "Her project, with the noun left out: hers."},
+    {"id": "p11", "t": "check", "d": 1, "tag": "pro", "q": "Is this pencil yours?", "a": 1, "why": "No noun after it: yours."},
+    {"id": "p12", "t": "check", "d": 2, "tag": "pro", "q": "That bicycle is my.", "a": 0, "why": "Nothing follows, so use the pronoun: That bicycle is mine."},
+    {"id": "p13", "t": "spot", "d": 2, "tag": "pro", "parts": ["The red car", "outside", "is", "their."], "a": 3, "why": "Nothing follows: theirs."},
+    {"id": "p14", "t": "pick", "d": 3, "tag": "pro", "ask": "Pick the correct sentence.", "o": ["Those shoes are mine, so ask before you wear them.", "Those shoes are my, so ask before you wear them.", "Those shoes are me, so ask before you wear them."], "why": "Standing alone: mine."},
+    {"id": "t01", "t": "fill", "d": 1, "tag": "test", "q": "In “This is my book”, “my” is a possessive ___.", "o": ["determiner", "pronoun"], "why": "A noun (book) follows: determiner."},
+    {"id": "t02", "t": "fill", "d": 1, "tag": "test", "q": "In “This book is mine”, “mine” is a possessive ___.", "o": ["pronoun", "determiner"], "why": "It stands by itself: pronoun."},
+    {"id": "t03", "t": "fill", "d": 2, "tag": "test", "q": "Possessive determiners are also called possessive ___.", "o": ["adjectives", "nouns", "verbs"], "why": "Your book gives both names: possessive determiners or possessive adjectives."},
+    {"id": "t04", "t": "fill", "d": 2, "tag": "test", "q": "In “Those kites are his”, “his” is a possessive ___.", "o": ["pronoun", "determiner"], "why": "Nothing follows it: pronoun."},
+    {"id": "t05", "t": "fill", "d": 2, "tag": "test", "q": "In “His kites are colourful”, “his” is a possessive ___.", "o": ["determiner", "pronoun"], "why": "A noun (kites) follows: determiner."},
+    {"id": "t06", "t": "fill", "d": 3, "tag": "test", "q": "In “Her cupcakes are delicious. His are burnt!”, “His” is a possessive ___.", "o": ["pronoun", "determiner"], "why": "“His” stands for “his cupcakes”; no noun follows it: pronoun."},
+    {"id": "t07", "t": "check", "d": 1, "tag": "test", "q": "“Our” is a possessive determiner.", "a": 1, "why": "It always comes before a noun: our desks."},
+    {"id": "t08", "t": "check", "d": 2, "tag": "test", "q": "“Theirs” is a possessive determiner.", "a": 0, "why": "Theirs stands alone: it is a possessive pronoun."},
+    {"id": "t09", "t": "check", "d": 2, "tag": "test", "q": "“His” can be a determiner or a pronoun.", "a": 1, "why": "his kites (determiner) · the kites are his (pronoun)."},
+    {"id": "t10", "t": "check", "d": 3, "tag": "test", "q": "A possessive pronoun must always come before a noun.", "a": 0, "why": "That's a determiner. A possessive pronoun stands by itself."},
+    {"id": "t11", "t": "pick", "d": 2, "tag": "test", "ask": "Which word is a possessive PRONOUN?", "o": ["yours", "your", "our", "their"], "why": "Yours stands alone; the others need a noun."},
+    {"id": "t12", "t": "pick", "d": 3, "tag": "test", "ask": "In which sentence is “her” a DETERMINER?", "o": ["Her dolls are new.", "I gave the dolls to her.", "We waited for her at the gate."], "why": "Only in the first does a noun (dolls) follow it."},
+    {"id": "t13", "t": "pick", "d": 2, "tag": "test", "ask": "Which word is a possessive DETERMINER?", "o": ["their", "theirs", "mine", "ours"], "why": "Their needs a noun after it."},
+    {"id": "a01", "t": "fill", "d": 1, "tag": "apos", "q": "Is this umbrella ___?", "o": ["yours", "your's", "yours'"], "why": "Possessive pronouns never take an apostrophe: yours."},
+    {"id": "a02", "t": "fill", "d": 1, "tag": "apos", "q": "The blue bag is ___.", "o": ["hers", "her's", "hers'"], "why": "No apostrophe in hers."},
+    {"id": "a03", "t": "fill", "d": 2, "tag": "apos", "q": "That table by the window is ___.", "o": ["ours", "our's", "ours'"], "why": "No apostrophe in ours."},
+    {"id": "a04", "t": "fill", "d": 2, "tag": "apos", "q": "The last two seats are ___.", "o": ["theirs", "their's", "theirs'"], "why": "No apostrophe in theirs."},
+    {"id": "a05", "t": "fill", "d": 2, "tag": "apos", "q": "“That ball is ___!” shouted Ethan.", "o": ["mine", "mines", "mine's"], "why": "It is mine, never mines."},
+    {"id": "a06", "t": "check", "d": 1, "tag": "apos", "q": "The decision is yours.", "a": 1, "why": "No apostrophe: yours."},
+    {"id": "a07", "t": "check", "d": 2, "tag": "apos", "q": "Those comics are mines.", "a": 0, "why": "Mine has no -s: Those comics are mine."},
+    {"id": "a08", "t": "check", "d": 2, "tag": "apos", "q": "Is this water bottle her's?", "a": 0, "why": "No apostrophe: hers."},
+    {"id": "a09", "t": "check", "d": 3, "tag": "apos", "q": "Our house is bigger than theirs.", "a": 1, "why": "No apostrophe in theirs."},
+    {"id": "a10", "t": "spot", "d": 2, "tag": "apos", "parts": ["The idea", "was", "our's,", "not theirs."], "a": 2, "why": "No apostrophe: ours."},
+    {"id": "a11", "t": "spot", "d": 3, "tag": "apos", "parts": ["Your answer", "is right,", "but mines", "is wrong."], "a": 2, "why": "Mine, not mines."},
+    {"id": "a12", "t": "pick", "d": 3, "tag": "apos", "ask": "Pick the correct sentence.", "o": ["The choice is yours, and the prize is ours.", "The choice is your's, and the prize is ours.", "The choice is yours, and the prize is our's."], "why": "Possessive pronouns have no apostrophe."},
+    {"id": "a13", "t": "check", "d": 1, "tag": "apos", "q": "These crayons are their's.", "a": 0, "why": "No apostrophe: theirs."},
+    {"id": "i01", "t": "fill", "d": 1, "tag": "its", "q": "The cat licked ___ paws.", "o": ["its", "it's"], "why": "Belonging to the cat: its (no apostrophe)."},
+    {"id": "i02", "t": "fill", "d": 1, "tag": "its", "q": "___ raining, so bring an umbrella.", "o": ["It's", "Its"], "why": "It is raining: it's."},
+    {"id": "i03", "t": "fill", "d": 2, "tag": "its", "q": "The school is celebrating ___ fiftieth anniversary.", "o": ["its", "it's"], "why": "Belonging to the school: its."},
+    {"id": "i04", "t": "fill", "d": 2, "tag": "its", "q": "___ been a long day at the zoo.", "o": ["It's", "Its"], "why": "It has been: it's."},
+    {"id": "i05", "t": "fill", "d": 2, "tag": "its", "q": "___ going to be late if you don't hurry!", "o": ["You're", "Your"], "why": "You are going: you're."},
+    {"id": "i06", "t": "fill", "d": 2, "tag": "its", "q": "Please put ___ shoes on the rack.", "o": ["your", "you're"], "why": "Belonging to you: your."},
+    {"id": "i07", "t": "fill", "d": 3, "tag": "its", "q": "The children packed ___ bags because ___ leaving for camp.", "o": ["their / they're", "they're / their", "their / their"], "why": "Their bags (owning); they're = they are leaving."},
+    {"id": "i08", "t": "fill", "d": 3, "tag": "its", "q": "The tree lost all ___ leaves in the storm.", "o": ["its", "it's", "their"], "why": "One tree owns the leaves: its."},
+    {"id": "i09", "t": "check", "d": 1, "tag": "its", "q": "The dog wagged it's tail.", "a": 0, "why": "Belonging to the dog: its tail. It's means it is."},
+    {"id": "i10", "t": "check", "d": 2, "tag": "its", "q": "It's a lovely day for a picnic.", "a": 1, "why": "It is a lovely day: it's."},
+    {"id": "i11", "t": "check", "d": 2, "tag": "its", "q": "Your going to love this show.", "a": 0, "why": "You are going: You're going."},
+    {"id": "i12", "t": "check", "d": 3, "tag": "its", "q": "They're proud of their new garden.", "a": 1, "why": "They're = they are; their = belonging to them."},
+    {"id": "i13", "t": "spot", "d": 2, "tag": "its", "parts": ["The company", "changed", "it's logo", "last year."], "a": 2, "why": "Belonging to the company: its logo."},
+    {"id": "i14", "t": "pick", "d": 3, "tag": "its", "ask": "Pick the correct sentence.", "o": ["It's clear that the bird has hurt its wing.", "Its clear that the bird has hurt it's wing.", "It's clear that the bird has hurt it's wing."], "why": "It's = it is; its = belonging to it."},
+    {"id": "i15", "t": "check", "d": 1, "tag": "its", "q": "The puppy is chewing its toy.", "a": 1, "why": "Belonging to the puppy: its."},
+    {"id": "o01", "t": "fill", "d": 1, "tag": "owner", "q": "Aunt Grace waved ___ hand at us.", "o": ["her", "his", "their"], "why": "Aunt Grace: her."},
+    {"id": "o02", "t": "fill", "d": 1, "tag": "owner", "q": "Uncle Raj parked ___ car near the void deck.", "o": ["his", "her", "its"], "why": "Uncle Raj: his."},
+    {"id": "o03", "t": "fill", "d": 2, "tag": "owner", "q": "Arif can't find his cap. He thinks he left ___ cap in the school hall.", "o": ["his", "her", "my"], "why": "Arif owns the cap: his."},
+    {"id": "o04", "t": "fill", "d": 2, "tag": "owner", "q": "Dad and I baked a cake for Mum. It's for ___ birthday.", "o": ["her", "his", "our"], "why": "It is Mum's birthday: her."},
+    {"id": "o05", "t": "fill", "d": 2, "tag": "owner", "q": "The hawker and his wife opened ___ stall at 6 a.m.", "o": ["their", "his", "her"], "why": "Two owners: their."},
+    {"id": "o06", "t": "fill", "d": 2, "tag": "owner", "q": "The tortoise pulled ___ head into its shell.", "o": ["its", "his", "their"], "why": "An animal with no known sex: its."},
+    {"id": "o07", "t": "fill", "d": 3, "tag": "owner", "q": "My sister and I share a room. The room is ___.", "o": ["ours", "hers", "mine"], "why": "Two owners including me: ours."},
+    {"id": "o08", "t": "fill", "d": 3, "tag": "owner", "q": "This book isn't Priya's. ___ is the one with the red cover.", "o": ["Hers", "Her", "His"], "why": "Priya's book, with the noun left out: hers."},
+    {"id": "o09", "t": "check", "d": 1, "tag": "owner", "q": "Samuel forgot her homework.", "a": 0, "why": "Samuel is a boy: his homework."},
+    {"id": "o10", "t": "check", "d": 2, "tag": "owner", "q": "The girls brought their own snacks.", "a": 1, "why": "The girls: their."},
+    {"id": "o11", "t": "check", "d": 2, "tag": "owner", "q": "The baby elephant stayed close to its mother.", "a": 1, "why": "An animal: its."},
+    {"id": "o12", "t": "spot", "d": 3, "tag": "owner", "parts": ["Mr and Mrs Koh", "invited us", "to his", "new home."], "a": 2, "why": "Two owners: to their new home."},
+    {"id": "o13", "t": "pick", "d": 3, "tag": "owner", "ask": "Jia Hui's bicycle is pink. Her brother's bicycle is blue. Which sentence says this correctly?", "o": ["Her bicycle is pink and his is blue.", "Her bicycle is pink and her is blue.", "Her bicycle is pink and him is blue."], "why": "Jia Hui's = her bicycle; her brother's = his (standing alone)."},
+    {"id": "o14", "t": "check", "d": 3, "tag": "owner", "q": "Ben and Ahmad looked for there jackets.", "a": 0, "why": "Belonging to them: their jackets. There is a place."},
+    {"id": "s01", "t": "fill", "d": 1, "tag": "solo", "q": "Your handwriting is neat. ___ is untidy.", "o": ["Mine", "My", "Me"], "why": "A possessive pronoun can start a sentence: Mine (= my handwriting)."},
+    {"id": "s02", "t": "fill", "d": 2, "tag": "solo", "q": "Her cupcakes are delicious. His ___ burnt!", "o": ["are", "is"], "why": "His = his cupcakes (plural), so are."},
+    {"id": "s03", "t": "fill", "d": 2, "tag": "solo", "q": "Our test is on Monday. ___ is on Tuesday.", "o": ["Theirs", "Their", "Their's"], "why": "Standing alone at the start: Theirs."},
+    {"id": "s04", "t": "fill", "d": 2, "tag": "solo", "q": "My shoes are new. Yours ___ old.", "o": ["are", "is"], "why": "Yours = your shoes (plural): are."},
+    {"id": "s05", "t": "fill", "d": 3, "tag": "solo", "q": "My bag is heavy. Yours ___ light.", "o": ["is", "are"], "why": "Yours = your bag (one): is."},
+    {"id": "s06", "t": "fill", "d": 3, "tag": "solo", "q": "The cat has a bowl. The bowl is ___ own.", "o": ["its", "it's", "its'"], "why": "It has no possessive pronoun, so we say “its own”."},
+    {"id": "s07", "t": "check", "d": 2, "tag": "solo", "q": "Mine is the house with the green gate.", "a": 1, "why": "A possessive pronoun can begin a sentence."},
+    {"id": "s08", "t": "check", "d": 3, "tag": "solo", "q": "The kitten's basket is its.", "a": 0, "why": "“Its” has no pronoun use. Say: The basket is the kitten's / its own."},
+    {"id": "s09", "t": "check", "d": 3, "tag": "solo", "q": "Their kites flew high, but ours are stuck in the tree.", "a": 1, "why": "Ours = our kites (plural): are."},
+    {"id": "s10", "t": "spot", "d": 3, "tag": "solo", "parts": ["Your sandwiches", "are ready.", "Mine", "is still in the oven."], "a": 3, "why": "Mine = my sandwiches (plural): are still in the oven."},
+    {"id": "s11", "t": "pick", "d": 2, "tag": "solo", "ask": "Which word has NO possessive pronoun form?", "o": ["it", "she", "we", "they"], "why": "It has only the determiner its."},
+    {"id": "s12", "t": "pick", "d": 3, "tag": "solo", "ask": "Pick the correct sentence.", "o": ["His are the muddy boots by the door.", "Him are the muddy boots by the door.", "His is the muddy boots by the door."], "why": "His = his boots (plural): His are."},
+    {"id": "d15", "t": "fill", "d": 1, "tag": "det", "q": "I brushed ___ teeth before bed.", "o": ["my", "mine", "me"], "why": "A noun follows: my teeth."},
+    {"id": "d16", "t": "fill", "d": 2, "tag": "det", "q": "The students showed the principal ___ science models.", "o": ["their", "theirs", "them"], "why": "A noun follows, many owners: their."},
+    {"id": "d17", "t": "spot", "d": 1, "tag": "det", "parts": ["Mine", "brother", "plays", "the drums."], "a": 0, "why": "A noun follows: My brother."},
+    {"id": "p15", "t": "fill", "d": 1, "tag": "pro", "q": "Is this seat ___, Jamal?", "o": ["yours", "your", "you"], "why": "Nothing follows: yours."},
+    {"id": "p16", "t": "fill", "d": 2, "tag": "pro", "q": "My answer is different from ___. Did you get 42?", "o": ["yours", "your", "you"], "why": "Your answer, with the noun left out: yours."},
+    {"id": "p17", "t": "spot", "d": 2, "tag": "pro", "parts": ["That mug", "on the shelf", "is", "her."], "a": 3, "why": "Nothing follows: hers."},
+    {"id": "p18", "t": "check", "d": 3, "tag": "pro", "q": "Whose racket is this? It's his.", "a": 1, "why": "His stands alone as a pronoun here."},
+    {"id": "t14", "t": "fill", "d": 2, "tag": "test", "q": "Possessive determiners come ___ a noun.", "o": ["before", "after"], "why": "my book, your coffee: before the noun."},
+    {"id": "t15", "t": "check", "d": 1, "tag": "test", "q": "“Mine” must always have a noun after it.", "a": 0, "why": "Mine is a possessive pronoun: it stands by itself."},
+    {"id": "a14", "t": "fill", "d": 1, "tag": "apos", "q": "Is this pencil ___ or mine?", "o": ["yours", "your's"], "why": "No apostrophe: yours."},
+    {"id": "a15", "t": "spot", "d": 3, "tag": "apos", "parts": ["The red seats", "are their's,", "and the blue ones", "are ours."], "a": 1, "why": "No apostrophe: theirs."},
+    {"id": "a16", "t": "check", "d": 2, "tag": "apos", "q": "That idea was hers, not mine's.", "a": 0, "why": "No apostrophe and no -s: not mine."},
+    {"id": "o15", "t": "fill", "d": 1, "tag": "owner", "q": "Grandpa lost ___ walking stick.", "o": ["his", "her", "its"], "why": "Grandpa: his."},
+    {"id": "o16", "t": "fill", "d": 2, "tag": "owner", "q": "Siti and Farah forgot ___ swimming caps.", "o": ["their", "her", "his"], "why": "Two owners: their."},
+    {"id": "o17", "t": "spot", "d": 2, "tag": "owner", "parts": ["The bird", "built", "their nest", "on the ledge."], "a": 2, "why": "One bird: its nest."},
+    {"id": "o18", "t": "check", "d": 2, "tag": "owner", "q": "Each girl brought her own racket.", "a": 1, "why": "Each girl (one at a time): her."},
+    {"id": "s13", "t": "fill", "d": 2, "tag": "solo", "q": "Their garden is small. ___ is much bigger.", "o": ["Ours", "Our", "Us"], "why": "Standing alone at the start: Ours."},
+    {"id": "s14", "t": "fill", "d": 3, "tag": "solo", "q": "Her answers were correct, but ___ were not.", "o": ["mine", "my", "mines"], "why": "My answers, noun left out: mine."},
+    {"id": "s15", "t": "fill", "d": 1, "tag": "solo", "q": "My pencil is blunt. ___ is sharp.", "o": ["Yours", "Your", "Your's"], "why": "Your pencil, noun left out: Yours."},
+    {"id": "s16", "t": "check", "d": 2, "tag": "solo", "q": "Your cupcakes look great. Mine is burnt.", "a": 0, "why": "Mine = my cupcakes (plural): Mine are burnt."},
+    {"id": "i16", "t": "fill", "d": 2, "tag": "its", "q": "Look at the hawker stall! ___ queue is so long.", "o": ["Its", "It's"], "why": "Belonging to the stall: Its."},
+    {"id": "i17", "t": "spot", "d": 3, "tag": "its", "parts": ["Their", "going to visit", "their cousins", "in Penang."], "a": 0, "why": "They are going: They're going."},
+    {"id": "p19", "t": "fill", "d": 3, "tag": "pro", "q": "Mr Tan's car is white. ___ is the silver one.", "o": ["Ours", "Our", "Our's"], "why": "Our car, noun left out: Ours."},
+  ];
+
+  /* ================= QUIZ BANK ENGINE (shared by every lesson) =================
+     Needs, defined above it: LESSON_KEY, TAGS, BANK.
+     Optional: QB_BANDS = [easy, medium, tricky] questions per attempt (default 7/7/6 = 20);
+     QB_TEXT = { ask: {...}, yn: [...], right: [...], wrong: '...', speak: true, summary: {...} }.
+     Each attempt draws BAND_SIZES questions (easy, medium, tricky). The draw builds many
+     candidate quizzes and keeps the best: every tag present, 3+ of each type, balanced
+     check answers, unseen questions first. Options are shuffled; ids seen are remembered. */
+  const BAND_SIZES = (typeof QB_BANDS !== 'undefined') ? QB_BANDS : [7, 7, 6];
+  const DRAW = BAND_SIZES.reduce((a, b) => a + b, 0);
+  const TYPE_TARGET = Math.max(1, Math.min(3, Math.floor(DRAW / new Set(BANK.map(q => q.t)).size)));   // e.g. 20 Qs → 3 of each type, 10 Qs with 4 types → 2
+  const QBT = (typeof QB_TEXT !== 'undefined') ? QB_TEXT : {};
+  const ASK = Object.assign({
+    check: 'Is this sentence correct?',
+    pick:  'Pick the correct sentence.',
+    fill:  'Which choice fills the gap correctly?',
+    spot:  'Tap the part with the mistake.'
+  }, QBT.ask || {});
+  const YN = QBT.yn || ['Needs fixing', 'Correct'];
+  const RIGHT = QBT.right || ['Correct!'];
+  const WRONG = QBT.wrong || 'Not quite.';
+  const SUM = Object.assign({
+    perfect: 'A perfect run! Try another set to make sure it sticks.',
+    high: 'Strong work. Have a quick look at the areas below, then try a fresh set.',
+    mid: 'Good progress. Re-read the parts below before your next attempt.',
+    low: 'Worth another look at the lesson. Start with the areas below, then try a fresh set.',
+    review: 'Areas to review'
+  }, QBT.summary || {});
+  const CAN_SPEAK = !!QBT.speak && typeof window !== 'undefined' && !!window.speechSynthesis &&
+    typeof window.speechSynthesis.speak === 'function' && typeof SpeechSynthesisUtterance !== 'undefined';
+  function speak(text) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* no speech on this device */ }
+  }
+
+  const store = {
+    get(k, fallback) { try { const v = localStorage.getItem(LESSON_KEY + ':' + k); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+    set(k, v) { try { localStorage.setItem(LESSON_KEY + ':' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable: quiz still works */ } }
+  };
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function buildCandidate(seen) {
+    const chosen = [], tagN = {}, typeN = {};
+    let fixN = 0, okN = 0;
+    for (let band = 1; band <= 3; band++) {
+      const picks = [];
+      for (let k = 0; k < BAND_SIZES[band - 1]; k++) {
+        let best = null, bestScore = -Infinity;
+        BANK.forEach(q => {
+          if (q.d !== band || picks.includes(q)) return;
+          let s = Math.random() * 3;
+          if (!seen.has(q.id)) s += 6;
+          if (!tagN[q.tag]) s += 12;
+          s -= (typeN[q.t] || 0) * 1.2;
+          if ((typeN[q.t] || 0) < TYPE_TARGET) s += 3;   // nudge every type up to its target
+          if (q.t === 'check') { const lean = q.a === 0 ? fixN - okN : okN - fixN; if (lean >= 1) s -= 4; }
+          if (s > bestScore) { bestScore = s; best = q; }
+        });
+        if (!best) break;
+        picks.push(best);
+        tagN[best.tag] = (tagN[best.tag] || 0) + 1;
+        typeN[best.t] = (typeN[best.t] || 0) + 1;
+        if (best.t === 'check') { if (best.a === 0) fixN++; else okN++; }
+      }
+      chosen.push(...shuffle(picks));
+    }
+    return chosen;
+  }
+
+  function rateCandidate(c, seen) {
+    const tags = new Set(c.map(q => q.tag)).size;
+    const types = {};
+    c.forEach(q => types[q.t] = (types[q.t] || 0) + 1);
+    const used = [...new Set(BANK.map(q => q.t))];
+    const minType = Math.min(...used.map(t => types[t] || 0));
+    const checks = c.filter(q => q.t === 'check');
+    const lean = Math.abs(checks.filter(q => q.a === 0).length * 2 - checks.length);
+    return (tags === Object.keys(TAGS).length ? 10000 : tags * 500)
+         + (c.length === DRAW ? 5000 : 0)
+         + Math.min(minType, TYPE_TARGET) * 300
+         + (lean <= 2 ? 200 : 0)
+         + c.filter(q => !seen.has(q.id)).length * 10;
+  }
+
+  function drawQuiz() {
+    let seen = new Set(store.get('seen', []));
+    if (BANK.length - seen.size < DRAW) seen = new Set(store.get('last', []));   // new cycle, but skip the last attempt
+    let chosen = null, bestRate = -1;
+    for (let tries = 0; tries < 200; tries++) {
+      const c = buildCandidate(seen), r = rateCandidate(c, seen);
+      if (r > bestRate) { bestRate = r; chosen = c; }
+    }
+    chosen.forEach(q => seen.add(q.id));
+    store.set('seen', [...seen]);
+    store.set('last', chosen.map(q => q.id));
+    return chosen.map(q => {
+      if (q.t === 'pick' || q.t === 'fill') {
+        const opts = shuffle(q.o.map((text, i) => ({ text, ok: i === 0 })));
+        return { q, opts, answer: opts.findIndex(o => o.ok) };
+      }
+      if (q.t === 'check') return { q, opts: YN.map(text => ({ text })), answer: q.a };
+      return { q, opts: null, answer: q.a };
+    });
+  }
+
+  const listEl = document.getElementById('qbList');
+  const scoreEl = document.getElementById('qbScore');
+  const progressEl = document.getElementById('qbProgress');
+  const summaryEl = document.getElementById('qbSummary');
+  let current = [], score = 0, done = 0, missed = [];
+
+  function updateScore() {
+    scoreEl.textContent = score + ' / ' + current.length;
+    progressEl.textContent = done + ' of ' + current.length + ' answered';
+  }
+
+  /* Small or empty options are hard to see on a button, so label them. */
+  function optLabel(text) {
+    const t = text.trim();
+    if (t === '') return '<span class="qb-note">(nothing)</span>';
+    if (t === ',') return '<span class="qb-punct">,</span> <span class="qb-note">(a comma)</span>';
+    if (t === '.') return '<span class="qb-punct">.</span> <span class="qb-note">(a full stop)</span>';
+    if (t === '?') return '<span class="qb-punct">?</span> <span class="qb-note">(a question mark)</span>';
+    if (t === '!') return '<span class="qb-punct">!</span> <span class="qb-note">(an exclamation mark)</span>';
+    return esc(text);
+  }
+  function plainLabel(text) {
+    const t = text.trim();
+    return t === '' ? 'nothing' : t === ',' ? 'a comma' : t === '.' ? 'a full stop'
+      : t === '?' ? 'a question mark' : t === '!' ? 'an exclamation mark' : '"' + t + '"';
+  }
+  function sentenceWithGap(q, text) {
+    let filler = '<span class="qb-blank">___</span>';
+    if (text !== undefined) {
+      filler = text.trim() === ''
+        ? '<span class="qb-blank qb-filled qb-none">(nothing)</span>'
+        : '<span class="qb-blank qb-filled">' + esc(text) + '</span>';
+    }
+    return esc(q.q).replace('___', filler);
+  }
+
+  function render() {
+    listEl.innerHTML = '';
+    summaryEl.hidden = true;
+    current.forEach((item, i) => {
+      const q = item.q;
+      const card = document.createElement('div');
+      card.className = 'qb-card';
+      card.dataset.type = q.t;
+      let body;
+      if (q.t === 'spot') {
+        body = '<div class="qb-spot">' + q.parts.map((p, k) =>
+          '<button type="button" class="qb-part" data-k="' + k + '">' + esc(p) + '</button>').join('') + '</div>';
+      } else if (q.t === 'fill') {
+        const cols = item.opts.length;
+        body = '<p class="qb-text">' + sentenceWithGap(q) + '</p><div class="qb-opts qb-row" style="--qb-cols:' + cols + '"></div>';
+      } else if (q.t === 'check') {
+        body = '<p class="qb-text">' + esc(q.q) + '</p><div class="qb-opts qb-row"></div>';
+      } else {
+        body = (q.q ? '<p class="qb-text">' + esc(q.q) + '</p>' : '') + '<div class="qb-opts"></div>';
+      }
+      card.innerHTML =
+        (CAN_SPEAK ? '<button type="button" class="qb-speak" aria-label="Read this question aloud">🔊 Read it to me</button>' : '') +
+        '<p class="qb-num">Question ' + (i + 1) + ' of ' + current.length + '</p>' +
+        '<p class="qb-ask">' + esc(q.ask || ASK[q.t]) + '</p>' + body +
+        '<div class="qb-feedback" role="status"></div>';
+      if (CAN_SPEAK) {
+        const bits = [q.ask || ASK[q.t]];
+        if (q.t === 'spot') bits.push(q.parts.join(' '));
+        else if (q.q) bits.push(q.q.replace('___', 'blank'));
+        const sayOpt = t => { const x = t.trim(); return x === '' ? 'nothing' : x === '.' ? 'full stop' : x === ',' ? 'comma' : x === '?' ? 'question mark' : x === '!' ? 'exclamation mark' : x; };
+        if (q.t === 'pick' || q.t === 'fill') item.opts.forEach((o, j) => bits.push((q.t === 'pick' ? String.fromCharCode(65 + j) + ': ' : '') + sayOpt(o.text)));
+        if (q.t === 'check') bits.push(YN.join(', or '));
+        const spoken = bits.map(t => t.trim().replace(/[.\s]+$/, '')).filter(Boolean)
+          .map(t => /[?!]$/.test(t) ? t : t + '.').join(' ');
+        card.querySelector('.qb-speak').addEventListener('click', () => speak(spoken));
+      }
+      if (q.t === 'spot') {
+        card.querySelectorAll('.qb-part').forEach(b => b.addEventListener('click', () => answer(i, +b.dataset.k, card)));
+      } else {
+        const opts = card.querySelector('.qb-opts');
+        item.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'qb-opt';
+          b.innerHTML = (q.t === 'pick' ? '<span class="qb-letter">' + String.fromCharCode(65 + j) + '</span>' : '') + optLabel(o.text);
+          b.addEventListener('click', () => answer(i, j, card));
+          opts.appendChild(b);
+        });
+      }
+      listEl.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function answer(i, j, card) {
+    const item = current[i];
+    if (item.done) return;
+    item.done = true; done++;
+    const q = item.q, ok = j === item.answer;
+    if (ok) score++; else missed.push(q.tag);
+    card.querySelectorAll(q.t === 'spot' ? '.qb-part' : '.qb-opt').forEach((b, k) => {
+      b.disabled = true;
+      if (k === j) b.classList.add(ok ? 'qb-correct' : 'qb-incorrect');
+      else if (k === item.answer && !ok) b.classList.add('qb-reveal');
+    });
+    if (q.t === 'fill') card.querySelector('.qb-text').innerHTML = sentenceWithGap(q, item.opts[j].text);
+    let right;
+    if (q.t === 'spot') right = 'The mistake is in "' + esc(q.parts[item.answer]) + '".';
+    else if (q.t === 'pick') right = 'The answer is ' + String.fromCharCode(65 + item.answer) + '.';
+    else right = 'The answer is ' + esc(plainLabel(item.opts[item.answer].text)) + '.';
+    const fb = card.querySelector('.qb-feedback');
+    fb.classList.add('qb-show', ok ? 'qb-fb-ok' : 'qb-fb-no');
+    fb.innerHTML = '<span class="qb-verdict">' + (ok ? RIGHT[Math.floor(Math.random() * RIGHT.length)] : WRONG + ' ' + right) + '</span>' + esc(q.why);
+    updateScore();
+    if (done === current.length) showSummary();
+  }
+
+  function showSummary() {
+    const best = Math.max(store.get('best', 0), score);
+    store.set('best', best);
+    const attempts = store.get('attempts', 0) + 1;
+    store.set('attempts', attempts);
+    const counts = {};
+    missed.forEach(t => counts[t] = (counts[t] || 0) + 1);
+    const areas = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const n = current.length;
+    let msg;
+    if (score === n) msg = SUM.perfect;
+    else if (score >= Math.ceil(n * 0.8)) msg = SUM.high;
+    else if (score >= Math.ceil(n * 0.6)) msg = SUM.mid;
+    else msg = SUM.low;
+    summaryEl.innerHTML =
+      '<h3>You scored ' + score + ' / ' + n + '</h3><p>' + msg + '</p>' +
+      (areas.length ? '<p class="qb-sum-label">' + esc(SUM.review) + '</p><ul class="qb-areas">' + areas.map(t =>
+        '<li><a href="' + TAGS[t].href + '">' + esc(TAGS[t].label) + '</a><span>' + counts[t] + ' wrong</span></li>').join('') + '</ul>' : '') +
+      '<p class="qb-meta">Attempts on this device: ' + attempts + ' · Best score: ' + best + ' / ' + n + '</p>' +
+      '<button type="button" class="qb-go" id="qbAgain">Try ' + n + ' new questions</button>';
+    summaryEl.hidden = false;
+    document.getElementById('qbAgain').addEventListener('click', () => { newQuiz(); listEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    summaryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function newQuiz() {
+    current = drawQuiz(); score = 0; done = 0; missed = [];
+    render();
+  }
+
+  const bankEl = document.getElementById('qbBank'), drawEl = document.getElementById('qbDraw');
+  if (bankEl) bankEl.textContent = BANK.length;
+  if (drawEl) drawEl.textContent = DRAW;
+  document.getElementById('qbNew').addEventListener('click', () => {
+    newQuiz();
+    listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  newQuiz();
+  } /* qb-end */
+})();
+</script>
+</body>
+</html>
